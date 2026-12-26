@@ -12,7 +12,7 @@ def run(market,output,public=False,cli=None,names=None,ref=None,marketplace_name
  if not public: market=str(Path(market).resolve())
  output.mkdir(parents=True,exist_ok=False);env={**os.environ,'CODEX_HOME':str(output/'home'),'CRAFT_EDITOR_UPDATE':'off'};Path(env['CODEX_HOME']).mkdir()
  result=subprocess.run(cli+['plugin','marketplace','add',str(market)]+(['--ref',ref] if ref else []),env=env,capture_output=True,text=True);(output/'market-add.log').write_text(result.stdout+result.stderr);assert result.returncode==0,result.stderr
- marketname=marketplace_name or ('full-aigc-plugins' if public else 'craft-market-release-acceptance')
+ marketname=marketplace_name or ('full-work-plugins' if public else 'craft-market-release-acceptance')
  listing_dir=output/'listing-before-install';listing_dir.mkdir()
  listing_host=NativeHost(cli,env,listing_dir)
  try:

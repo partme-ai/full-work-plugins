@@ -1,13 +1,13 @@
 {
   "name": "cadcraft",
-  "version": "0.1.0-dev.20261111.1",
+  "version": "0.2.4-dev.20261227.1",
   "description": "画房间平面、法兰孔系和零件标注：毫米坐标、图层与出图比例都能逐项复核。",
   "author": {
-    "name": "Full AIGC Plugins",
-    "url": "https://github.com/full-aigc-plugins"
+    "name": "Full Work Plugins",
+    "url": "https://github.com/full-work-plugins"
   },
-  "homepage": "https://github.com/full-aigc-plugins/cadcraft-plugin",
-  "repository": "https://github.com/full-aigc-plugins/cadcraft-plugin",
+  "homepage": "https://github.com/full-work-plugins/cadcraft-plugin",
+  "repository": "https://github.com/full-work-plugins/cadcraft-plugin",
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "extensions": {

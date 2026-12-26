@@ -3,11 +3,11 @@
   "version": "0.1.0-dev.20261111.1",
   "description": "多机位剪辑、字幕、逐词转录、调色与导出，时间线和素材引用一并交付。",
   "author": {
-    "name": "Full AIGC Plugins",
-    "url": "https://github.com/full-aigc-plugins"
+    "name": "Full Work Plugins",
+    "url": "https://github.com/full-work-plugins"
   },
-  "homepage": "https://github.com/full-aigc-plugins/filmcraft-plugin",
-  "repository": "https://github.com/full-aigc-plugins/filmcraft-plugin",
+  "homepage": "https://github.com/full-work-plugins/filmcraft-plugin",
+  "repository": "https://github.com/full-work-plugins/filmcraft-plugin",
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "extensions": {

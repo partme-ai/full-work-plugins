@@ -1,11 +1,11 @@
 {
   "name": "dingtalk-cli",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Use the local DingTalk Workspace CLI for messages, docs, tables, calendars, and tasks.",
   "author": {
     "name": "PartMe.AI"
   },
-  "homepage": "https://github.com/full-work-plugins/dingtalk-cli-plugin",
+  "homepage": "https://www.dingtalk.com/",
   "repository": "https://github.com/full-work-plugins/dingtalk-cli-plugin",
   "license": "Apache-2.0",
   "keywords": [
@@ -19,12 +19,26 @@
   ],
   "displayName": "DingTalk CLI (Office Collaboration)",
   "description_i18n": {
-    "en": "Use the local DingTalk Workspace CLI for messages, docs, tables, calendars, and tasks.",
-    "zh-CN": "钉钉 Workspace CLI 工作流：OAuth/设备授权、组织账号验证与消息、文档、日程操作。"
+    "en": "DingTalk Workspace CLI workflows with OAuth/device authorization, profile checks, and optional upstream Skills.",
+    "zh-CN": "钉钉 Workspace CLI 工作流：OAuth/设备授权、验证组织账号，并按需安装上游 Skills。"
   },
   "skills": "./skills/",
   "displayName_i18n": {
     "en": "DingTalk CLI (Office Collaboration)",
     "zh-CN": "钉钉 CLI"
+  },
+  "termsOfService": "https://terms.alicdn.com/legal-agreement/terms/suit_bu1_dingtalk/suit_bu1_dingtalk202010200940_84493.html",
+  "privacyPolicy": "https://terms.alicdn.com/legal-agreement/terms/suit_bu1_dingtalk/suit_bu1_dingtalk202010070946_49604.html",
+  "examplePrompts_i18n": {
+    "zh-CN": [
+      "帮我完成钉钉的授权，并确认当前登录的组织账号。",
+      "看看钉钉 CLI 现在能不能正常使用，如果还没装好，引导我完成安装。",
+      "授权完成后，告诉我接下来可以用钉钉 CLI 做哪些事。"
+    ],
+    "en": [
+      "Help me authorize DingTalk and confirm which organization and account I'm signed in to.",
+      "Check whether the DingTalk CLI works. If it isn't installed, walk me through the installation.",
+      "Once I've authorized the DingTalk CLI, explain what I can do with it."
+    ]
   }
 }

@@ -5,3 +5,7 @@
 安装插件包不会自动安装 CLI。setup Skill 检查本机命令与 OAuth2 状态；缺少 CLI 时，按上游安装说明经用户授权后安装。业务命令先查本机实时帮助。插件不附带 CLI 二进制或凭证。
 
 来源：[ZCode `tencent-meeting-cli`](https://github.com/zai-org/zcode-plugins/tree/0cc58d6/plugins/tencent-meeting-cli)；实际命令由 [TencentCloud/tencentmeeting-cli](https://github.com/TencentCloud/tencentmeeting-cli) 提供。许可与图标来源见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+
+## 本地插件包
+
+当前源码版 `0.1.3` 对齐 [ZCode 0.1.3](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/tencent-meeting-cli)，提交与目录记录在 `zcode.lock.json`。Codex、ZCode、Kimi、Claude Code、Antigravity、Cursor、CodeBuddy、TRAE、Gemini CLI 和 DeepSeek Harness 共用本仓技能。市场安装命令获取已发布版，验证本次改动时请加载本地包。

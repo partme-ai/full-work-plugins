@@ -1,9 +1,9 @@
 {
   "name": "cadcraft",
-  "version": "0.1.0-dev.20261111.1",
+  "version": "0.2.4-dev.20261227.1",
   "archiveRoot": "cadcraft-plugin",
-  "url": "https://github.com/full-aigc-plugins/cadcraft-plugin/releases/download/v0.1.0-dev.20261111.1/cadcraft-plugin-0.1.0-dev.20261111.1.zip",
-  "sha256": "7af6028ab249e186e2dfc569e8c8f4364b428ea0544ea6fd5f4a7676d5f8bb83",
-  "sourceRepository": "full-aigc-plugins/cadcraft-plugin",
-  "sourceCommit": "620e5d44199c52431154a9ac1eed81742e780b93"
+  "url": "https://github.com/full-work-plugins/cadcraft-plugin/releases/download/v0.2.4-dev.20261227.1/cadcraft-plugin-0.2.4-dev.20261227.1.zip",
+  "sha256": "a0dbb004cbb989157c182d3ed9622e24abf290e13e38279ba5d08b0e0a4a98b6",
+  "sourceRepository": "full-work-plugins/cadcraft-plugin",
+  "sourceCommit": "d798ba117c3fa6eda48be81bbd17656d9d5d4028"
 }

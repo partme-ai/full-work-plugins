@@ -1,13 +1,13 @@
 {
   "name": "gridcraft",
-  "version": "0.1.0-dev.20261111.1",
+  "version": "0.2.4-dev.20261227.1",
   "description": "预算、对账、清洗、销售汇总与公式审计：单位和来源保留，公式随时可重算。",
   "author": {
-    "name": "Full AIGC Plugins",
-    "url": "https://github.com/full-aigc-plugins"
+    "name": "Full Work Plugins",
+    "url": "https://github.com/full-work-plugins"
   },
-  "homepage": "https://github.com/full-aigc-plugins/gridcraft-plugin",
-  "repository": "https://github.com/full-aigc-plugins/gridcraft-plugin",
+  "homepage": "https://github.com/full-work-plugins/gridcraft-plugin",
+  "repository": "https://github.com/full-work-plugins/gridcraft-plugin",
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "extensions": {

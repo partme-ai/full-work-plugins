@@ -1,9 +1,9 @@
 {
   "name": "gridcraft",
-  "version": "0.1.0-dev.20261111.1",
+  "version": "0.2.4-dev.20261227.1",
   "archiveRoot": "gridcraft-plugin",
-  "url": "https://github.com/full-aigc-plugins/gridcraft-plugin/releases/download/v0.1.0-dev.20261111.1/gridcraft-plugin-0.1.0-dev.20261111.1.zip",
-  "sha256": "27d60b8eab83f52455c35f9ece0009225beedc947486d096bb18de592c8ae68b",
-  "sourceRepository": "full-aigc-plugins/gridcraft-plugin",
-  "sourceCommit": "6b9971f2bbd8955928f8a33f1670bb1a8eece429"
+  "url": "https://github.com/full-work-plugins/gridcraft-plugin/releases/download/v0.2.4-dev.20261227.1/gridcraft-plugin-0.2.4-dev.20261227.1.zip",
+  "sha256": "55fabcbf521cc6bac7046b882556e8c4880eaa4272aefa16e78c141b8494b63a",
+  "sourceRepository": "full-work-plugins/gridcraft-plugin",
+  "sourceCommit": "59ee7d7b537ef884724c473b644f8a30ab6c8fa4"
 }

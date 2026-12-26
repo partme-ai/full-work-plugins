@@ -16,7 +16,7 @@ test("office releases and Craft candidates have one owner and pinned sources", (
     candidates.add(candidate.id);
     assert.equal(candidate.status, "release_candidate_installable");
     assert.equal(candidate.line, "full-work");
-    assert.equal(candidate.repository, `full-aigc-plugins/${candidate.localDirectory}`);
+    assert.equal(candidate.repository, `full-work-plugins/${candidate.localDirectory}`);
   }
   for (const [file, key] of [
     [".agents/plugins/marketplace.json", "name"],
@@ -99,5 +99,34 @@ test("local ZCode distribution embeds office packages and leaves Craft remote", 
       assert.equal(entry.source.sha256, release.archiveSha256);
     }
     assert.ok(fs.existsSync(path.join(root, "dist/local-marketplace/plugins", plugin.id, "plugin.json")));
+  }
+});
+
+test("host catalogs point to installable versions in the current organization", () => {
+  const plugins = [...catalog.plugins, ...catalog.candidatePlugins];
+  const claudeCatalog = read(".claude-plugin/marketplace.json");
+  assert.equal(claudeCatalog.description, catalog.description);
+  const claude = claudeCatalog.plugins;
+  const native = read("antigravity/marketplace.json").plugins;
+  assert.equal(claude.length, plugins.length);
+  assert.equal(native.length, plugins.filter(item => item.antigravitySha256).length);
+  assert.ok(native.length >= 13);
+  for (const plugin of plugins) {
+    const {id, repository, version} = plugin;
+    assert.equal(repository, "full-work-plugins/" + plugin.localDirectory);
+    const source = claude.find(entry => entry.name === id).source;
+    assert.equal(source.repo, repository);
+    assert.equal(source.ref, "v" + version);
+    const base = "https://github.com/" + repository + "/releases/download/v" + version + "/";
+    for (const file of ["kimi-marketplace.json", "cn-marketplace/kimi-marketplace.json", "atomgit-marketplace/kimi-marketplace.json"]) {
+      assert.equal(read(file).plugins.find(entry => entry.id === id).source, base + id + "-plugin-" + version + ".zip");
+    }
+    if (plugin.antigravitySha256) {
+      const agy = native.find(entry => entry.name === id);
+      assert.equal(agy.version, version);
+      assert.equal(agy.source.url, base + id + "-antigravity-" + version + ".zip");
+      assert.match(agy.source.sha256, /^[a-f0-9]{64}$/);
+      assert.equal(agy.source.sha256, plugin.antigravitySha256);
+    }
   }
 });

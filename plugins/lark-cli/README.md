@@ -13,3 +13,7 @@
 ## 来源
 
 本插件的工作流改写自 [ZCode `lark-cli` 插件](https://github.com/zai-org/zcode-plugins/tree/0cc58d6/plugins/lark-cli)；实际命令由[厂商 CLI](https://github.com/larksuite/cli)提供。具体版本、作者和许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+
+## 本地插件包
+
+当前源码版 `0.1.3` 对齐 [ZCode 0.1.2](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/lark-cli)，提交与目录记录在 `zcode.lock.json`。Codex、ZCode、Kimi、Claude Code、Antigravity、Cursor、CodeBuddy、TRAE、Gemini CLI 和 DeepSeek Harness 共用本仓技能。市场安装命令获取已发布版，验证本次改动时请加载本地包。

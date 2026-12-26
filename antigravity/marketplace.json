@@ -1,0 +1,122 @@
+{
+  "name": "full-work-plugins",
+  "plugins": [
+    {
+      "name": "dingtalk-cli",
+      "version": "0.1.3",
+      "description": "钉钉 Workspace CLI 工作流：OAuth/设备授权、组织账号验证与消息、文档、日程操作。",
+      "source": {
+        "url": "https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/download/v0.1.3/dingtalk-cli-antigravity-0.1.3.zip",
+        "sha256": "6abfb985705581946722874cae4315baa63dcc6ec28d85456c607aa87754f34b"
+      }
+    },
+    {
+      "name": "lark-cli",
+      "version": "0.1.3",
+      "description": "Lark CLI 工作流：覆盖文档、表格、多维表格、日历、消息等办公资源，并引导应用配置与 OAuth 登录。",
+      "source": {
+        "url": "https://github.com/full-work-plugins/lark-cli-plugin/releases/download/v0.1.3/lark-cli-antigravity-0.1.3.zip",
+        "sha256": "2ef5e2a5cfb4c5ff925e277f607837c0767acb46589f1c3fc131c0794306e716"
+      }
+    },
+    {
+      "name": "tencent-meeting-cli",
+      "version": "0.1.3",
+      "description": "腾讯会议 CLI 工作流：OAuth2 授权、会议管理、录制管理和参会报告查询。",
+      "source": {
+        "url": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/download/v0.1.3/tencent-meeting-cli-antigravity-0.1.3.zip",
+        "sha256": "e6cbd80961fa8b2dd9ad683a385c6a277f96b75e4d481f374acf1cdc97f8bda8"
+      }
+    },
+    {
+      "name": "wecom-cli",
+      "version": "0.1.3",
+      "description": "企业微信 CLI 工作流：覆盖消息、文档、表格、邮件、日历、会议、通讯录和待办，并支持扫码授权。",
+      "source": {
+        "url": "https://github.com/full-work-plugins/wecom-cli-plugin/releases/download/v0.1.3/wecom-cli-antigravity-0.1.3.zip",
+        "sha256": "032a2f1f26f5e5d6d1ee667d1572f45851b9fa09d41b9cb4579aae143edc3d78"
+      }
+    },
+    {
+      "name": "cadcraft",
+      "version": "0.2.4-dev.20261227.1",
+      "description": "画房间平面、法兰孔系和零件标注：毫米坐标、图层与出图比例都能逐项复核。",
+      "source": {
+        "url": "https://github.com/full-work-plugins/cadcraft-plugin/releases/download/v0.2.4-dev.20261227.1/cadcraft-antigravity-0.2.4-dev.20261227.1.zip",
+        "sha256": "f554fcf002ea42936b33e01bdc8afe5b6a0bcc58314f858e94d30d5e3cafc6f6"
+      }
+    },
+    {
+      "name": "deckcraft",
+      "version": "0.2.4-dev.20261227.1",
+      "description": "一句话生成可编辑演示文稿：路演、周报、培训和数据叙事，母版、版式与讲稿都能继续改。",
+      "source": {
+        "url": "https://github.com/full-work-plugins/deckcraft-plugin/releases/download/v0.2.4-dev.20261227.1/deckcraft-antigravity-0.2.4-dev.20261227.1.zip",
+        "sha256": "c26e172165f2b0c11b8da5e913e9e2c4e82e521a3f65e4d45fdf8df39990d3bc"
+      }
+    },
+    {
+      "name": "designcraft",
+      "version": "0.2.4-dev.20261227.1",
+      "description": "海报、长文档、刊物和画册一次排好：母版、页码与出血统一处理，导出 PDF、IDML 或 EPUB。",
+      "source": {
+        "url": "https://github.com/full-work-plugins/designcraft-plugin/releases/download/v0.2.4-dev.20261227.1/designcraft-antigravity-0.2.4-dev.20261227.1.zip",
+        "sha256": "bd78ef879d111fadd30175c4dd938ea9719884c6a7384a0fea3be6c396406f76"
+      }
+    },
+    {
+      "name": "gridcraft",
+      "version": "0.2.4-dev.20261227.1",
+      "description": "预算、对账、清洗、销售汇总与公式审计：单位和来源保留，公式随时可重算。",
+      "source": {
+        "url": "https://github.com/full-work-plugins/gridcraft-plugin/releases/download/v0.2.4-dev.20261227.1/gridcraft-antigravity-0.2.4-dev.20261227.1.zip",
+        "sha256": "a228343acd5fcf43d769e581f6fd5f2c521772999a7d93d74471369e4a489afe"
+      }
+    },
+    {
+      "name": "pdfcraft",
+      "version": "0.2.4-dev.20261227.1",
+      "description": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
+      "source": {
+        "url": "https://github.com/full-work-plugins/pdfcraft-plugin/releases/download/v0.2.4-dev.20261227.1/pdfcraft-antigravity-0.2.4-dev.20261227.1.zip",
+        "sha256": "1549264e8453d97ac9b335deaf814152d579b265a832c903934473fc46b6a804"
+      }
+    },
+    {
+      "name": "photocraft",
+      "version": "0.2.4-dev.20261227.1",
+      "description": "图层、蒙版、抠图、修复与滤镜，支持文字和尺寸适配，工程可继续编辑并导出 PSD/PNG。",
+      "source": {
+        "url": "https://github.com/full-work-plugins/photocraft-plugin/releases/download/v0.2.4-dev.20261227.1/photocraft-antigravity-0.2.4-dev.20261227.1.zip",
+        "sha256": "98388b6d775195c6fcdde7b5166e433cc2ac623f46a1ddc96d8ac94e456077be"
+      }
+    },
+    {
+      "name": "soundcraft",
+      "version": "0.2.4-dev.20261227.1",
+      "description": "口播清理、多人响度、配音混音、剪辑与循环拼接，按段落和静音区间处理。",
+      "source": {
+        "url": "https://github.com/full-work-plugins/soundcraft-plugin/releases/download/v0.2.4-dev.20261227.1/soundcraft-antigravity-0.2.4-dev.20261227.1.zip",
+        "sha256": "4e721c7f00f6bf54fd5162c6baa1a7cff53b911d31a40b40d3a7ee3b7d2121b3"
+      }
+    },
+    {
+      "name": "vectorcraft",
+      "version": "0.2.4-dev.20261227.1",
+      "description": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
+      "source": {
+        "url": "https://github.com/full-work-plugins/vectorcraft-plugin/releases/download/v0.2.4-dev.20261227.1/vectorcraft-antigravity-0.2.4-dev.20261227.1.zip",
+        "sha256": "b2b465e58307daec2374f6dd94769faf9fe7f8f0403cc6e3f9e60e720badc380"
+      }
+    },
+    {
+      "name": "wordcraft",
+      "version": "0.2.4-dev.20261227.1",
+      "description": "周报、纪要、报价、验收报告与简历：样式、目录、页码和题注保持一致，导出可编辑 Word。",
+      "source": {
+        "url": "https://github.com/full-work-plugins/wordcraft-plugin/releases/download/v0.2.4-dev.20261227.1/wordcraft-antigravity-0.2.4-dev.20261227.1.zip",
+        "sha256": "829d87776f57a1d460c1227fb11d5bf672467557ac43d721d2c59d19ff87fa5b"
+      }
+    }
+  ]
+}

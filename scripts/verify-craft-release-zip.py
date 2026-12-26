@@ -14,7 +14,7 @@ def checked_tag_commit(text,version,expected):
  return actual
 
 def verify_tag(row):
- url='https://github.com/full-aigc-plugins/'+row['plugin']+'-plugin.git';tag='refs/tags/v'+row['version']
+ url='https://github.com/full-work-plugins/'+row['plugin']+'-plugin.git';tag='refs/tags/v'+row['version']
  text=subprocess.check_output(['git','-c','http.version=HTTP/1.1','ls-remote',url,tag,tag+'^{}'],text=True,encoding='utf-8',timeout=90)
  return checked_tag_commit(text,row['version'],row['commit'])
 

@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/zai-org/zcode-plugins",
+  "commit": "35fbf90512809331040e83ea07952b183cb78f8a",
+  "path": "plugins/dingtalk-cli",
+  "tree": "6e64a0ba54afc4de34e4f9a4c76267de078429d7",
+  "version": "0.1.1",
+  "homepage": "https://www.dingtalk.com/",
+  "termsOfService": "https://terms.alicdn.com/legal-agreement/terms/suit_bu1_dingtalk/suit_bu1_dingtalk202010200940_84493.html",
+  "privacyPolicy": "https://terms.alicdn.com/legal-agreement/terms/suit_bu1_dingtalk/suit_bu1_dingtalk202010070946_49604.html",
+  "examplePrompts_i18n": {
+    "zh-CN": [
+      "帮我完成钉钉的授权，并确认当前登录的组织账号。",
+      "看看钉钉 CLI 现在能不能正常使用，如果还没装好，引导我完成安装。",
+      "授权完成后，告诉我接下来可以用钉钉 CLI 做哪些事。"
+    ],
+    "en": [
+      "Help me authorize DingTalk and confirm which organization and account I'm signed in to.",
+      "Check whether the DingTalk CLI works. If it isn't installed, walk me through the installation.",
+      "Once I've authorized the DingTalk CLI, explain what I can do with it."
+    ]
+  },
+  "iconSha256": "b39c4e2755570ad6b4bf3c822e676977d2d8cab8e03b283acdd005477e883277"
+}

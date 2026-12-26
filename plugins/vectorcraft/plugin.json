@@ -1,13 +1,13 @@
 {
   "name": "vectorcraft",
-  "version": "0.1.0-dev.20261111.1",
+  "version": "0.2.4-dev.20261227.1",
   "description": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
   "author": {
-    "name": "Full AIGC Plugins",
-    "url": "https://github.com/full-aigc-plugins"
+    "name": "Full Work Plugins",
+    "url": "https://github.com/full-work-plugins"
   },
-  "homepage": "https://github.com/full-aigc-plugins/vectorcraft-plugin",
-  "repository": "https://github.com/full-aigc-plugins/vectorcraft-plugin",
+  "homepage": "https://github.com/full-work-plugins/vectorcraft-plugin",
+  "repository": "https://github.com/full-work-plugins/vectorcraft-plugin",
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "extensions": {

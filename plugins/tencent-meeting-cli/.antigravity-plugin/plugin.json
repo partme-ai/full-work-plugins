@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "tencent-meeting-cli",
+  "version": "0.1.3",
+  "description": "Use the local Tencent Meeting CLI for OAuth2 authentication, meetings, recordings, and attendee reports.",
+  "displayName": "Tencent Meeting CLI (Office Collaboration)",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "PartMe.AI",
+    "url": "https://github.com/full-work-plugins"
+  },
+  "repository": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin",
+  "license": "Apache-2.0",
+  "suggestedPrompts": [
+    "帮我完成腾讯会议 CLI 的授权，并告诉我接下来可以用腾讯会议 CLI 做哪些事。",
+    "看看我今天有哪些腾讯会议，时间和主题分别是什么。",
+    "帮我预约一个明天下午 3 点的项目同步会，创建前先给我确认。"
+  ]
+}

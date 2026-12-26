@@ -1,0 +1,13 @@
+{
+  "name": "dingtalk-cli",
+  "version": "0.1.3",
+  "description": "Use the local DingTalk Workspace CLI for messages, docs, tables, calendars, and tasks.",
+  "author": {
+    "name": "PartMe.AI",
+    "url": "https://github.com/full-work-plugins"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/full-work-plugins/dingtalk-cli-plugin",
+  "logo": "assets/logo.png",
+  "skills": "./skills/"
+}

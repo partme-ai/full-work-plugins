@@ -32,7 +32,7 @@ const repoPath = (plugin) => {
 const ref = (plugin) => `v${plugin.version}`;
 const gitUrl = (plugin) => `${channel.codeHost}/${repoPath(plugin)}.git`;
 const releaseUrl = (plugin) =>
-  `${channel.codeHost}/${repoPath(plugin)}${channel.releaseTagPath}${ref(plugin)}`;
+  `${channel.codeHost}/${repoPath(plugin)}/releases/download/${ref(plugin)}/${plugin.id}-plugin-${plugin.version}.zip`;
 const assetUrl = (plugin) =>
   channel.assetStyle === "jsdelivr"
     ? `${channel.assetBase}/${repoPath(plugin)}@${ref(plugin)}/${plugin.logo}`

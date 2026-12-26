@@ -23,6 +23,9 @@ for (const entry of entries) {
   const url = `https://github.com/${entry.repository}`
   const ref = `v${entry.version}`
   let repoDir = path.resolve(root, '..', `${entry.repository.split('/')[0]}-repositories`, entry.localDirectory)
+  // 已迁移到 Full Work 的仓库也可能仍在原集合目录检出。必须核对版本标签。
+  const previous = path.resolve(root, '..', 'full-aigc-plugins-repositories', entry.localDirectory)
+  if (!fs.existsSync(repoDir) && fs.existsSync(path.join(previous, '.git'))) repoDir = previous
   let temporary
   try {
     try {

@@ -68,7 +68,7 @@ for plugin in catalog['candidatePlugins']:
             'name': name,
             'version': version,
             'description': plugin['localizations']['zh-CN']['description'],
-            'author': {'name': 'Full AIGC Plugins', 'url': 'https://github.com/full-aigc-plugins'},
+            'author': {'name': 'Full Work Plugins', 'url': 'https://github.com/full-work-plugins'},
             'homepage': 'https://github.com/' + plugin['repository'],
             'repository': 'https://github.com/' + plugin['repository'],
             'skills': './skills/',

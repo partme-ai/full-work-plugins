@@ -1,13 +1,13 @@
 {
   "name": "designcraft",
-  "version": "0.1.0-dev.20261111.1",
+  "version": "0.2.4-dev.20261227.1",
   "description": "海报、长文档、刊物和画册一次排好：母版、页码与出血统一处理，导出 PDF、IDML 或 EPUB。",
   "author": {
-    "name": "Full AIGC Plugins",
-    "url": "https://github.com/full-aigc-plugins"
+    "name": "Full Work Plugins",
+    "url": "https://github.com/full-work-plugins"
   },
-  "homepage": "https://github.com/full-aigc-plugins/designcraft-plugin",
-  "repository": "https://github.com/full-aigc-plugins/designcraft-plugin",
+  "homepage": "https://github.com/full-work-plugins/designcraft-plugin",
+  "repository": "https://github.com/full-work-plugins/designcraft-plugin",
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "extensions": {

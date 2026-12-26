@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import fs from "node:fs";
+import { releaseSource } from "./release-source.mjs";
 import path from "node:path";
 import process from "node:process";
 import { execFileSync } from "node:child_process";
@@ -32,7 +33,7 @@ const rawLogo = (plugin) =>
   `https://cdn.jsdelivr.net/gh/${plugin.repository}@${releaseRef(plugin)}/${plugin.logo}`;
 
 const githubReleaseSource = (plugin) =>
-  `https://github.com/${plugin.repository}/releases/tag/${releaseRef(plugin)}`;
+  `https://github.com/${plugin.repository}/releases/download/${releaseRef(plugin)}/${plugin.id}-plugin-${plugin.version}.zip`;
 
 const candidates = (catalog.candidatePlugins ?? []).filter(plugin => plugin.status === "release_candidate_installable");
 const marketplacePlugins = [...catalog.plugins, ...candidates];
@@ -99,7 +100,36 @@ const kimi = {
   }))
 };
 
+// Claude 直接读取独立仓的固定标签，避免将 Codex 轻量入口当作完整插件安装。
+const claude = {
+  description: catalog.description,
+  name: catalog.name,
+  owner: codex.owner,
+  plugins: marketplacePlugins.map(plugin => ({
+    name: plugin.id,
+    version: plugin.version,
+    description: codexLocalized(plugin, "description"),
+    source: { source: "github", repo: plugin.repository, ref: releaseRef(plugin) }
+  }))
+};
+
+// Antigravity 只收录具有原生 ZIP 和已核验摘要的版本。
+const antigravity = {
+  name: catalog.name,
+  plugins: marketplacePlugins.filter(plugin => plugin.antigravitySha256).map(plugin => ({
+    name: plugin.id,
+    version: plugin.version,
+    description: codexLocalized(plugin, "description"),
+    source: {
+      url: `https://github.com/${plugin.repository}/releases/download/${releaseRef(plugin)}/${plugin.id}-antigravity-${plugin.version}.zip`,
+      sha256: plugin.antigravitySha256
+    }
+  }))
+};
+
 const outputs = new Map([
+  [path.join(root, ".claude-plugin/marketplace.json"), claude],
+  [path.join(root, "antigravity/marketplace.json"), antigravity],
   [path.join(root, ".agents/plugins/marketplace.json"), codex],
   [path.join(root, "marketplace.json"), zcode],
   [path.join(root, "kimi-marketplace.json"), kimi]
@@ -251,7 +281,7 @@ for (let index = 0; index < catalog.plugins.length; index += 1) {
   }
   if (remotePluginIds.size > 0 && !remotePluginIds.has(plugin.id)) continue;
 
-  const repo = path.join(workspace, plugin.localDirectory);
+  const repo = releaseSource(path.join(workspace, plugin.localDirectory), plugin);
   const logo = path.join(repo, plugin.logo);
   if (!fs.existsSync(logo)) errors.push(`${plugin.id}: missing ${logo}`);
   validateSkills(plugin, repo);
@@ -363,5 +393,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-const selectedCount = remotePluginIds.size > 0 ? remotePluginIds.size : catalog.plugins.length;
-console.log(`${mode === "write" ? "Synchronized" : "Validated"} ${selectedCount} installable plugins and ${(catalog.planningRepositories ?? []).length} planning repository for Codex, ZCode, and Kimi.`);
+const selectedCount = remotePluginIds.size > 0 ? remotePluginIds.size : marketplacePlugins.length;
+console.log(`${mode === "write" ? "Synchronized" : "Validated"} ${selectedCount} plugins across the generated host catalogs.`);

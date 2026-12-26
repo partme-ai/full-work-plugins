@@ -1,11 +1,11 @@
 {
   "name": "wecom-cli",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Use the local WeCom CLI for messages, docs, sheets, mail, meetings, and tasks.",
   "author": {
     "name": "PartMe.AI"
   },
-  "homepage": "https://github.com/full-work-plugins/wecom-cli-plugin",
+  "homepage": "https://work.weixin.qq.com/",
   "repository": "https://github.com/full-work-plugins/wecom-cli-plugin",
   "license": "Apache-2.0",
   "keywords": [
@@ -20,12 +20,30 @@
   ],
   "displayName": "WeCom CLI (Office Collaboration)",
   "description_i18n": {
-    "en": "Use the local WeCom CLI for messages, docs, sheets, mail, meetings, and tasks.",
-    "zh-CN": "企业微信 CLI 工作流：覆盖消息、文档、表格、邮件、日历、会议、通讯录和待办，并支持扫码授权。"
+    "en": "WeCom CLI workflows for messages, docs, sheets, mail, calendar, meetings, contacts, and todos with QR authentication.",
+    "zh-CN": "企业微信 CLI 工作流：覆盖消息、文档、表格、邮件、日历、会议、通讯录和待办，并支持扫码授权与状态检查。"
   },
   "skills": "./skills/",
   "displayName_i18n": {
     "en": "WeCom CLI (Office Collaboration)",
     "zh-CN": "企业微信 CLI"
+  },
+  "termsOfService": "https://work.weixin.qq.com/eula",
+  "privacyPolicy": "https://work.weixin.qq.com/privacy",
+  "examplePrompts_i18n": {
+    "zh-CN": [
+      "帮我完成企业微信 CLI 的授权，并告诉我接下来可以用企业微信 CLI 做哪些事。",
+      "看看企业微信里这个项目群最近的消息，把待办和负责人整理出来。",
+      "在企业微信文档里找最近的周报，把要点列出来。",
+      "查一下我明天的企业微信日程和会议安排。",
+      "把这份进度说明发到指定的企业微信群，发送前先给我确认。"
+    ],
+    "en": [
+      "Help me authorize the WeCom CLI and explain what I can do with it.",
+      "Review the recent messages in this WeCom project group and list the action items and their owners.",
+      "Find the latest weekly reports in WeCom Docs and list the key points.",
+      "Check my WeCom schedule and meetings for tomorrow.",
+      "Send this progress update to the specified WeCom group. Ask me to confirm before sending."
+    ]
   }
 }

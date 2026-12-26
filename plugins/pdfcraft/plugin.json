@@ -1,13 +1,13 @@
 {
   "name": "pdfcraft",
-  "version": "0.1.0-dev.20261111.1",
+  "version": "0.2.4-dev.20261227.1",
   "description": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
   "author": {
-    "name": "Full AIGC Plugins",
-    "url": "https://github.com/full-aigc-plugins"
+    "name": "Full Work Plugins",
+    "url": "https://github.com/full-work-plugins"
   },
-  "homepage": "https://github.com/full-aigc-plugins/pdfcraft-plugin",
-  "repository": "https://github.com/full-aigc-plugins/pdfcraft-plugin",
+  "homepage": "https://github.com/full-work-plugins/pdfcraft-plugin",
+  "repository": "https://github.com/full-work-plugins/pdfcraft-plugin",
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "extensions": {

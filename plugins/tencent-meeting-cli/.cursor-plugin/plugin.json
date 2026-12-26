@@ -1,0 +1,13 @@
+{
+  "name": "tencent-meeting-cli",
+  "version": "0.1.3",
+  "description": "Use the local Tencent Meeting CLI for OAuth2 authentication, meetings, recordings, and attendee reports.",
+  "author": {
+    "name": "PartMe.AI",
+    "url": "https://github.com/full-work-plugins"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin",
+  "logo": "assets/logo.png",
+  "skills": "./skills/"
+}

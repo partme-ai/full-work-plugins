@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Codex 的本地市场只从本地插件包解析 logo；将已发布插件的运行文件同步到市场仓。
 import fs from "node:fs";
+import { releaseSource } from "./release-source.mjs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -29,13 +30,17 @@ function walk(base) {
 }
 
 for (const plugin of catalog.plugins) {
-  const source = path.join(workspace, plugin.localDirectory);
+  const checkout = path.join(workspace, plugin.localDirectory);
   const target = path.join(root, "plugins", plugin.id);
-  const head = execFileSync("git", ["-C", source, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-  const tag = execFileSync("git", ["-C", source, "rev-list", "-n", "1", `v${plugin.version}`], { encoding: "utf8" }).trim();
+  const head = execFileSync("git", ["-C", checkout, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  const tag = execFileSync("git", ["-C", checkout, "rev-list", "-n", "1", `v${plugin.version}`], { encoding: "utf8" }).trim();
   if (head !== tag) throw new Error(`${plugin.id}: source checkout is not v${plugin.version}`);
+  const source = releaseSource(checkout, plugin);
   const entries = [
     ...files,
+    ...[".antigravity-plugin/plugin.json", ".cursor-plugin/plugin.json", ".trae-plugin/plugin.json",
+      ".codebuddy-plugin/plugin.json", "gemini-extension.json", "zcode.lock.json"]
+      .filter(file => fs.existsSync(path.join(source, file))),
     ...dirs.flatMap((dir) => walk(path.join(source, dir)).map((file) => portable(path.relative(source, file))))
   ];
   const content = (relative) => {

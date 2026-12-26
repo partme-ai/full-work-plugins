@@ -2,16 +2,18 @@
 
 面向非技术岗位的办公插件线，沿用 [Full Stack Plugins](https://github.com/partme-ai/full-stack-plugins) 的“市场仓 + 独立插件仓”结构。首批提供钉钉、飞书、企业微信和腾讯会议的本机 CLI 工作流，覆盖消息、文档、表格、日历与待办。
 
-办公市场还收录 13 个 Craft 创作插件，当前均为预发布候选。独立仓库与 Release 仍由 [full-aigc-plugins](https://github.com/full-aigc-plugins) 维护；本市场提供图标、技能和启动器，不复制完整运行包。
+办公市场还收录 13 个 Craft 创作插件，当前均为预发布候选。独立仓库已迁移至 [full-work-plugins](https://github.com/full-work-plugins)。其中 9 个与 ZCode 同名的插件已更新到 `0.2.4-dev.20261227.1`，其余 4 个沿用原版本。
+
+对齐 ZCode 的本地开发包使用单独的市场目录。参见[源码版本、宿主入口与验证方法](docs/source-marketplace.md)。
 
 ## 插件目录与来源
 
 | 插件 | 本地插件目录 | 上游 CLI | 来源 |
 | --- | --- | --- | --- |
-| [钉钉 CLI v0.1.1](https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/tag/v0.1.1) | `../full-work-plugins-repositories/dingtalk-cli-plugin` | [DingTalk Workspace CLI](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli) | [ZCode dingtalk-cli](https://github.com/zai-org/zcode-plugins/tree/0cc58d6/plugins/dingtalk-cli) |
-| [飞书 CLI v0.1.1](https://github.com/full-work-plugins/lark-cli-plugin/releases/tag/v0.1.1) | `../full-work-plugins-repositories/lark-cli-plugin` | [Lark CLI](https://github.com/larksuite/cli) | [ZCode lark-cli](https://github.com/zai-org/zcode-plugins/tree/0cc58d6/plugins/lark-cli) |
-| [企业微信 CLI v0.1.1](https://github.com/full-work-plugins/wecom-cli-plugin/releases/tag/v0.1.1) | `../full-work-plugins-repositories/wecom-cli-plugin` | [WeCom CLI](https://github.com/WecomTeam/wecom-cli) | [ZCode wecom-cli](https://github.com/zai-org/zcode-plugins/tree/0cc58d6/plugins/wecom-cli) |
-| [腾讯会议 CLI v0.1.0](https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/tag/v0.1.0) | `../full-work-plugins-repositories/tencent-meeting-cli-plugin` | [Tencent Meeting CLI](https://github.com/TencentCloud/tencentmeeting-cli) | [ZCode tencent-meeting-cli](https://github.com/zai-org/zcode-plugins/tree/0cc58d6/plugins/tencent-meeting-cli) |
+| [钉钉 CLI v0.1.3](https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/tag/v0.1.3) | `../full-work-plugins-repositories/dingtalk-cli-plugin` | [DingTalk Workspace CLI](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli) | [ZCode dingtalk-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/dingtalk-cli) |
+| [飞书 CLI v0.1.3](https://github.com/full-work-plugins/lark-cli-plugin/releases/tag/v0.1.3) | `../full-work-plugins-repositories/lark-cli-plugin` | [Lark CLI](https://github.com/larksuite/cli) | [ZCode lark-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/lark-cli) |
+| [企业微信 CLI v0.1.3](https://github.com/full-work-plugins/wecom-cli-plugin/releases/tag/v0.1.3) | `../full-work-plugins-repositories/wecom-cli-plugin` | [WeCom CLI](https://github.com/WecomTeam/wecom-cli) | [ZCode wecom-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/wecom-cli) |
+| [腾讯会议 CLI v0.1.3](https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/tag/v0.1.3) | `../full-work-plugins-repositories/tencent-meeting-cli-plugin` | [Tencent Meeting CLI](https://github.com/TencentCloud/tencentmeeting-cli) | [ZCode tencent-meeting-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/tencent-meeting-cli) |
 
 CADCraft、DeckCraft、DesignCraft、EffectCraft、FigCraft、FilmCraft、GridCraft、LightCraft、PdfCraft、PhotoCraft、SoundCraft、VectorCraft、WordCraft 的准确仓库、版本、中文展示名和图标路径记录于 [`catalog.json`](catalog.json)；ZIP 资产、SHA-256 与 Release 来源记录于 [`docs/craft-marketplace-candidate-releases.json`](docs/craft-marketplace-candidate-releases.json)。Codex 安装本市场的轻量入口，首次启动编辑器时使用 Node.js 与 Python 3 按 SHA-256 下载、解包完整 Release ZIP；ZCode 从校验过摘要的 Release ZIP 安装，单个 ZIP 条目超过宿主限制时回退到固定 Git 标签。Craft 的独立实现仍在原仓库维护。
 
@@ -19,9 +21,12 @@ CADCraft、DeckCraft、DesignCraft、EffectCraft、FigCraft、FilmCraft、GridCr
 
 ## 安装与使用
 
-四个独立插件仓分别发布固定版本，全球及中文市场清单均引用固定版本。Codex 可将 `partme-ai/full-work-plugins` 添加为插件市场，再选择 `dingtalk-cli`、`lark-cli`、`wecom-cli`、`tencent-meeting-cli`。ZCode 在设置中的插件市场添加 `partme-ai/full-work-plugins`；Kimi Code CLI 使用 `/plugins marketplace https://raw.githubusercontent.com/partme-ai/full-work-plugins/main/kimi-marketplace.json`。
+- Codex 和 ZCode 在插件市场添加 `partme-ai/full-work-plugins`，选择插件并安装。
+- Kimi Code CLI 使用 `/plugins marketplace https://raw.githubusercontent.com/partme-ai/full-work-plugins/main/kimi-marketplace.json`，选择对应的发布包。
+- Claude Code 运行 `/plugin marketplace add partme-ai/full-work-plugins`，然后运行 `/plugin install lark-cli@full-work-plugins`。将 `lark-cli` 换成目标插件 ID。
+- Antigravity 使用[原生市场清单](https://raw.githubusercontent.com/partme-ai/full-work-plugins/main/antigravity/marketplace.json)，也可解压对应版本的 Antigravity ZIP 后运行 `agy plugin install <插件目录>`。
 
-插件包不附带 CLI 二进制或凭证。各插件先运行 setup Skill 检查 CLI 与身份；安装 CLI、登录和远端写操作按 Skill 提示完成。发布前已通过跨平台包结构检查与市场远端 Release 校验；账号授权、宿主实际加载和真实业务请求尚未验收。
+办公 CLI 插件提供 setup 和 use 技能。先用 setup 检查本机厂商 CLI 与登录状态，再用 use 执行业务操作。插件包不附带厂商二进制或凭证。Craft 编辑器可通过 `editor_status` 检查连接，通过 `open_browser_editor` 打开本地页面。
 
 ## 市场结构
 
@@ -33,16 +38,18 @@ full-work-plugins/
 ├── .agents/plugins/marketplace.json    # Codex 全球清单（生成）
 ├── marketplace.json                    # ZCode 全球清单（生成）
 ├── kimi-marketplace.json               # Kimi 全球清单（生成）
+├── .claude-plugin/marketplace.json     # Claude Code 全球清单（生成）
+├── antigravity/marketplace.json        # Antigravity 原生清单（生成）
 ├── channels/                            # 全球与中文渠道设置
 ├── cn-marketplace/                     # 中文清单（生成，GitHub 安装源）
 ├── atomgit-marketplace/                # 中文清单（生成，GitHub 安装源）
 ├── dsh/index.json                      # DSH 索引（生成）
-├── plugins/                            # 四个办公 CLI 完整包
+├── plugins/                            # 四个办公 CLI 完整包和十三个 Craft 入口
 ├── dist/local-marketplace/             # 本地分发目录（生成，不提交）
 └── scripts/                             # 生成、校验与后续发版工具
 ```
 
-插件实现的事实源在相邻的 `full-work-plugins-repositories/<插件名>-plugin/` 中。`plugins/` 保存从固定 Release 生成的四个完整办公 CLI 包，以及十三个 Craft Codex 轻量入口；Codex 与 ZCode 根市场直接读取办公 CLI 包。Craft 在 ZCode 中仍远程安装，Kimi 仍引用独立仓库。不要直接修改生成包。各插件仓维护 `.codex-plugin/plugin.json`、`.claude-plugin/plugin.json`、`.zcode-plugin/plugin.json`、`kimi.plugin.json`、`plugin.json` 和 `skills/`。中文清单目前仍使用已验证的 GitHub Release 安装源；Gitee 与 AtomGit 镜像尚未发布，不在清单中伪造镜像地址。
+插件实现的事实源在相邻的 `full-work-plugins-repositories/<插件名>-plugin/` 中。`plugins/` 保存从固定 Release 生成的四个完整办公 CLI 包，以及十三个 Craft Codex 轻量入口；Codex 与 ZCode 根市场直接读取办公 CLI 包。Craft 在 ZCode 中仍远程安装，Kimi 从独立仓库下载固定版本 ZIP。不要直接修改生成包。各插件仓维护 `.codex-plugin/plugin.json`、`.claude-plugin/plugin.json`、`.zcode-plugin/plugin.json`、`kimi.plugin.json`、`plugin.json` 和 `skills/`。中文清单目前仍使用已验证的 GitHub Release 安装源；Gitee 与 AtomGit 镜像尚未发布，不在清单中伪造镜像地址。
 
 ## 校验与后续发版
 

@@ -1,9 +1,9 @@
 {
   "name": "photocraft",
-  "version": "0.1.0-dev.20261111.1",
+  "version": "0.2.4-dev.20261227.1",
   "archiveRoot": "photocraft-plugin",
-  "url": "https://github.com/full-aigc-plugins/photocraft-plugin/releases/download/v0.1.0-dev.20261111.1/photocraft-plugin-0.1.0-dev.20261111.1.zip",
-  "sha256": "190ff1a097b44ac7a0bf905bc88225db30532d23ca316773f4b266dcdbc7db8d",
-  "sourceRepository": "full-aigc-plugins/photocraft-plugin",
-  "sourceCommit": "af4d9b002ef150a8fec36c7a79c309b07f881286"
+  "url": "https://github.com/full-work-plugins/photocraft-plugin/releases/download/v0.2.4-dev.20261227.1/photocraft-plugin-0.2.4-dev.20261227.1.zip",
+  "sha256": "c81031ff38210875f5ed92fa638a0f8b770c1e86ea91bdc44b24d0a7ad646000",
+  "sourceRepository": "full-work-plugins/photocraft-plugin",
+  "sourceCommit": "4674058493a3774a3bc7e33fa8e98467d715ef0a"
 }

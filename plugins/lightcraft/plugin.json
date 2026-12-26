@@ -3,11 +3,11 @@
   "version": "0.1.0-dev.20261111.1",
   "description": "RAW 显影、风光人像、批量调色、曲线迁移与虚拟副本审稿，编辑全程非破坏。",
   "author": {
-    "name": "Full AIGC Plugins",
-    "url": "https://github.com/full-aigc-plugins"
+    "name": "Full Work Plugins",
+    "url": "https://github.com/full-work-plugins"
   },
-  "homepage": "https://github.com/full-aigc-plugins/lightcraft-plugin",
-  "repository": "https://github.com/full-aigc-plugins/lightcraft-plugin",
+  "homepage": "https://github.com/full-work-plugins/lightcraft-plugin",
+  "repository": "https://github.com/full-work-plugins/lightcraft-plugin",
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "extensions": {

@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/zai-org/zcode-plugins",
+  "commit": "35fbf90512809331040e83ea07952b183cb78f8a",
+  "path": "plugins/tencent-meeting-cli",
+  "tree": "dc3ee4af2a12af510febe0cdb633b08550dab6ef",
+  "version": "0.1.3",
+  "homepage": "https://meeting.tencent.com/",
+  "termsOfService": "https://rule.tencent.com/rule/ab9ea528-0bf1-47b3-a8c3-f001b98912e2",
+  "privacyPolicy": "https://privacy.qq.com/document/preview/4467add90f9d4baaabd790cb1cb08b26",
+  "examplePrompts_i18n": {
+    "zh-CN": [
+      "帮我完成腾讯会议 CLI 的授权，并告诉我接下来可以用腾讯会议 CLI 做哪些事。",
+      "看看我今天有哪些腾讯会议，时间和主题分别是什么。",
+      "帮我预约一个明天下午 3 点的项目同步会，创建前先给我确认。",
+      "查一下这场会议的录制，告诉我在哪里可以回看。",
+      "把这场会议的参会报告整理出来，列出参会人和参会时长。"
+    ],
+    "en": [
+      "Help me authorize the Tencent Meeting CLI and explain what I can do with it.",
+      "List the times and topics of my Tencent Meeting calls today.",
+      "Schedule a project sync for 3 PM tomorrow. Ask me to confirm before creating it.",
+      "Find the recording of this meeting and tell me where to watch it.",
+      "Summarize the attendance report for this meeting, listing each participant and how long they attended."
+    ]
+  },
+  "iconSha256": "6a664ac0f86b534ad1f58292f34fe5ac573e8a0886d4bf08731bde0e00c4bbd0"
+}

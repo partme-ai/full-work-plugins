@@ -1,13 +1,13 @@
 {
   "name": "soundcraft",
-  "version": "0.1.0-dev.20261111.1",
+  "version": "0.2.4-dev.20261227.1",
   "description": "口播清理、多人响度、配音混音、剪辑与循环拼接，按段落和静音区间处理。",
   "author": {
-    "name": "Full AIGC Plugins",
-    "url": "https://github.com/full-aigc-plugins"
+    "name": "Full Work Plugins",
+    "url": "https://github.com/full-work-plugins"
   },
-  "homepage": "https://github.com/full-aigc-plugins/soundcraft-plugin",
-  "repository": "https://github.com/full-aigc-plugins/soundcraft-plugin",
+  "homepage": "https://github.com/full-work-plugins/soundcraft-plugin",
+  "repository": "https://github.com/full-work-plugins/soundcraft-plugin",
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "extensions": {

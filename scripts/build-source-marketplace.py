@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""从独立仓构建本地验收包。固定版本市场和远端 Release 均保持原状。"""
+import argparse
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ZCODE = ROOT.parent / 'research/zcode-plugins'
+NAME = 'full-work-local'
+# 仅按清单带入新增入口。其他内容只复制已跟踪的运行文件，跳过开发缓存及验收记录。
+HOSTS = ('.codebuddy-plugin/plugin.json', '.cursor-plugin/plugin.json',
+         '.trae-plugin/plugin.json', '.antigravity-plugin/plugin.json',
+         'gemini-extension.json', 'zcode.lock.json')
+COMPONENTS = {'assets', 'skills', 'scripts', 'runtime', 'src', 'schemas', 'contracts', 'commands',
+              'locale', 'dsh', 'hosts', 'com.anthropic.claude-code', '.codex-plugin', '.zcode-plugin'}
+ROOT_FILES = {'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'package.json', 'plugin.json',
+              'document-templates.json', 'ATTRIBUTION.md', 'THIRD_PARTY_NOTICES.md',
+              'PRIVACY.md', 'TERMS.md', 'SECURITY.md',
+              'kimi.plugin.json', 'mcp.json', '.mcp.json', 'cordis.patch.yml', 'skills.lock.json',
+              'plugin-local-skills.json', 'scenario-candidates.json', 'source-release.lock.json',
+              'project-status.json', '.claude-plugin/plugin.json', 'ui/bootstrap.mjs',
+              'ui/zcode-parity.mjs', 'ui/runtime.lock.json', 'ui/catalog.lock.json'}
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def copy_package(repo, package, native):
+    tracked = subprocess.check_output(['git', '-C', repo, 'ls-files', '-z']).decode().split('\0')
+    selected = set(HOSTS)
+    if (repo / 'mcp.json').exists():
+        selected.add('mcp_config.json')
+    for name in tracked:
+        if name in ROOT_FILES or name.split('/')[0] in COMPONENTS or name.startswith('README'):
+            selected.add(name)
+    for name in sorted(selected):
+        source = repo / name
+        if source.is_symlink() or not source.resolve().is_relative_to(repo.resolve()) or not source.is_file():
+            raise ValueError(f'无效包文件 {source}')
+        target = package / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        # Antigravity 原生包只放一份入口，避免重复解析其他宿主清单。
+        if name == '.antigravity-plugin/plugin.json':
+            dest = native / 'plugin.json'
+        elif name.startswith(('.', 'commands/', 'com.anthropic.')) or name in {'mcp.json', 'plugin.json', 'kimi.plugin.json', 'gemini-extension.json'}:
+            continue
+        else:
+            dest = native / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, dest)
+
+
+def build(output):
+    catalog = read(ROOT / 'catalog.json')
+    subprocess.run(['node', '--test', ROOT / 'scripts/tests/source-hosts.test.mjs'], check=True)
+    upstream = json.loads(subprocess.check_output(['git', '-C', ZCODE, 'show', 'HEAD:marketplace.json']))
+    entries = {entry['name']: entry for entry in upstream['plugins']}
+    output.mkdir(parents=True, exist_ok=False)
+    owner = {'name': 'PartMe.AI'}
+    desc = 'Full Work 本地多宿主验收包'
+    zcode, codex, claude, kimi = [], [], [], []
+    for item in catalog['plugins'] + catalog['candidatePlugins']:
+        name = item['id']
+        if name not in entries:
+            continue
+        repo = next(d for org in ('full-work', 'full-aigc')
+                    if ((d := ROOT.parent / (org+'-plugins-repositories') / item['localDirectory']) / '.git').exists())
+        source = './plugins/' + name
+        package = output / source
+        copy_package(repo, package, output / 'antigravity' / name)
+        pkg = read(package / 'plugin.json')
+        panel = read(package / '.zcode-plugin/plugin.json')
+        interface = pkg['extensions']['com.openai']['interface']
+        version = pkg['version']
+        basic = dict(name=name, version=version, source=source, description=pkg['description'])
+        claude.append(basic)
+        codex.append({**basic, 'source': {'source':'local', 'path':source}, 'interface':interface,
+                      'category':item['category'], 'policy':{'installation':'AVAILABLE','authentication':'ON_USE'}})
+        zcode.append({**basic, 'displayName':panel['displayName'], 'description_i18n':panel['description_i18n'],
+                      'componentTypes':['skill','ui'] if 'ui' in panel else ['skill'],
+                      'category':entries[name]['category'], 'icon':source+'/'+item['logo'],
+                      **{k:panel[k] for k in ('homepage','termsOfService','privacyPolicy','examplePrompts_i18n',
+                                              'displayName_i18n') if k in panel}})
+        kimi.append(dict(id=name, displayName=interface['displayName'], source=source))
+    header = dict(name=NAME, owner=owner, description=desc)
+    write(output / 'marketplace.json', dict(**header, plugins=zcode, description_i18n={'en':'Full Work local packages','zh-CN':desc}))
+    write(output / '.agents/plugins/marketplace.json', dict(**header, plugins=codex))
+    write(output / '.claude-plugin/marketplace.json', dict(**header, plugins=claude))
+    write(output / 'kimi-marketplace.json', dict(version='2', displayName=desc, plugins=kimi))
+    print(f'{len(codex)} plugins in {output}')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', type=Path, help='新的输出目录')
+    build(parser.parse_args().output.resolve())

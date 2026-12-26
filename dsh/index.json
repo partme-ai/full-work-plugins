@@ -1,26 +1,26 @@
 {
   "format": 1,
   "title": "Full Work Plugins（办公提效工具）",
-  "description": "Full Work plugin marketplace for Codex, ZCode, and Kimi Code: enterprise messaging, documents, spreadsheets, calendars, and tasks.",
+  "description": "Office and creative plugins for Codex, ZCode, Kimi Code, Claude Code, Antigravity and other compatible agents.",
   "metadata": {},
   "plugins": [
     {
       "name": "dingtalk-cli",
       "title": "DingTalk CLI (Office Collaboration)",
       "description": "Use the local DingTalk Workspace CLI for messages, docs, tables, calendars, and tasks.",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.2/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.3/assets/logo.png",
       "homepage": "https://github.com/full-work-plugins/dingtalk-cli-plugin",
       "repository": {
         "url": "https://github.com/full-work-plugins/dingtalk-cli-plugin"
       },
       "versions": [
         {
-          "version": "0.1.2",
-          "publishTimestamp": 1794389550,
+          "version": "0.1.3",
+          "publishTimestamp": 1798315759,
           "source": {
             "type": "git",
             "url": "https://github.com/full-work-plugins/dingtalk-cli-plugin",
-            "commit": "fad50a3fde2559c94b14ffa2a52dac49244b50b3"
+            "commit": "e4cf20210f30f90e8cedbe3645631ecb3693e05c"
           }
         }
       ]
@@ -29,19 +29,19 @@
       "name": "lark-cli",
       "title": "Lark CLI (Office Collaboration)",
       "description": "Use the local Lark CLI for docs, sheets, Base, messages, and calendars.",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.2/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.3/assets/logo.png",
       "homepage": "https://github.com/full-work-plugins/lark-cli-plugin",
       "repository": {
         "url": "https://github.com/full-work-plugins/lark-cli-plugin"
       },
       "versions": [
         {
-          "version": "0.1.2",
-          "publishTimestamp": 1794389554,
+          "version": "0.1.3",
+          "publishTimestamp": 1798315759,
           "source": {
             "type": "git",
             "url": "https://github.com/full-work-plugins/lark-cli-plugin",
-            "commit": "e02ea3dd5c1d846ee18328fadeda059ad47a0180"
+            "commit": "0d78553767cca653d92c668825cd9a2248955371"
           }
         }
       ]
@@ -50,19 +50,19 @@
       "name": "tencent-meeting-cli",
       "title": "Tencent Meeting CLI (Office Collaboration)",
       "description": "Use the local Tencent Meeting CLI for OAuth2 authentication, meetings, recordings, and attendee reports.",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/tencent-meeting-cli-plugin@v0.1.1/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/tencent-meeting-cli-plugin@v0.1.3/assets/logo.png",
       "homepage": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin",
       "repository": {
         "url": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin"
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1794389557,
+          "version": "0.1.3",
+          "publishTimestamp": 1798315759,
           "source": {
             "type": "git",
             "url": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin",
-            "commit": "d1cb1a1aff2e4e7fbf461d559ca5e492f20bfab2"
+            "commit": "74285d101019db2170bbb155727bd368d943f106"
           }
         }
       ]
@@ -71,19 +71,19 @@
       "name": "wecom-cli",
       "title": "WeCom CLI (Office Collaboration)",
       "description": "Use the local WeCom CLI for messages, docs, sheets, mail, meetings, and tasks.",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.2/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.3/assets/logo.png",
       "homepage": "https://github.com/full-work-plugins/wecom-cli-plugin",
       "repository": {
         "url": "https://github.com/full-work-plugins/wecom-cli-plugin"
       },
       "versions": [
         {
-          "version": "0.1.2",
-          "publishTimestamp": 1794389561,
+          "version": "0.1.3",
+          "publishTimestamp": 1798315759,
           "source": {
             "type": "git",
             "url": "https://github.com/full-work-plugins/wecom-cli-plugin",
-            "commit": "6de765aa56ba4575c9d3c7ac2bc26947933db243"
+            "commit": "c695914559df919c66c77d3aacd3521ddd192278"
           }
         }
       ]
@@ -92,19 +92,19 @@
       "name": "cadcraft",
       "title": "CADCraft（三维制图）",
       "description": "画房间平面、法兰孔系和零件标注：毫米坐标、图层与出图比例都能逐项复核。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/cadcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-      "homepage": "https://github.com/full-aigc-plugins/cadcraft-plugin",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/cadcraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png",
+      "homepage": "https://github.com/full-work-plugins/cadcraft-plugin",
       "repository": {
-        "url": "https://github.com/full-aigc-plugins/cadcraft-plugin"
+        "url": "https://github.com/full-work-plugins/cadcraft-plugin"
       },
       "versions": [
         {
-          "version": "0.1.0-dev.20261111.1",
-          "publishTimestamp": 1794389565,
+          "version": "0.2.4-dev.20261227.1",
+          "publishTimestamp": 1798315759,
           "source": {
             "type": "git",
-            "url": "https://github.com/full-aigc-plugins/cadcraft-plugin",
-            "commit": "620e5d44199c52431154a9ac1eed81742e780b93"
+            "url": "https://github.com/full-work-plugins/cadcraft-plugin",
+            "commit": "d798ba117c3fa6eda48be81bbd17656d9d5d4028"
           }
         }
       ]
@@ -113,19 +113,19 @@
       "name": "deckcraft",
       "title": "DeckCraft（演示文稿）",
       "description": "一句话生成可编辑演示文稿：路演、周报、培训和数据叙事，母版、版式与讲稿都能继续改。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/deckcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-      "homepage": "https://github.com/full-aigc-plugins/deckcraft-plugin",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/deckcraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png",
+      "homepage": "https://github.com/full-work-plugins/deckcraft-plugin",
       "repository": {
-        "url": "https://github.com/full-aigc-plugins/deckcraft-plugin"
+        "url": "https://github.com/full-work-plugins/deckcraft-plugin"
       },
       "versions": [
         {
-          "version": "0.1.0-dev.20261111.1",
-          "publishTimestamp": 1794389569,
+          "version": "0.2.4-dev.20261227.1",
+          "publishTimestamp": 1798315759,
           "source": {
             "type": "git",
-            "url": "https://github.com/full-aigc-plugins/deckcraft-plugin",
-            "commit": "4f1b62baa25258c72a81387707728bfe0d795bb8"
+            "url": "https://github.com/full-work-plugins/deckcraft-plugin",
+            "commit": "376c7f1d9886de0a6f566b9762d598148fa91169"
           }
         }
       ]
@@ -134,19 +134,19 @@
       "name": "designcraft",
       "title": "DesignCraft（页面排版）",
       "description": "海报、长文档、刊物和画册一次排好：母版、页码与出血统一处理，导出 PDF、IDML 或 EPUB。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/designcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-      "homepage": "https://github.com/full-aigc-plugins/designcraft-plugin",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/designcraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png",
+      "homepage": "https://github.com/full-work-plugins/designcraft-plugin",
       "repository": {
-        "url": "https://github.com/full-aigc-plugins/designcraft-plugin"
+        "url": "https://github.com/full-work-plugins/designcraft-plugin"
       },
       "versions": [
         {
-          "version": "0.1.0-dev.20261111.1",
-          "publishTimestamp": 1794389574,
+          "version": "0.2.4-dev.20261227.1",
+          "publishTimestamp": 1798315759,
           "source": {
             "type": "git",
-            "url": "https://github.com/full-aigc-plugins/designcraft-plugin",
-            "commit": "930924e49855f3557d9a604ed0f62594a8097cba"
+            "url": "https://github.com/full-work-plugins/designcraft-plugin",
+            "commit": "1b031ba2793ffd51e14a7498c6de3ff926b5aa9b"
           }
         }
       ]
@@ -155,10 +155,10 @@
       "name": "effectcraft",
       "title": "EffectCraft（动态图形）",
       "description": "做可编辑动态图形：合成、关键帧、表达式、摄像机、遮罩与跟踪，渲染设置完整保留。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/effectcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-      "homepage": "https://github.com/full-aigc-plugins/effectcraft-plugin",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/effectcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
+      "homepage": "https://github.com/full-work-plugins/effectcraft-plugin",
       "repository": {
-        "url": "https://github.com/full-aigc-plugins/effectcraft-plugin"
+        "url": "https://github.com/full-work-plugins/effectcraft-plugin"
       },
       "versions": [
         {
@@ -166,7 +166,7 @@
           "publishTimestamp": 1794389579,
           "source": {
             "type": "git",
-            "url": "https://github.com/full-aigc-plugins/effectcraft-plugin",
+            "url": "https://github.com/full-work-plugins/effectcraft-plugin",
             "commit": "61c3648fcdf6e547b036bc1280e5c5f96285977d"
           }
         }
@@ -176,10 +176,10 @@
       "name": "figcraft",
       "title": "FigCraft（设计稿编辑）",
       "description": "在对话里做可编辑设计稿：线框、设计系统、明暗主题、原型流与开发交接。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/figcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-      "homepage": "https://github.com/full-aigc-plugins/figcraft-plugin",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/figcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
+      "homepage": "https://github.com/full-work-plugins/figcraft-plugin",
       "repository": {
-        "url": "https://github.com/full-aigc-plugins/figcraft-plugin"
+        "url": "https://github.com/full-work-plugins/figcraft-plugin"
       },
       "versions": [
         {
@@ -187,7 +187,7 @@
           "publishTimestamp": 1794389583,
           "source": {
             "type": "git",
-            "url": "https://github.com/full-aigc-plugins/figcraft-plugin",
+            "url": "https://github.com/full-work-plugins/figcraft-plugin",
             "commit": "9610ab123f80125e9b1daaf05228851b20760490"
           }
         }
@@ -197,10 +197,10 @@
       "name": "@full-aigc-plugins/filmcraft",
       "title": "FilmCraft（视频剪辑）",
       "description": "多机位剪辑、字幕、逐词转录、调色与导出，时间线和素材引用一并交付。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/filmcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-      "homepage": "https://github.com/full-aigc-plugins/filmcraft-plugin",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/filmcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
+      "homepage": "https://github.com/full-work-plugins/filmcraft-plugin",
       "repository": {
-        "url": "https://github.com/full-aigc-plugins/filmcraft-plugin"
+        "url": "https://github.com/full-work-plugins/filmcraft-plugin"
       },
       "versions": [
         {
@@ -208,7 +208,7 @@
           "publishTimestamp": 1794389587,
           "source": {
             "type": "git",
-            "url": "https://github.com/full-aigc-plugins/filmcraft-plugin",
+            "url": "https://github.com/full-work-plugins/filmcraft-plugin",
             "commit": "b50aa95883add76a15df22bc71ad3ba200a61d32"
           }
         }
@@ -218,19 +218,19 @@
       "name": "gridcraft",
       "title": "GridCraft（电子表格）",
       "description": "预算、对账、清洗、销售汇总与公式审计：单位和来源保留，公式随时可重算。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/gridcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-      "homepage": "https://github.com/full-aigc-plugins/gridcraft-plugin",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/gridcraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png",
+      "homepage": "https://github.com/full-work-plugins/gridcraft-plugin",
       "repository": {
-        "url": "https://github.com/full-aigc-plugins/gridcraft-plugin"
+        "url": "https://github.com/full-work-plugins/gridcraft-plugin"
       },
       "versions": [
         {
-          "version": "0.1.0-dev.20261111.1",
-          "publishTimestamp": 1794389591,
+          "version": "0.2.4-dev.20261227.1",
+          "publishTimestamp": 1798315759,
           "source": {
             "type": "git",
-            "url": "https://github.com/full-aigc-plugins/gridcraft-plugin",
-            "commit": "6b9971f2bbd8955928f8a33f1670bb1a8eece429"
+            "url": "https://github.com/full-work-plugins/gridcraft-plugin",
+            "commit": "59ee7d7b537ef884724c473b644f8a30ab6c8fa4"
           }
         }
       ]
@@ -239,10 +239,10 @@
       "name": "lightcraft",
       "title": "LightCraft（照片调色）",
       "description": "RAW 显影、风光人像、批量调色、曲线迁移与虚拟副本审稿，编辑全程非破坏。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/lightcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-      "homepage": "https://github.com/full-aigc-plugins/lightcraft-plugin",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lightcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
+      "homepage": "https://github.com/full-work-plugins/lightcraft-plugin",
       "repository": {
-        "url": "https://github.com/full-aigc-plugins/lightcraft-plugin"
+        "url": "https://github.com/full-work-plugins/lightcraft-plugin"
       },
       "versions": [
         {
@@ -250,7 +250,7 @@
           "publishTimestamp": 1794389596,
           "source": {
             "type": "git",
-            "url": "https://github.com/full-aigc-plugins/lightcraft-plugin",
+            "url": "https://github.com/full-work-plugins/lightcraft-plugin",
             "commit": "6eb1ec0d6f49be2ba902b46c0318662fe56e3a18"
           }
         }
@@ -260,19 +260,19 @@
       "name": "pdfcraft",
       "title": "PdfCraft（PDF 处理）",
       "description": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/pdfcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-      "homepage": "https://github.com/full-aigc-plugins/pdfcraft-plugin",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/pdfcraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png",
+      "homepage": "https://github.com/full-work-plugins/pdfcraft-plugin",
       "repository": {
-        "url": "https://github.com/full-aigc-plugins/pdfcraft-plugin"
+        "url": "https://github.com/full-work-plugins/pdfcraft-plugin"
       },
       "versions": [
         {
-          "version": "0.1.0-dev.20261111.1",
-          "publishTimestamp": 1794389600,
+          "version": "0.2.4-dev.20261227.1",
+          "publishTimestamp": 1798316196,
           "source": {
             "type": "git",
-            "url": "https://github.com/full-aigc-plugins/pdfcraft-plugin",
-            "commit": "a5fc5807d749db6b9d74a777757774ed1a68c239"
+            "url": "https://github.com/full-work-plugins/pdfcraft-plugin",
+            "commit": "b2adf55a71bf65df96f88e76ad97937f7c39b629"
           }
         }
       ]
@@ -281,19 +281,19 @@
       "name": "photocraft-plugin-harness",
       "title": "PhotoCraft（图片编辑）",
       "description": "图层、蒙版、抠图、修复与滤镜，支持文字和尺寸适配，工程可继续编辑并导出 PSD/PNG。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/photocraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-      "homepage": "https://github.com/full-aigc-plugins/photocraft-plugin",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/photocraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png",
+      "homepage": "https://github.com/full-work-plugins/photocraft-plugin",
       "repository": {
-        "url": "https://github.com/full-aigc-plugins/photocraft-plugin"
+        "url": "https://github.com/full-work-plugins/photocraft-plugin"
       },
       "versions": [
         {
-          "version": "0.1.0-dev.20261111.1",
-          "publishTimestamp": 1794389603,
+          "version": "0.2.4-dev.20261227.1",
+          "publishTimestamp": 1798315894,
           "source": {
             "type": "git",
-            "url": "https://github.com/full-aigc-plugins/photocraft-plugin",
-            "commit": "af4d9b002ef150a8fec36c7a79c309b07f881286"
+            "url": "https://github.com/full-work-plugins/photocraft-plugin",
+            "commit": "4674058493a3774a3bc7e33fa8e98467d715ef0a"
           }
         }
       ]
@@ -302,19 +302,19 @@
       "name": "soundcraft",
       "title": "SoundCraft（音频处理）",
       "description": "口播清理、多人响度、配音混音、剪辑与循环拼接，按段落和静音区间处理。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/soundcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-      "homepage": "https://github.com/full-aigc-plugins/soundcraft-plugin",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/soundcraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png",
+      "homepage": "https://github.com/full-work-plugins/soundcraft-plugin",
       "repository": {
-        "url": "https://github.com/full-aigc-plugins/soundcraft-plugin"
+        "url": "https://github.com/full-work-plugins/soundcraft-plugin"
       },
       "versions": [
         {
-          "version": "0.1.0-dev.20261111.1",
-          "publishTimestamp": 1794389607,
+          "version": "0.2.4-dev.20261227.1",
+          "publishTimestamp": 1798315759,
           "source": {
             "type": "git",
-            "url": "https://github.com/full-aigc-plugins/soundcraft-plugin",
-            "commit": "8d7e7a51aaddf3eb6c48bb553b817e5a3123bba0"
+            "url": "https://github.com/full-work-plugins/soundcraft-plugin",
+            "commit": "660cb12aa053aaaf3eb90ae9e63863b33217bd46"
           }
         }
       ]
@@ -323,19 +323,19 @@
       "name": "vectorcraft-plugin-runtime",
       "title": "VectorCraft（矢量设计）",
       "description": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/vectorcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-      "homepage": "https://github.com/full-aigc-plugins/vectorcraft-plugin",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png",
+      "homepage": "https://github.com/full-work-plugins/vectorcraft-plugin",
       "repository": {
-        "url": "https://github.com/full-aigc-plugins/vectorcraft-plugin"
+        "url": "https://github.com/full-work-plugins/vectorcraft-plugin"
       },
       "versions": [
         {
-          "version": "0.1.0-dev.20261111.1",
-          "publishTimestamp": 1794389949,
+          "version": "0.2.4-dev.20261227.1",
+          "publishTimestamp": 1798316196,
           "source": {
             "type": "git",
-            "url": "https://github.com/full-aigc-plugins/vectorcraft-plugin",
-            "commit": "c363183bf3b7b80a0e4fb624a10942899c817405"
+            "url": "https://github.com/full-work-plugins/vectorcraft-plugin",
+            "commit": "168187410656f4fb652e231c994b43870787135f"
           }
         }
       ]
@@ -344,19 +344,19 @@
       "name": "wordcraft",
       "title": "WordCraft（文档写作）",
       "description": "周报、纪要、报价、验收报告与简历：样式、目录、页码和题注保持一致，导出可编辑 Word。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/wordcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-      "homepage": "https://github.com/full-aigc-plugins/wordcraft-plugin",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wordcraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png",
+      "homepage": "https://github.com/full-work-plugins/wordcraft-plugin",
       "repository": {
-        "url": "https://github.com/full-aigc-plugins/wordcraft-plugin"
+        "url": "https://github.com/full-work-plugins/wordcraft-plugin"
       },
       "versions": [
         {
-          "version": "0.1.0-dev.20261111.1",
-          "publishTimestamp": 1794389611,
+          "version": "0.2.4-dev.20261227.1",
+          "publishTimestamp": 1798315759,
           "source": {
             "type": "git",
-            "url": "https://github.com/full-aigc-plugins/wordcraft-plugin",
-            "commit": "cab257061e6955e2ccbb63b381c40c8272581471"
+            "url": "https://github.com/full-work-plugins/wordcraft-plugin",
+            "commit": "cb35eaf0989edd50072033955526cd514cb4c686"
           }
         }
       ]

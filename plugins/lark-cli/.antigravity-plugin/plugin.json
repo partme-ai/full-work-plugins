@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "lark-cli",
+  "version": "0.1.3",
+  "description": "Use the local Lark CLI for docs, sheets, Base, messages, and calendars.",
+  "displayName": "Lark CLI (Office Collaboration)",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "PartMe.AI",
+    "url": "https://github.com/full-work-plugins"
+  },
+  "repository": "https://github.com/full-work-plugins/lark-cli-plugin",
+  "license": "Apache-2.0",
+  "suggestedPrompts": [
+    "帮我完成飞书 CLI 的授权，并确认当前登录的账号。授权完成后，告诉我接下来可以用飞书 CLI 做哪些事。",
+    "帮我在飞书文档里找最近的项目方案，把要点整理出来。",
+    "看看我明天的飞书日历，哪些会议需要提前准备？"
+  ]
+}

@@ -8,7 +8,7 @@ const target = path.join(root, "dist/local-marketplace");
 const staging = `${target}.tmp`;
 fs.rmSync(staging, { recursive: true, force: true });
 fs.mkdirSync(staging, { recursive: true });
-for (const relative of [".agents/plugins/marketplace.json", "marketplace.json", "kimi-marketplace.json"]) {
+for (const relative of [".agents/plugins/marketplace.json", ".claude-plugin/marketplace.json", "antigravity/marketplace.json", "marketplace.json", "kimi-marketplace.json"]) {
   fs.mkdirSync(path.dirname(path.join(staging, relative)), { recursive: true });
   fs.copyFileSync(path.join(root, relative), path.join(staging, relative));
 }

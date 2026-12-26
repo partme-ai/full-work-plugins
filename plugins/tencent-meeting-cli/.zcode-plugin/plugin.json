@@ -1,11 +1,11 @@
 {
   "name": "tencent-meeting-cli",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "description": "Use the local Tencent Meeting CLI for OAuth2 authentication, meetings, recordings, and attendee reports.",
   "author": {
     "name": "PartMe.AI"
   },
-  "homepage": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin",
+  "homepage": "https://meeting.tencent.com/",
   "repository": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin",
   "license": "Apache-2.0",
   "keywords": [
@@ -17,12 +17,30 @@
   ],
   "displayName": "Tencent Meeting CLI (Office Collaboration)",
   "description_i18n": {
-    "en": "Use the local Tencent Meeting CLI for OAuth2 authentication, meetings, recordings, and attendee reports.",
+    "en": "Tencent Meeting CLI workflows with OAuth2 setup, meeting management, recordings, and attendee reports.",
     "zh-CN": "腾讯会议 CLI 工作流：OAuth2 授权、会议管理、录制管理和参会报告查询。"
   },
   "skills": "./skills/",
   "displayName_i18n": {
     "en": "Tencent Meeting CLI (Office Collaboration)",
     "zh-CN": "腾讯会议 CLI"
+  },
+  "termsOfService": "https://rule.tencent.com/rule/ab9ea528-0bf1-47b3-a8c3-f001b98912e2",
+  "privacyPolicy": "https://privacy.qq.com/document/preview/4467add90f9d4baaabd790cb1cb08b26",
+  "examplePrompts_i18n": {
+    "zh-CN": [
+      "帮我完成腾讯会议 CLI 的授权，并告诉我接下来可以用腾讯会议 CLI 做哪些事。",
+      "看看我今天有哪些腾讯会议，时间和主题分别是什么。",
+      "帮我预约一个明天下午 3 点的项目同步会，创建前先给我确认。",
+      "查一下这场会议的录制，告诉我在哪里可以回看。",
+      "把这场会议的参会报告整理出来，列出参会人和参会时长。"
+    ],
+    "en": [
+      "Help me authorize the Tencent Meeting CLI and explain what I can do with it.",
+      "List the times and topics of my Tencent Meeting calls today.",
+      "Schedule a project sync for 3 PM tomorrow. Ask me to confirm before creating it.",
+      "Find the recording of this meeting and tell me where to watch it.",
+      "Summarize the attendance report for this meeting, listing each participant and how long they attended."
+    ]
   }
 }

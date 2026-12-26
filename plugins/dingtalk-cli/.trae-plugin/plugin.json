@@ -1,0 +1,28 @@
+{
+  "name": "dingtalk-cli",
+  "version": "0.1.3",
+  "description": "Use the local DingTalk Workspace CLI for messages, docs, tables, calendars, and tasks.",
+  "author": {
+    "name": "PartMe.AI",
+    "url": "https://github.com/full-work-plugins"
+  },
+  "repository": "https://github.com/full-work-plugins/dingtalk-cli-plugin",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "DingTalk CLI (Office Collaboration)",
+    "shortDescription": "DingTalk messages, documents, and calendars via local CLI.",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png",
+    "composerIconDark": "./assets/logo.png",
+    "defaultPrompt": [
+      "帮我完成钉钉的授权，并确认当前登录的组织账号。",
+      "看看钉钉 CLI 现在能不能正常使用，如果还没装好，引导我完成安装。",
+      "授权完成后，告诉我接下来可以用钉钉 CLI 做哪些事。"
+    ],
+    "websiteURL": "https://www.dingtalk.com/",
+    "privacyPolicyURL": "https://terms.alicdn.com/legal-agreement/terms/suit_bu1_dingtalk/suit_bu1_dingtalk202010070946_49604.html",
+    "termsOfServiceURL": "https://terms.alicdn.com/legal-agreement/terms/suit_bu1_dingtalk/suit_bu1_dingtalk202010200940_84493.html"
+  }
+}

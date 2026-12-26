@@ -1,13 +1,13 @@
 {
   "name": "deckcraft",
-  "version": "0.1.0-dev.20261111.1",
+  "version": "0.2.4-dev.20261227.1",
   "description": "一句话生成可编辑演示文稿：路演、周报、培训和数据叙事，母版、版式与讲稿都能继续改。",
   "author": {
-    "name": "Full AIGC Plugins",
-    "url": "https://github.com/full-aigc-plugins"
+    "name": "Full Work Plugins",
+    "url": "https://github.com/full-work-plugins"
   },
-  "homepage": "https://github.com/full-aigc-plugins/deckcraft-plugin",
-  "repository": "https://github.com/full-aigc-plugins/deckcraft-plugin",
+  "homepage": "https://github.com/full-work-plugins/deckcraft-plugin",
+  "repository": "https://github.com/full-work-plugins/deckcraft-plugin",
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "extensions": {

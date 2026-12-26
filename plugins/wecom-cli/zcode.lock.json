@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/zai-org/zcode-plugins",
+  "commit": "35fbf90512809331040e83ea07952b183cb78f8a",
+  "path": "plugins/wecom-cli",
+  "tree": "2e1830b382134749ffd84df66fc5f12f112f3a57",
+  "version": "0.1.1",
+  "homepage": "https://work.weixin.qq.com/",
+  "termsOfService": "https://work.weixin.qq.com/eula",
+  "privacyPolicy": "https://work.weixin.qq.com/privacy",
+  "examplePrompts_i18n": {
+    "zh-CN": [
+      "帮我完成企业微信 CLI 的授权，并告诉我接下来可以用企业微信 CLI 做哪些事。",
+      "看看企业微信里这个项目群最近的消息，把待办和负责人整理出来。",
+      "在企业微信文档里找最近的周报，把要点列出来。",
+      "查一下我明天的企业微信日程和会议安排。",
+      "把这份进度说明发到指定的企业微信群，发送前先给我确认。"
+    ],
+    "en": [
+      "Help me authorize the WeCom CLI and explain what I can do with it.",
+      "Review the recent messages in this WeCom project group and list the action items and their owners.",
+      "Find the latest weekly reports in WeCom Docs and list the key points.",
+      "Check my WeCom schedule and meetings for tomorrow.",
+      "Send this progress update to the specified WeCom group. Ask me to confirm before sending."
+    ]
+  },
+  "iconSha256": "2b6b8b2aaeb09f4965b28584e9c9805bb8b8df45b169f385e3a907c603fe075d"
+}

@@ -25,7 +25,7 @@ for plugin in catalog['candidatePlugins']:
     for field in ('displayName', 'description', 'shortDescription'):
         assert plugin[field] and plugin['localizations']['zh-CN'][field], (name, field)
     if plugin['status'] == 'release_candidate_installable':
-        assert plugin['repository'] == f'full-aigc-plugins/{plugin["localDirectory"]}'
+        assert plugin['repository'] == f'full-work-plugins/{plugin["localDirectory"]}'
         assert re.fullmatch(r'\d+\.\d+\.\d+-[\w.-]+', plugin['version'])
         release = next((item for item in releases if item['plugin'] == name and item['version'] == plugin['version']), None)
         assert release and re.fullmatch(r'[0-9a-f]{64}', release['archiveSha256']), name
@@ -37,10 +37,10 @@ for plugin in catalog['candidatePlugins']:
                 headers['Authorization'] = f'Bearer {token}'
             url = f'https://api.github.com/repos/{plugin["repository"]}/releases/tags/v{plugin["version"]}'
             with urlopen(Request(url, headers=headers), timeout=30) as response:
-                published = json.load(response)
-            assert published['tag_name'] == f'v{plugin["version"]}' and published['prerelease'] and not published['draft'], name
-            asset = next((item for item in published['assets'] if item['name'] == release['archive']), None)
-            assert asset and asset['size'] == release['bytes'], f'{name}: Release ZIP missing or size differs'
+                release_info = json.load(response)
+            assert release_info['tag_name'] == f'v{plugin["version"]}' and release_info['prerelease'] and not release_info['draft'], name
+            asset = next((item for item in release_info['assets'] if item['name'] == release['archive']), None)
+            assert asset and asset['size'] == release['bytes'] and asset.get('digest') == 'sha256:' + release['archiveSha256'], f'{name}: Release ZIP missing or size/digest differs'
         continue
     assert plugin['status'] == 'local_candidate'
     assert plugin['repository'] == f'full-work-plugins/{plugin["localDirectory"]}'

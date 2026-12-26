@@ -1,13 +1,13 @@
 {
   "name": "wordcraft",
-  "version": "0.1.0-dev.20261111.1",
+  "version": "0.2.4-dev.20261227.1",
   "description": "周报、纪要、报价、验收报告与简历：样式、目录、页码和题注保持一致，导出可编辑 Word。",
   "author": {
-    "name": "Full AIGC Plugins",
-    "url": "https://github.com/full-aigc-plugins"
+    "name": "Full Work Plugins",
+    "url": "https://github.com/full-work-plugins"
   },
-  "homepage": "https://github.com/full-aigc-plugins/wordcraft-plugin",
-  "repository": "https://github.com/full-aigc-plugins/wordcraft-plugin",
+  "homepage": "https://github.com/full-work-plugins/wordcraft-plugin",
+  "repository": "https://github.com/full-work-plugins/wordcraft-plugin",
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "extensions": {

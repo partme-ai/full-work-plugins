@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/zai-org/zcode-plugins",
+  "commit": "35fbf90512809331040e83ea07952b183cb78f8a",
+  "path": "plugins/lark-cli",
+  "tree": "c4965e8cd76f0aa84212f4de23c1a9886b826065",
+  "version": "0.1.2",
+  "homepage": "https://www.feishu.cn/",
+  "termsOfService": "https://www.feishu.cn/terms",
+  "privacyPolicy": "https://www.feishu.cn/privacy",
+  "examplePrompts_i18n": {
+    "zh-CN": [
+      "帮我完成飞书 CLI 的授权，并确认当前登录的账号。授权完成后，告诉我接下来可以用飞书 CLI 做哪些事。",
+      "帮我在飞书文档里找最近的项目方案，把要点整理出来。",
+      "看看我明天的飞书日历，哪些会议需要提前准备？",
+      "查一下飞书多维表格里本周的待办，按负责人列出来。",
+      "把这份会议纪要发到指定的飞书群，发送前先给我确认。"
+    ],
+    "en": [
+      "Help me authorize the Lark CLI and confirm my current account. Then explain what I can do with the CLI.",
+      "Find recent project proposals in my Lark Docs and summarize the key points.",
+      "Check my Lark calendar for tomorrow. Which meetings should I prepare for?",
+      "List this week's tasks from Lark Base by owner.",
+      "Send these meeting minutes to the specified Lark group. Ask me to confirm before sending."
+    ]
+  },
+  "iconSha256": "a54b5e4c874bbad7925342128686f2f4cf335d2714bbb936af8a3b83cccf150b"
+}
