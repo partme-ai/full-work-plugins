@@ -121,7 +121,7 @@
       "description": "画房间平面、法兰孔系和零件标注：毫米坐标、图层与出图比例都能逐项复核。",
       "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/cadcraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png",
       "interface": {
-        "displayName": "CADCraft（三维制图）",
+        "displayName": "CADCraft（二维制图）",
         "shortDescription": "画房间平面、法兰孔系和零件标注：毫米坐标、图层与出图比例都能逐项复核。",
         "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/cadcraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png"
       }

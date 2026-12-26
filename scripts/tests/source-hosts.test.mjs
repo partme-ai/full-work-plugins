@@ -60,6 +60,12 @@ for (const {id, localDirectory} of matches) {
     }
     const servers = file => json(file).mcpServers
     if (ui) {
+      const listing = catalog.candidatePlugins.find(p => p.id === id)
+      if (listing?.version === pkg.version) {
+        const title = json('kimi.plugin.json').interface.displayName
+        assert.equal(listing.displayName, title)
+        assert.equal(listing.localizations['zh-CN'].displayName, title)
+      }
       const name = id + '-editor'
       assert.equal(source.uiTree, git('rev-parse', head + ':ui-plugins/' + id))
       const surface = z.ui.surfaces[0]

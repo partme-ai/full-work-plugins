@@ -4,7 +4,7 @@
   "plugins": [
     {
       "id": "cadcraft",
-      "displayName": "CADCraft（三维制图）",
+      "displayName": "CADCraft（二维制图）",
       "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/cadcraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png",
       "source": "https://github.com/full-work-plugins/cadcraft-plugin/releases/download/v0.2.4-dev.20261227.1/cadcraft-plugin-0.2.4-dev.20261227.1.zip"
     },

@@ -88,7 +88,7 @@
         "sha256": "a0dbb004cbb989157c182d3ed9622e24abf290e13e38279ba5d08b0e0a4a98b6",
         "path": "cadcraft-plugin"
       },
-      "displayName": "CADCraft（三维制图）",
+      "displayName": "CADCraft（二维制图）",
       "description": "画房间平面、法兰孔系和零件标注：毫米坐标、图层与出图比例都能逐项复核。",
       "version": "0.2.4-dev.20261227.1",
       "category": "Creativity",

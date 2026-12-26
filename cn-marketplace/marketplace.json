@@ -10,7 +10,7 @@
         "url": "https://github.com/full-work-plugins/cadcraft-plugin.git",
         "ref": "v0.2.4-dev.20261227.1"
       },
-      "displayName": "CADCraft（三维制图）",
+      "displayName": "CADCraft（二维制图）",
       "description": "画房间平面、法兰孔系和零件标注：毫米坐标、图层与出图比例都能逐项复核。",
       "version": "0.2.4-dev.20261227.1",
       "category": "Creativity",
