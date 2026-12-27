@@ -29,6 +29,15 @@ for (const {id, localDirectory} of matches) {
     assert.equal(source.path, entry.source.slice(2))
     assert.equal(source.tree, git('rev-parse', head + ':' + source.path))
     const pkg = json('plugin.json')
+    // Codex 0.180.0 拒绝根清单 1.1.0。标准包由构建脚本单独生成。
+    const schema = 'https://agent-plugins.org/schemas/1.0.0/'
+    assert.equal(pkg.$schema, schema + 'plugin.schema.json')
+    assert.ok(pkg.extensions['com.openai'].interface.displayName.trim())
+    if (ui) assert.equal(json('mcp.json').$schema, schema + 'mcp.schema.json')
+    else assert.equal(existsSync(join(root, 'mcp.json')), false)
+    for (const file of ['.codex-plugin/plugin.json', 'kimi.plugin.json']) {
+      assert.equal(json(file).$schema, undefined, file + ' uses a native format')
+    }
     const ownMarket = json('.agents/plugins/marketplace.json').plugins[0]
     assert.equal(ownMarket.source.url, pkg.repository + '.git')
     assert.equal(ownMarket.source.ref, 'v' + pkg.version)

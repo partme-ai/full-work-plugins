@@ -15,6 +15,49 @@ spec.loader.exec_module(verify)
 
 
 class DesktopDistribution(unittest.TestCase):
+    def test_portable_export_preserves_legacy_package_and_runtime(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / 'source'
+            out = Path(tmp) / 'portable'
+            legacy = 'https://agent-plugins.org/schemas/1.0.0/'
+            current = 'https://agent-plugins.org/schemas/1.1.0/'
+            plugin = {'$schema': legacy + 'plugin.schema.json', 'name': 'sample',
+                      'extensions': {'com.openai': {'interface': {'displayName': '示例'}}}}
+            market.write(src / 'plugin.json', plugin)
+            market.write(src / 'mcp.json', {'$schema': legacy + 'mcp.schema.json', 'mcpServers': {}})
+            market.write(src / '.codex-plugin/plugin.json', {'name': 'sample'})
+            skill = src / 'skills/check/SKILL.md'
+            skill.parent.mkdir(parents=True)
+            skill.write_text('原始内容')
+            market.export_portable(src, out)
+            self.assertEqual(market.read(src / 'plugin.json'), plugin)
+            self.assertEqual(market.read(out / 'plugin.json')['displayName'], '示例')
+            self.assertEqual(market.read(out / 'plugin.json')['$schema'], current + 'plugin.schema.json')
+            self.assertEqual(market.read(out / 'mcp.json')['$schema'], current + 'mcp.schema.json')
+            self.assertEqual((out / 'skills/check/SKILL.md').read_bytes(), skill.read_bytes())
+            self.assertFalse((out / '.codex-plugin').exists())
+            with self.assertRaises(FileExistsError):
+                market.export_portable(src, out)
+
+    def test_skills_only_export_rejects_symlinks_and_unknown_versions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / 'source'
+            plugin = {'$schema': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
+                      'name': 'demo', 'extensions': {'com.openai': {'interface': {'displayName': '示例'}}}}
+            market.write(src / 'plugin.json', plugin)
+            market.write(src / 'skills/check/examples/input.json', {})
+            market.export_portable(src, Path(tmp) / 'ok')
+            self.assertFalse((Path(tmp) / 'ok/mcp.json').exists())
+            link = src / 'skills/check/escape'
+            link.symlink_to(Path(tmp))
+            with self.assertRaises(ValueError):
+                market.export_portable(src, Path(tmp) / 'bad')
+            link.unlink()
+            plugin['$schema'] = 'https://example.org/unsupported.json'
+            market.write(src / 'plugin.json', plugin)
+            with self.assertRaises(ValueError):
+                market.export_portable(src, Path(tmp) / 'unsupported')
+
     def test_host_catalogs_resolve_the_same_packages(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

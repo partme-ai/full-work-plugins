@@ -2,20 +2,22 @@
 
 面向非技术岗位的办公插件线，沿用 [Full Stack Plugins](https://github.com/partme-ai/full-stack-plugins) 的“市场仓 + 独立插件仓”结构。首批提供钉钉、飞书、企业微信和腾讯会议的本机 CLI 工作流，覆盖消息、文档、表格、日历与待办。
 
-办公市场还收录 13 个 Craft 创作插件，当前均为预发布候选。独立仓库已迁移至 [full-work-plugins](https://github.com/full-work-plugins)。其中 9 个与 ZCode 同名的插件已更新到 `0.2.4-dev.20261227.1`，其余 4 个沿用原版本。
+办公市场还收录 13 个 Craft 创作插件，当前均为预发布候选。独立仓库已迁移至 [full-work-plugins](https://github.com/full-work-plugins)。其中 9 个与 ZCode 同名的插件已更新到 `0.2.4-dev.20261227.2`，其余 4 个沿用原版本。
 
 对齐 ZCode 的本地开发包使用单独的市场目录。参见[源码版本、宿主入口与验证方法](docs/source-marketplace.md)。
 
-[下载 13 个插件的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.1)，解压后保留隐藏目录。Cursor CLI 可用包内的 `install-cursor.py` 配置项目。首次启动 Craft 编辑器需联网。请参阅[五个客户端的安装和核对方法](docs/source-marketplace.md#五个客户端的本地安装)。
+[下载 13 个插件的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.2)，解压后保留隐藏目录。Cursor CLI 可用包内的 `install-cursor.py` 配置项目。首次启动 Craft 编辑器需联网。请参阅[五个客户端的安装和核对方法](docs/source-marketplace.md#五个客户端的本地安装)。
+
+[Agent Plugins 1.1.0 标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.2/full-work-portable-1.1-2026.12.27-rc.2.zip)适用于支持该版本的客户端。Codex、ZCode、Kimi、Claude 和 Antigravity 可按[安装指南](docs/source-marketplace.md)选择兼容包或原生目录。两种包均包含 150 个技能。
 
 ## 插件目录与来源
 
 | 插件 | 本地插件目录 | 上游 CLI | 来源 |
 | --- | --- | --- | --- |
-| [钉钉 CLI v0.1.3](https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/tag/v0.1.3) | `../full-work-plugins-repositories/dingtalk-cli-plugin` | [DingTalk Workspace CLI](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli) | [ZCode dingtalk-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/dingtalk-cli) |
-| [飞书 CLI v0.1.3](https://github.com/full-work-plugins/lark-cli-plugin/releases/tag/v0.1.3) | `../full-work-plugins-repositories/lark-cli-plugin` | [Lark CLI](https://github.com/larksuite/cli) | [ZCode lark-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/lark-cli) |
-| [企业微信 CLI v0.1.4](https://github.com/full-work-plugins/wecom-cli-plugin/releases/tag/v0.1.4) | `../full-work-plugins-repositories/wecom-cli-plugin` | [WeCom CLI](https://github.com/WecomTeam/wecom-cli) | [ZCode wecom-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/wecom-cli) |
-| [腾讯会议 CLI v0.1.3](https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/tag/v0.1.3) | `../full-work-plugins-repositories/tencent-meeting-cli-plugin` | [Tencent Meeting CLI](https://github.com/TencentCloud/tencentmeeting-cli) | [ZCode tencent-meeting-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/tencent-meeting-cli) |
+| [钉钉 CLI v0.1.4](https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/tag/v0.1.4) | `../full-work-plugins-repositories/dingtalk-cli-plugin` | [DingTalk Workspace CLI](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli) | [ZCode dingtalk-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/dingtalk-cli) |
+| [飞书 CLI v0.1.4](https://github.com/full-work-plugins/lark-cli-plugin/releases/tag/v0.1.4) | `../full-work-plugins-repositories/lark-cli-plugin` | [Lark CLI](https://github.com/larksuite/cli) | [ZCode lark-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/lark-cli) |
+| [企业微信 CLI v0.1.5](https://github.com/full-work-plugins/wecom-cli-plugin/releases/tag/v0.1.5) | `../full-work-plugins-repositories/wecom-cli-plugin` | [WeCom CLI](https://github.com/WecomTeam/wecom-cli) | [ZCode wecom-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/wecom-cli) |
+| [腾讯会议 CLI v0.1.4](https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/tag/v0.1.4) | `../full-work-plugins-repositories/tencent-meeting-cli-plugin` | [Tencent Meeting CLI](https://github.com/TencentCloud/tencentmeeting-cli) | [ZCode tencent-meeting-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/tencent-meeting-cli) |
 
 CADCraft、DeckCraft、DesignCraft、EffectCraft、FigCraft、FilmCraft、GridCraft、LightCraft、PdfCraft、PhotoCraft、SoundCraft、VectorCraft、WordCraft 的准确仓库、版本、中文展示名和图标路径记录于 [`catalog.json`](catalog.json)；ZIP 资产、SHA-256 与 Release 来源记录于 [`docs/craft-marketplace-candidate-releases.json`](docs/craft-marketplace-candidate-releases.json)。Codex 安装本市场的轻量入口，首次启动编辑器时使用 Node.js 与 Python 3 按 SHA-256 下载、解包完整 Release ZIP；ZCode 从校验过摘要的 Release ZIP 安装，单个 ZIP 条目超过宿主限制时回退到固定 Git 标签。Craft 的独立实现仍在原仓库维护。
 

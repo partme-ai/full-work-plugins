@@ -8,7 +8,7 @@
       "displayName": "DingTalk CLI (Office Collaboration)",
       "repository": "full-work-plugins/dingtalk-cli-plugin",
       "localDirectory": "dingtalk-cli-plugin",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -29,14 +29,14 @@
         }
       },
       "logo": "assets/logo.png",
-      "antigravitySha256": "6abfb985705581946722874cae4315baa63dcc6ec28d85456c607aa87754f34b"
+      "antigravitySha256": "b3bd75d4e83b9059657f20b58de83188ecbe20c6998b8bfc18485d0e6001eb62"
     },
     {
       "id": "lark-cli",
       "displayName": "Lark CLI (Office Collaboration)",
       "repository": "full-work-plugins/lark-cli-plugin",
       "localDirectory": "lark-cli-plugin",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -57,14 +57,14 @@
         }
       },
       "logo": "assets/logo.png",
-      "antigravitySha256": "2ef5e2a5cfb4c5ff925e277f607837c0767acb46589f1c3fc131c0794306e716"
+      "antigravitySha256": "d9ad01a447a8cb61264534be13e6229ee5ffff212fc948d5d81c28f6a1185ce8"
     },
     {
       "id": "tencent-meeting-cli",
       "displayName": "Tencent Meeting CLI (Office Collaboration)",
       "repository": "full-work-plugins/tencent-meeting-cli-plugin",
       "localDirectory": "tencent-meeting-cli-plugin",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -85,14 +85,14 @@
         }
       },
       "logo": "assets/logo.png",
-      "antigravitySha256": "e6cbd80961fa8b2dd9ad683a385c6a277f96b75e4d481f374acf1cdc97f8bda8"
+      "antigravitySha256": "6a6ff25acf8a72db01c99ba1aadbda689cedd4c32eba11773d3dcaddcc3a7e9c"
     },
     {
       "id": "wecom-cli",
       "displayName": "WeCom CLI (Office Collaboration)",
       "repository": "full-work-plugins/wecom-cli-plugin",
       "localDirectory": "wecom-cli-plugin",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -113,7 +113,7 @@
         }
       },
       "logo": "assets/logo.png",
-      "antigravitySha256": "032a2f1f26f5e5d6d1ee667d1572f45851b9fa09d41b9cb4579aae143edc3d78"
+      "antigravitySha256": "4e25f68a95253df2f90dd8cde9151cc223fa1fd3867af5ea6f9e9e44f65fc7eb"
     }
   ],
   "candidatePlugins": [
@@ -122,7 +122,7 @@
       "displayName": "CADCraft（二维制图）",
       "repository": "full-work-plugins/cadcraft-plugin",
       "localDirectory": "cadcraft-plugin",
-      "version": "0.2.4-dev.20261227.1",
+      "version": "0.2.4-dev.20261227.2",
       "status": "release_candidate_installable",
       "releaseGate": "docs/verification/release-candidate.json",
       "description": "画房间平面、法兰孔系和零件标注：毫米坐标、图层与出图比例都能逐项复核。",
@@ -152,14 +152,14 @@
         "icon": "ruler",
         "availability": "session"
       },
-      "antigravitySha256": "f554fcf002ea42936b33e01bdc8afe5b6a0bcc58314f858e94d30d5e3cafc6f6"
+      "antigravitySha256": "f95027f3a40b59c5061147871af1772497ea0e29dad1fcf844bcd5cb5e22bfce"
     },
     {
       "id": "deckcraft",
       "displayName": "DeckCraft（演示文稿）",
       "repository": "full-work-plugins/deckcraft-plugin",
       "localDirectory": "deckcraft-plugin",
-      "version": "0.2.4-dev.20261227.1",
+      "version": "0.2.4-dev.20261227.2",
       "status": "release_candidate_installable",
       "releaseGate": "docs/verification/release-candidate.json",
       "description": "一句话生成可编辑演示文稿：路演、周报、培训和数据叙事，母版、版式与讲稿都能继续改。",
@@ -189,14 +189,14 @@
         "icon": "presentation",
         "availability": "session"
       },
-      "antigravitySha256": "c26e172165f2b0c11b8da5e913e9e2c4e82e521a3f65e4d45fdf8df39990d3bc"
+      "antigravitySha256": "9fc49ca07a39244f44cfcb03453412476ff0f2e12f2699ba36aff541196e0bed"
     },
     {
       "id": "designcraft",
       "displayName": "DesignCraft（页面排版）",
       "repository": "full-work-plugins/designcraft-plugin",
       "localDirectory": "designcraft-plugin",
-      "version": "0.2.4-dev.20261227.1",
+      "version": "0.2.4-dev.20261227.2",
       "status": "release_candidate_installable",
       "releaseGate": "docs/verification/release-candidate.json",
       "description": "海报、长文档、刊物和画册一次排好：母版、页码与出血统一处理，导出 PDF、IDML 或 EPUB。",
@@ -226,7 +226,7 @@
         "icon": "layout",
         "availability": "session"
       },
-      "antigravitySha256": "bd78ef879d111fadd30175c4dd938ea9719884c6a7384a0fea3be6c396406f76"
+      "antigravitySha256": "91063b5f50f4894c6c22c21d63d69f536432d3fba12711c49fbf86900a5a57f5"
     },
     {
       "id": "effectcraft",
@@ -341,7 +341,7 @@
       "displayName": "GridCraft（电子表格）",
       "repository": "full-work-plugins/gridcraft-plugin",
       "localDirectory": "gridcraft-plugin",
-      "version": "0.2.4-dev.20261227.1",
+      "version": "0.2.4-dev.20261227.2",
       "status": "release_candidate_installable",
       "releaseGate": "docs/verification/release-candidate.json",
       "description": "预算、对账、清洗、销售汇总与公式审计：单位和来源保留，公式随时可重算。",
@@ -371,7 +371,7 @@
         "icon": "table",
         "availability": "session"
       },
-      "antigravitySha256": "a228343acd5fcf43d769e581f6fd5f2c521772999a7d93d74471369e4a489afe"
+      "antigravitySha256": "a48ab5cba6bfd8a084a6957db8108fbb96d2ac2007b3c6e4c2873096f0180fdd"
     },
     {
       "id": "lightcraft",
@@ -414,7 +414,7 @@
       "displayName": "PdfCraft（PDF 处理）",
       "repository": "full-work-plugins/pdfcraft-plugin",
       "localDirectory": "pdfcraft-plugin",
-      "version": "0.2.4-dev.20261227.1",
+      "version": "0.2.4-dev.20261227.2",
       "status": "release_candidate_installable",
       "releaseGate": "docs/verification/release-candidate.json",
       "description": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
@@ -444,14 +444,14 @@
         "icon": "file-text",
         "availability": "session"
       },
-      "antigravitySha256": "1549264e8453d97ac9b335deaf814152d579b265a832c903934473fc46b6a804"
+      "antigravitySha256": "4d8299ef16e093c445d0b5bd5ef001c71bcffef9cc02c333e984004541fd5add"
     },
     {
       "id": "photocraft",
       "displayName": "PhotoCraft（图片编辑）",
       "repository": "full-work-plugins/photocraft-plugin",
       "localDirectory": "photocraft-plugin",
-      "version": "0.2.4-dev.20261227.1",
+      "version": "0.2.4-dev.20261227.2",
       "status": "release_candidate_installable",
       "releaseGate": "docs/verification/release-candidate.json",
       "description": "图层、蒙版、抠图、修复与滤镜，支持文字和尺寸适配，工程可继续编辑并导出 PSD/PNG。",
@@ -481,14 +481,14 @@
         "icon": "image",
         "availability": "session"
       },
-      "antigravitySha256": "98388b6d775195c6fcdde7b5166e433cc2ac623f46a1ddc96d8ac94e456077be"
+      "antigravitySha256": "a02cff3ac555fecbd7970f540a4be64239d879f883e8242c6f5ce385d932d78c"
     },
     {
       "id": "soundcraft",
       "displayName": "SoundCraft（音频处理）",
       "repository": "full-work-plugins/soundcraft-plugin",
       "localDirectory": "soundcraft-plugin",
-      "version": "0.2.4-dev.20261227.1",
+      "version": "0.2.4-dev.20261227.2",
       "status": "release_candidate_installable",
       "releaseGate": "docs/verification/release-candidate.json",
       "description": "口播清理、多人响度、配音混音、剪辑与循环拼接，按段落和静音区间处理。",
@@ -518,14 +518,14 @@
         "icon": "music",
         "availability": "session"
       },
-      "antigravitySha256": "4e721c7f00f6bf54fd5162c6baa1a7cff53b911d31a40b40d3a7ee3b7d2121b3"
+      "antigravitySha256": "9278792fbe8bbacb112957ab1a20b538cc2e1c5949b402ea4b5d8ac3c4123fc9"
     },
     {
       "id": "vectorcraft",
       "displayName": "VectorCraft（矢量设计）",
       "repository": "full-work-plugins/vectorcraft-plugin",
       "localDirectory": "vectorcraft-plugin",
-      "version": "0.2.4-dev.20261227.1",
+      "version": "0.2.4-dev.20261227.2",
       "status": "release_candidate_installable",
       "releaseGate": "docs/verification/release-candidate.json",
       "description": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
@@ -555,14 +555,14 @@
         "icon": "pen-tool",
         "availability": "session"
       },
-      "antigravitySha256": "b2b465e58307daec2374f6dd94769faf9fe7f8f0403cc6e3f9e60e720badc380"
+      "antigravitySha256": "ce104c41836bbd700011cd020450e3af8d9b53193b5e9e42a580fee984cd5c29"
     },
     {
       "id": "wordcraft",
       "displayName": "WordCraft（文档写作）",
       "repository": "full-work-plugins/wordcraft-plugin",
       "localDirectory": "wordcraft-plugin",
-      "version": "0.2.4-dev.20261227.1",
+      "version": "0.2.4-dev.20261227.2",
       "status": "release_candidate_installable",
       "releaseGate": "docs/verification/release-candidate.json",
       "description": "周报、纪要、报价、验收报告与简历：样式、目录、页码和题注保持一致，导出可编辑 Word。",
@@ -592,7 +592,7 @@
         "icon": "file-text",
         "availability": "session"
       },
-      "antigravitySha256": "829d87776f57a1d460c1227fb11d5bf672467557ac43d721d2c59d19ff87fa5b"
+      "antigravitySha256": "e616d2024ad5d7cc73a29a7acc077134fa481c6ec0eb1f863baae391ae4e2ac7"
     }
   ]
 }

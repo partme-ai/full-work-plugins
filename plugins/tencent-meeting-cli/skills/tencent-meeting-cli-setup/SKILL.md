@@ -1,9 +1,40 @@
 ---
 name: tencent-meeting-cli-setup
-description: Set up Tencent Meeting CLI (tmeet) when installation, OAuth2 login, or authentication checks are needed. Resolve missing executables and verify readiness without exposing credentials.
+description: 当用户要检查或安装腾讯会议 tmeet、确认登录身份或排查授权时使用。Set up Tencent Meeting CLI (tmeet) when installation, OAuth2 login, or authentication checks are needed. Resolve missing executables and verify readiness without exposing credentials.
 ---
 
 # 设置腾讯会议 CLI
+
+## 快速开始
+
+- “我换了电脑，查下 tmeet 能不能用，不要创建会议。”
+- “只检查腾讯会议登录准备所需的当前系统、命令位置和预期账号，先给我缺项清单。”
+- “帮我复核腾讯会议登录准备，重点排查是否用创建测试会议来验证登录，按证据逐项说明。”
+
+## 能力边界说明
+
+会议组织者什么时候用本技能？需要腾讯会议登录准备时，个人直接说目标。团队可补充偏好（不启动登录）、保留项和复核人代号。
+
+- **擅长**　检查当前系统、制定腾讯会议登录准备步骤、复核预期账号。
+- **需补材料**　当前系统不明时给样本或说明；命令位置有歧义时给范围；预期账号未定时先给方案。
+- **不适用**　代替主持人授予录制访问权，请请主持人从官方入口调整共享范围。不能代登录，改用本人授权入口；不能用写操作试权限，改查状态。
+
+**禁止行为与隐私**　最小权限。入会链接、会议口令与成员信息用代号替换。不记录口令、令牌、扫码内容或完整响应。授权链接只交给本人，不写入报告。禁止猜测数据或编造成功。
+
+## 工作流
+
+### Step 1　确认意图
+先用当前命令帮助确认版本和参数，未授权时只列待办。
+### Step 2　检查输入
+核对账号、时区和会议归属。信息不足先按只读假设列方案，再问会改变结果的缺项。
+### Step 3　安排顺序
+多项任务先保全邀请名单和录制共享范围，再处理影响判断的输入，最后调整偏好。
+### Step 4　按下文操作
+已授权安装时按官方步骤执行并回查版本；登录交给账号本人。
+### Step 5　验证结果
+只读请求只汇报观测。实际执行后，分别记录版本、身份和业务权限，未验证项留空。说明判断依据，缺证据标待核。
+
+## 具体操作
 
 检查 CLI 安装和 OAuth2 登录状态。插件名为 `tencent-meeting-cli`，官方仓库为 `TencentCloud/tencentmeeting-cli`，npm 包为 `@tencentcloud/tmeet`，实际可执行命令为 `tmeet`。
 
@@ -52,3 +83,22 @@ description: Set up Tencent Meeting CLI (tmeet) when installation, OAuth2 login,
 
 - [腾讯会议 CLI 官方仓库](https://github.com/TencentCloud/tencentmeeting-cli)
 - [腾讯会议开放平台](https://meeting.tencent.com/)
+
+## Gotchas（常见误区）
+
+1. **范围不清**　先答“暂按只读处理，缺少当前系统，请给脱敏样本或可访问位置”。不要只贴报错。
+2. **用创建测试会议来验证登录**　先查帮助和只读账号状态，缺授权时只给登录入口。
+3. **只用会议主题匹配重复会议**　联合核对会议标识和起止时间，必要时脱敏列出候选。
+4. **中途断开**　先核对本机状态与已生成的配置，不重置凭据。
+5. **只看成功提示**　先核实预期账号，再给状态摘要和缺少的权限。
+
+## FAQ
+
+**哪些信息必须先定？** 先确认当前系统、命令位置和预期账号。只要建议时可用虚构例子。
+**能改默认值吗？** 可以指定不启动登录，和原要求冲突时先并列差异。
+**最容易错在哪？** 用创建测试会议来验证登录。先查帮助和只读账号状态，缺授权时只给登录入口。
+**如何独立检查？** 联合核对会议标识和起止时间，必要时脱敏列出候选。
+**超时能再来一次吗？** 先核对本机状态与已生成的配置，不重置凭据。
+**团队交接看什么？** 交付状态摘要和缺少的权限。本例逐项核对是否满足“版本和登录状态各自可查，没有新建会议”。
+
+遇到误用读[反例与修正](references/anti-patterns.md)，遇到缺项、冲突或交接读[进阶问答](references/faq-deep.md)。 试跑前可先看[带预期结果的请求](examples/review.json)。

@@ -58,6 +58,46 @@ def validate_local_size(package):
         raise ValueError(f'{package.name} 超过 MiniMax Code 的总计 64 MiB 限制')
 
 
+def export_portable(package, dest):
+    """从已筛选的本地包导出 1.1.0。旧客户端直接安装原目录，保留原生清单。"""
+    legacy = 'https://agent-plugins.org/schemas/1.0.0/'
+    current = 'https://agent-plugins.org/schemas/1.1.0/'
+    manifests = {}
+    for kind in ('plugin', 'mcp'):
+        path = package / (kind + '.json')
+        if kind == 'mcp' and not path.exists():
+            continue
+        if path.is_symlink():
+            raise ValueError(f'不允许链接清单 {path}')
+        data = read(path)
+        suffix = kind + '.schema.json'
+        if data.get('$schema') != legacy + suffix:
+            raise ValueError(f'未识别的兼容包版本 {path}')
+        data['$schema'] = current + suffix
+        manifests[path.name] = data
+    manifest = manifests['plugin.json']
+    manifest['displayName'] = manifest['extensions']['com.openai']['interface']['displayName']
+    if not manifest['displayName'].strip():
+        raise ValueError(f'{package.name} 缺少展示名称')
+    # MCP 启动器、技能脚本、图标和许可证保留原始相对位置。
+    files = []
+    for path in package.rglob('*'):
+        if path.is_symlink():
+            raise ValueError(f'不允许链接到包外的资源 {path}')
+        rel = path.relative_to(package)
+        if path.is_file() and (rel.parts[0] in {'skills', 'ui', 'assets'} or
+                               rel.name.startswith(('LICENSE', 'NOTICE', 'THIRD_PARTY', 'THIRD-PARTY')) or
+                               rel.as_posix() in {'PRIVACY.md', 'TERMS.md', 'ATTRIBUTION.md', 'document-templates.json'}):
+            files.append(rel)
+    dest.mkdir(parents=True, exist_ok=False)
+    for filename, data in manifests.items():
+        write(dest / filename, data)
+    for rel in files:
+        (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(package / rel, dest / rel)
+    validate_local_size(dest)
+
+
 def copy_package(repo, package, native):
     tracked = subprocess.check_output(['git', '-C', repo, 'ls-files', '-z']).decode().split('\0')
     selected = set(HOSTS)
@@ -84,7 +124,7 @@ def copy_package(repo, package, native):
         shutil.copy2(source, dest)
 
 
-def build(output):
+def build(output, portable=False):
     catalog = read(ROOT / 'catalog.json')
     subprocess.run(['node', '--test', ROOT / 'scripts/tests/source-hosts.test.mjs'], check=True)
     upstream = json.loads(subprocess.check_output(['git', '-C', ZCODE, 'show', 'HEAD:marketplace.json']))
@@ -103,6 +143,8 @@ def build(output):
         package = output / source
         copy_package(repo, package, output / 'antigravity' / name)
         validate_local_size(package)
+        if portable:
+            export_portable(package, output / 'portable-1.1' / name)
         pkg = read(package / 'plugin.json')
         panel = read(package / '.zcode-plugin/plugin.json')
         interface = pkg['extensions']['com.openai']['interface']
@@ -129,4 +171,6 @@ def build(output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path, help='新的输出目录')
-    build(parser.parse_args().output.resolve())
+    parser.add_argument('--portable', action='store_true', help='另行导出 Agent Plugins 1.1.0 标准目录')
+    args = parser.parse_args()
+    build(args.output.resolve(), args.portable)

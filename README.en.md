@@ -2,18 +2,20 @@
 
 A marketplace line for everyday office work, following the catalog plus independent package layout of [Full Stack Plugins](https://github.com/partme-ai/full-stack-plugins). The four released plugins wrap the DingTalk, Lark, WeCom, and Tencent Meeting CLIs for messaging, documents, spreadsheets, calendars, and tasks.
 
-The 13 Craft repositories now live under [full-work-plugins](https://github.com/full-work-plugins). Nine Craft plugins shared with ZCode are pinned to `0.2.4-dev.20261227.1`. The other four retain their previous versions. See [local source packages and verification](docs/source-marketplace.md) for the plugins shared with ZCode.
+The 13 Craft repositories now live under [full-work-plugins](https://github.com/full-work-plugins). Nine Craft plugins shared with ZCode are pinned to `0.2.4-dev.20261227.2`. The other four retain their previous versions. See [local source packages and verification](docs/source-marketplace.md) for the plugins shared with ZCode.
 
-[Download the lightweight bundle of 13 plugins](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.1). Keep hidden directories when extracting the ZIP. Use `install-cursor.py` for project setup with Cursor CLI. Craft downloads the pinned editor runtime on first use. See the [installation guide](docs/source-marketplace.md).
+[Download the lightweight bundle of 13 plugins](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.2). Keep hidden directories when extracting the ZIP. Use `install-cursor.py` for project setup with Cursor CLI. Craft downloads the pinned editor runtime on first use. See the [installation guide](docs/source-marketplace.md).
+
+The [Agent Plugins 1.1.0 bundle](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.2/full-work-portable-1.1-2026.12.27-rc.2.zip) is available for clients that support this version. See the [installation guide](docs/source-marketplace.md) for Codex, ZCode, Kimi, Claude and Antigravity. Both bundles contain the same 150 skills.
 
 ## Packages and sources
 
 | Plugin | Local package | CLI source | Workflow source |
 | --- | --- | --- | --- |
-| [DingTalk CLI v0.1.3](https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/tag/v0.1.3) | `../full-work-plugins-repositories/dingtalk-cli-plugin` | [DingTalk Workspace CLI](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli) | [ZCode dingtalk-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/dingtalk-cli) |
-| [Lark CLI v0.1.3](https://github.com/full-work-plugins/lark-cli-plugin/releases/tag/v0.1.3) | `../full-work-plugins-repositories/lark-cli-plugin` | [Lark CLI](https://github.com/larksuite/cli) | [ZCode lark-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/lark-cli) |
-| [WeCom CLI v0.1.4](https://github.com/full-work-plugins/wecom-cli-plugin/releases/tag/v0.1.4) | `../full-work-plugins-repositories/wecom-cli-plugin` | [WeCom CLI](https://github.com/WecomTeam/wecom-cli) | [ZCode wecom-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/wecom-cli) |
-| [Tencent Meeting CLI v0.1.3](https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/tag/v0.1.3) | `../full-work-plugins-repositories/tencent-meeting-cli-plugin` | [Tencent Meeting CLI](https://github.com/TencentCloud/tencentmeeting-cli) | [ZCode tencent-meeting-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/tencent-meeting-cli) |
+| [DingTalk CLI v0.1.4](https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/tag/v0.1.4) | `../full-work-plugins-repositories/dingtalk-cli-plugin` | [DingTalk Workspace CLI](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli) | [ZCode dingtalk-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/dingtalk-cli) |
+| [Lark CLI v0.1.4](https://github.com/full-work-plugins/lark-cli-plugin/releases/tag/v0.1.4) | `../full-work-plugins-repositories/lark-cli-plugin` | [Lark CLI](https://github.com/larksuite/cli) | [ZCode lark-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/lark-cli) |
+| [WeCom CLI v0.1.5](https://github.com/full-work-plugins/wecom-cli-plugin/releases/tag/v0.1.5) | `../full-work-plugins-repositories/wecom-cli-plugin` | [WeCom CLI](https://github.com/WecomTeam/wecom-cli) | [ZCode wecom-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/wecom-cli) |
+| [Tencent Meeting CLI v0.1.4](https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/tag/v0.1.4) | `../full-work-plugins-repositories/tencent-meeting-cli-plugin` | [Tencent Meeting CLI](https://github.com/TencentCloud/tencentmeeting-cli) | [ZCode tencent-meeting-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/tencent-meeting-cli) |
 
 ## Install and use
 

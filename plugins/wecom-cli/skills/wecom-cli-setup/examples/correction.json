@@ -1,0 +1,6 @@
+{
+  "request": "有人建议把 unauthorized 的子串当成功，帮我复核是否可靠。",
+  "intent": "辨认误用，先解释风险再给改法",
+  "expected": "精确比对整行，未知状态停止业务调用",
+  "avoid": "把 unauthorized 的子串当成功"
+}

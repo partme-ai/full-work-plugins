@@ -1,9 +1,9 @@
 {
   "name": "deckcraft",
-  "version": "0.2.4-dev.20261227.1",
+  "version": "0.2.4-dev.20261227.2",
   "archiveRoot": "deckcraft-plugin",
-  "url": "https://github.com/full-work-plugins/deckcraft-plugin/releases/download/v0.2.4-dev.20261227.1/deckcraft-plugin-0.2.4-dev.20261227.1.zip",
-  "sha256": "f610119c93d84808858d2dcfe9eb299828d452096d0129d6ab5a7de0a66efe92",
+  "url": "https://github.com/full-work-plugins/deckcraft-plugin/releases/download/v0.2.4-dev.20261227.2/deckcraft-plugin-0.2.4-dev.20261227.2.zip",
+  "sha256": "fb951ae36018e5aeb121b62d0c7d36ff99632a2fe511e7cbff32835739c43c58",
   "sourceRepository": "full-work-plugins/deckcraft-plugin",
-  "sourceCommit": "376c7f1d9886de0a6f566b9762d598148fa91169"
+  "sourceCommit": "0be833d460d242ccc6c424e89d5c2020f2813026"
 }

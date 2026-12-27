@@ -1,9 +1,9 @@
 {
   "name": "vectorcraft",
-  "version": "0.2.4-dev.20261227.1",
+  "version": "0.2.4-dev.20261227.2",
   "archiveRoot": "vectorcraft-plugin",
-  "url": "https://github.com/full-work-plugins/vectorcraft-plugin/releases/download/v0.2.4-dev.20261227.1/vectorcraft-plugin-0.2.4-dev.20261227.1.zip",
-  "sha256": "928211d5a3254c89540d614e328af54c267b6a50ad9088fc2ac8410579c5a581",
+  "url": "https://github.com/full-work-plugins/vectorcraft-plugin/releases/download/v0.2.4-dev.20261227.2/vectorcraft-plugin-0.2.4-dev.20261227.2.zip",
+  "sha256": "5612617b54855936c5de2d661ea6ae492cda08ce619d585a623e18a5b0a4b14a",
   "sourceRepository": "full-work-plugins/vectorcraft-plugin",
-  "sourceCommit": "168187410656f4fb652e231c994b43870787135f"
+  "sourceCommit": "a8cda796425b7619ca32aa1b94fd665b7de98632"
 }

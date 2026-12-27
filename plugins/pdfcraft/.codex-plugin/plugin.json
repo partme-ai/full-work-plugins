@@ -1,6 +1,6 @@
 {
   "name": "pdfcraft",
-  "version": "0.2.4-dev.20261227.1",
+  "version": "0.2.4-dev.20261227.2",
   "description": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
   "skills": "./skills/",
   "mcpServers": "./.codex-plugin/mcp.json",

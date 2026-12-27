@@ -1,9 +1,9 @@
 {
   "name": "soundcraft",
-  "version": "0.2.4-dev.20261227.1",
+  "version": "0.2.4-dev.20261227.2",
   "archiveRoot": "soundcraft-plugin",
-  "url": "https://github.com/full-work-plugins/soundcraft-plugin/releases/download/v0.2.4-dev.20261227.1/soundcraft-plugin-0.2.4-dev.20261227.1.zip",
-  "sha256": "540e93d17d7c3b972bbe247b5bcade939dc6229a23862331c648e7ef53214a97",
+  "url": "https://github.com/full-work-plugins/soundcraft-plugin/releases/download/v0.2.4-dev.20261227.2/soundcraft-plugin-0.2.4-dev.20261227.2.zip",
+  "sha256": "8686e686feb39b81d3ab8bb3e4e787d7ad13acc153eb0023d7e9ec101bf8d06b",
   "sourceRepository": "full-work-plugins/soundcraft-plugin",
-  "sourceCommit": "660cb12aa053aaaf3eb90ae9e63863b33217bd46"
+  "sourceCommit": "674f95d70f3e87390b91383418753639a52c84d1"
 }

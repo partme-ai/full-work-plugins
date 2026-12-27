@@ -1,9 +1,9 @@
 {
   "name": "wordcraft",
-  "version": "0.2.4-dev.20261227.1",
+  "version": "0.2.4-dev.20261227.2",
   "archiveRoot": "wordcraft-plugin",
-  "url": "https://github.com/full-work-plugins/wordcraft-plugin/releases/download/v0.2.4-dev.20261227.1/wordcraft-plugin-0.2.4-dev.20261227.1.zip",
-  "sha256": "cca5cf178f77b8b4244576e413a2b1eee09b715e0eb251030eaff05bd5579787",
+  "url": "https://github.com/full-work-plugins/wordcraft-plugin/releases/download/v0.2.4-dev.20261227.2/wordcraft-plugin-0.2.4-dev.20261227.2.zip",
+  "sha256": "0123733c6506fcd77b2a67b8fd715b5c5216a45415620a913c1a04f53d769a93",
   "sourceRepository": "full-work-plugins/wordcraft-plugin",
-  "sourceCommit": "cb35eaf0989edd50072033955526cd514cb4c686"
+  "sourceCommit": "c4642e4e02a88dfcfa5d46c5cebb96b8ff45873d"
 }

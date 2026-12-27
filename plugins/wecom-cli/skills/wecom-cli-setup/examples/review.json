@@ -1,0 +1,6 @@
+{
+  "request": "帮我看看企微 CLI 有没有授权，别把账号信息打出来",
+  "intent": "逐项核验，区分预期与实测",
+  "expected": "去掉首尾空白后只有整行 authorized 才算已配置",
+  "avoid": "把 unauthorized 的子串当成功"
+}

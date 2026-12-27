@@ -6,15 +6,27 @@
 
 | 插件 | ZCode 基线 | 本次发布版 |
 | --- | --- | --- |
-| dingtalk-cli | 0.1.1 | 0.1.3 |
-| wecom-cli | 0.1.1 | 0.1.4 |
-| lark-cli | 0.1.2 | 0.1.3 |
-| tencent-meeting-cli | 0.1.3 | 0.1.3 |
-| cadcraft、deckcraft、designcraft、gridcraft、pdfcraft、photocraft、soundcraft、vectorcraft、wordcraft | 0.2.4 | 0.2.4-dev.20261227.1 |
+| dingtalk-cli | 0.1.1 | 0.1.4 |
+| wecom-cli | 0.1.1 | 0.1.5 |
+| lark-cli | 0.1.2 | 0.1.4 |
+| tencent-meeting-cli | 0.1.3 | 0.1.4 |
+| cadcraft、deckcraft、designcraft、gridcraft、pdfcraft、photocraft、soundcraft、vectorcraft、wordcraft | 0.2.4 | 0.2.4-dev.20261227.2 |
 
 每个插件仓的 `zcode.lock.json` 记录上游提交、目录树和版本。CLI 保留独立版本序列、账号检查和写操作确认。Craft 保留增强版编辑器和已有运行包的 SHA-256，插件版本与内置编辑器版本分别管理。EffectCraft、FigCraft、FilmCraft 和 LightCraft 在本次上游清单中没有同名条目。
 
 本地构建优先读取 `../full-work-plugins-repositories/<插件名>-plugin/`，也兼容仍位于 `../full-aigc-plugins-repositories/` 的 Craft 检出。公开市场沿用 `catalog.json` 中固定的发布版本。源码变更尚未发布时，使用本地市场 `full-work-local`，避免引用尚不存在的标签。
+
+## 按客户端选择安装包
+
+| 使用环境 | 安装来源 | 说明 |
+| --- | --- | --- |
+| Codex、ZCode、Kimi、Claude 等本机客户端 | [兼容包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.2/full-work-local-2026.12.27-rc.2.zip) | 保留 Agent Plugins 1.0.0 和各客户端的专用描述。Codex CLI 0.180.0 验证时会拒绝 1.1.0 入口。 |
+| Antigravity | 兼容包内的 `antigravity/<id>/` | 使用原生清单，可用 `agy plugin validate --strict` 先检查。 |
+| 支持 [Agent Plugins 1.1.0](https://agent-plugins.org/specification) 的客户端 | [标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.2/full-work-portable-1.1-2026.12.27-rc.2.zip) | 每个 `portable-1.1/<id>/` 是独立插件根目录。只选择需要的目录，按客户端方式安装。 |
+
+两种压缩包共用 150 个技能的同一份内容。每个技能都包含使用条件、任务示例、误用修正和复核方法。9 个 Craft 保留编辑器启动器，首次启动按锁定摘要获取运行包。4 个办公插件需要相应厂商的 CLI 和用户账号。请在同一客户端仅启用同一插件的一个版本。
+
+标准包 SHA-256 为 `0428a11f60f879f8b26e2375101e954edbd457afa5bedbd1477e90436be0268b`。构建时给下方命令添加 `--portable` 即可额外生成 `portable-1.1/`。未指定该参数时，仍只生成兼容目录。不要直接替换兼容目录内的 `plugin.json`。
 
 ## 构建与复测
 
@@ -57,14 +69,14 @@ Antigravity 本地验证应选择 `antigravity/<id>/`。本机版本的市场校
 
 ## 五个客户端的本地安装
 
-可以[下载固定版本的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.1)，无需准备源码工作区。ZIP 含 4 个办公插件、9 个 Craft 插件和 Cursor 项目安装脚本。使用 Node.js 24 和 Python 3.9 或更高版本，在下载目录运行以下命令。确保目标目录尚不存在。
+可以[下载固定版本的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.2)，无需准备源码工作区。ZIP 含 4 个办公插件、9 个 Craft 插件和 Cursor 项目安装脚本。使用 Node.js 24 和 Python 3.9 或更高版本，在下载目录运行以下命令。确保目标目录尚不存在。
 
 ```sh
-unzip full-work-local-2026.12.27-rc.1.zip
+unzip full-work-local-2026.12.27-rc.2.zip
 out="$PWD/full-work-local"
 ```
 
-ZIP 的 SHA-256 为 `c6078cb9201a22ab4f6f27c4e7d7d3cbf0e463c5c72c08a67b772093f0a700d1`。下方每种安装方式择一使用，避免在同一项目重复注册插件。原生安装命令作用于当前用户，测试时请使用独立配置。
+ZIP 的 SHA-256 为 `f361bc274e535e9cb67ccd2789d9d379e8ee1d449f891d5b94e1d25428e24823`。下方每种安装方式择一使用，避免在同一项目重复注册插件。原生安装命令作用于当前用户，测试时请使用独立配置。
 
 以下路径以构建目录或解压后的 `full-work-local/` 为根。请保留隐藏目录。轻量包保留启动器和运行包锁文件，首次使用 Craft 需要联网。建议使用新建的测试用户目录和空项目验证，已有同名插件时先检查来源和版本，避免覆盖本机配置。
 

@@ -1,9 +1,40 @@
 ---
 name: dingtalk-cli-setup
-description: Check or install the latest DingTalk Workspace CLI (dws), reuse or authenticate an organization profile, and optionally install upstream Skills for the user's agent host.
+description: 当用户要检查或安装钉钉 dws、确认登录身份或排查授权时使用。Check or install the latest DingTalk Workspace CLI (dws), reuse or authenticate an organization profile, and optionally install upstream Skills for the user's agent host.
 ---
 
 # 设置钉钉 Workspace CLI
+
+## 快速开始
+
+- “看看这台电脑的 dws 能不能用于门店排班，先别安装。”
+- “只检查钉钉环境检查所需的目标组织和现有配置名，先给我缺项清单。”
+- “帮我复核钉钉环境检查，重点排查是否同名组织自动切换，按证据逐项说明。”
+
+## 能力边界说明
+
+钉钉协作人员什么时候用本技能？需要钉钉环境检查时，个人直接说目标。团队可补充偏好（是否只检查现有版本）、保留项和复核人代号。
+
+- **擅长**　检查目标组织、制定钉钉环境检查步骤、复核现有配置名。
+- **需补材料**　目标组织不明时给样本或说明；操作范围有歧义时给范围；现有配置名未定时先给方案。
+- **不适用**　代替管理员开通组织权限，请向管理员说明目标产品与最小权限。不能代登录，改用本人授权入口；不能用写操作试权限，改查状态。
+
+**禁止行为与隐私**　最小权限。组织标识、手机号和登录信息用代号替换。不记录口令、令牌、扫码内容或完整响应。授权链接只交给本人，不写入报告。禁止猜测数据或编造成功。
+
+## 工作流
+
+### Step 1　确认意图
+先用当前命令帮助确认版本和参数，未授权时只列待办。
+### Step 2　检查输入
+核对dws 版本、组织和 profile。信息不足先按只读假设列方案，再问会改变结果的缺项。
+### Step 3　安排顺序
+多项任务先保全其他组织和群组设置，再处理影响判断的输入，最后调整偏好。
+### Step 4　按下文操作
+已授权安装时按官方步骤执行并回查版本；登录交给账号本人。
+### Step 5　验证结果
+只读请求只汇报观测。实际执行后，分别记录版本、身份和业务权限，未验证项留空。说明判断依据，缺证据标待核。
+
+## 具体操作
 
 这个 Skill 只负责 CLI、认证准备及用户单独要求的上游 Skills，不发送消息、不修改表格/文档或其他钉钉资源。
 
@@ -21,8 +52,10 @@ description: Check or install the latest DingTalk Workspace CLI (dws), reuse or 
    macOS/Linux 优先使用官方安装脚本的仅 CLI 模式，先下载到临时文件并审阅；获得安装授权后执行：
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/DingTalk-Real-AI/dingtalk-workspace-cli/main/scripts/install.sh -o /tmp/dws-install.sh
-   DWS_NO_SKILLS=1 sh /tmp/dws-install.sh
+   install_dir="$(mktemp -d)" || exit 1
+   curl -fsSL https://raw.githubusercontent.com/DingTalk-Real-AI/dingtalk-workspace-cli/main/scripts/install.sh -o "$install_dir/dws-install.sh" || exit 1
+   # 暂停，审阅脚本并取得安装授权后单独执行下一行
+   DWS_NO_SKILLS=1 sh "$install_dir/dws-install.sh"
    ```
 
    安装后按安装器提示把二进制目录加入 PATH，再运行 `command -v dws` 和 `dws version`。隔离验证可另设 `DWS_INSTALL_DIR` 指向临时目录。
@@ -72,3 +105,22 @@ description: Check or install the latest DingTalk Workspace CLI (dws), reuse or 
 
 - [DingTalk Workspace CLI 官方仓库](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli)
 - [官方安装与 Skill setup](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli#installation)
+
+## Gotchas（常见误区）
+
+1. **范围不清**　先答“暂按只读处理，缺少目标组织，请给脱敏样本或可访问位置”。不要只贴报错。
+2. **同名组织自动切换**　核对组织标识，保留原默认配置。
+3. **从名字推断当前组织**　检查当前 profile 的组织标识并脱敏展示。
+4. **中途断开**　先核对本机状态与已生成的配置，不重置凭据。
+5. **只看成功提示**　先核实现有配置名，再给状态摘要和缺少的权限。
+
+## FAQ
+
+**哪些信息必须先定？** 先确认目标组织和现有配置名。只要建议时可用虚构例子。
+**能改默认值吗？** 可以指定是否只检查现有版本，和原要求冲突时先并列差异。
+**最容易错在哪？** 同名组织自动切换。核对组织标识，保留原默认配置。
+**如何独立检查？** 检查当前 profile 的组织标识并脱敏展示。
+**超时能再来一次吗？** 先核对本机状态与已生成的配置，不重置凭据。
+**团队交接看什么？** 交付状态摘要和缺少的权限。本例逐项核对是否满足“dws 版本、所选组织与授权状态分别有依据”。
+
+遇到误用读[反例与修正](references/anti-patterns.md)，遇到缺项、冲突或交接读[进阶问答](references/faq-deep.md)。 试跑前可先看[带预期结果的请求](examples/review.json)。

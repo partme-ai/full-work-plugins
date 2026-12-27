@@ -1,9 +1,9 @@
 {
   "name": "designcraft",
-  "version": "0.2.4-dev.20261227.1",
+  "version": "0.2.4-dev.20261227.2",
   "archiveRoot": "designcraft-plugin",
-  "url": "https://github.com/full-work-plugins/designcraft-plugin/releases/download/v0.2.4-dev.20261227.1/designcraft-plugin-0.2.4-dev.20261227.1.zip",
-  "sha256": "2a74aeb5da9f3b789175a505fb52f732b4407ca743a45090842c176faf97e043",
+  "url": "https://github.com/full-work-plugins/designcraft-plugin/releases/download/v0.2.4-dev.20261227.2/designcraft-plugin-0.2.4-dev.20261227.2.zip",
+  "sha256": "074af19a48d744f0c8c76ceffb4839802b7a983fb137cd2926c3c674026f8e4b",
   "sourceRepository": "full-work-plugins/designcraft-plugin",
-  "sourceCommit": "1b031ba2793ffd51e14a7498c6de3ff926b5aa9b"
+  "sourceCommit": "f6d2b5912afdf732a0637dcfb5c487aa2aef37cd"
 }
