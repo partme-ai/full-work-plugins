@@ -4,9 +4,11 @@ A marketplace line for everyday office work, following the catalog plus independ
 
 The 13 Craft repositories now live under [full-work-plugins](https://github.com/full-work-plugins). Of the nine Craft plugins shared with ZCode, VectorCraft uses `0.2.4-dev.20261227.4`, DesignCraft and PdfCraft use `0.2.4-dev.20261227.3`, and the other six use `0.2.4-dev.20261227.2`. The other four retain their previous versions. See [local source packages and verification](docs/source-marketplace.md) for the plugins shared with ZCode.
 
-[Download the lightweight bundle of 13 plugins](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.10). Keep hidden directories when extracting the ZIP. Run `python3 install-project.py --host trae --workspace <project>` for TRAE IDE or use `--host cursor` for Cursor CLI. The installer stops on existing MCP configuration and leaves the user profile unchanged. Craft downloads the pinned editor runtime on first use. See the [installation guide](docs/source-marketplace.md).
+[Download the lightweight bundle of 13 plugins](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.11). Keep hidden directories when extracting the ZIP. Run `python3 install-project.py --host trae --workspace <project>` for TRAE IDE or use `--host cursor` for Cursor CLI. The installer stops on existing MCP configuration and leaves the user profile unchanged. Craft downloads the pinned editor runtime on first use. See the [installation guide](docs/source-marketplace.md).
 
-The [Agent Plugins 1.1.0 bundle](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.10/full-work-portable-1.1-2026.12.27-rc.10.zip) is available for clients that support this version. See the [installation guide](docs/source-marketplace.md) for Codex, ZCode, Kimi, Claude and Antigravity. Both bundles contain the same 150 skills.
+The [Agent Plugins 1.1.0 bundle](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.11/full-work-portable-1.1-2026.12.27-rc.11.zip) is available for clients that support this version. See the [installation guide](docs/source-marketplace.md) for Codex, ZCode, Kimi, Claude and Antigravity. Both bundles contain the same 150 skills.
+
+The Codex marketplace ships all 150 skill entries for these 13 plugins, plus nine setup guides. The first editor startup still downloads the pinned runtime, references and scripts.
 
 Run `python3 scripts/codex_market.py --check-prompt` to see which enabled skills appear in a fresh Codex session. See the [troubleshooting guide](docs/source-marketplace.md#核对-codex-默认会话的技能清单) for missing entries and ZCode errors mentioning `properties.steps`.
 

@@ -52,6 +52,28 @@ test("office releases and Craft candidates have one owner and pinned sources", (
   }
 });
 
+test("Codex discovers office Craft skills and invocation policies before starting MCP", () => {
+  const expected = {
+    cadcraft: [12, 0], deckcraft: [10, 0], designcraft: [16, 16],
+    gridcraft: [11, 0], pdfcraft: [20, 7], photocraft: [22, 0],
+    soundcraft: [10, 0], vectorcraft: [25, 14], wordcraft: [16, 6],
+  };
+  for (const [name, [skills, policies]] of Object.entries(expected)) {
+    const dir = path.join(root, "plugins", name, "skills");
+    const entries = fs.readdirSync(dir, { withFileTypes: true })
+      .filter(item => item.isDirectory() && item.name !== name + "-setup");
+    assert.equal(entries.length, skills, name);
+    let count = 0;
+    for (const entry of entries) {
+      const skill = path.join(dir, entry.name);
+      const body = fs.readFileSync(path.join(skill, "SKILL.md"), "utf8");
+      assert.ok(body.includes('name: ' + entry.name), entry.name);
+      if (fs.existsSync(path.join(skill, "agents/openai.yaml"))) count++;
+    }
+    assert.equal(count, policies, name);
+  }
+});
+
 test("Codex office cards use Chinese names, descriptions, and brand icons", () => {
   const cards = read(".agents/plugins/marketplace.json").plugins;
   assert.equal(cards.length, 17);

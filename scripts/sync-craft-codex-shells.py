@@ -32,6 +32,7 @@ for plugin in catalog['candidatePlugins']:
         stage = temporary / name
         stage.mkdir()
         logo_found = False
+        skills_found = set()
         with zipfile.ZipFile(archive) as zipped:
             for member in zipped.infolist():
                 path = safe_name(member.filename)
@@ -40,7 +41,13 @@ for plugin in catalog['candidatePlugins']:
                 relative = Path(*path.parts[1:])
                 if not relative.parts or member.is_dir():
                     continue
-                if relative == Path(plugin['logo']):
+                # 首次提示可能早于 MCP 启动，正文和隐式调用策略须同时就绪。
+                entry = relative.match('skills/*/SKILL.md') and len(relative.parts) == 3
+                policy = relative.match('skills/*/agents/openai.yaml') and len(relative.parts) == 4
+                preload = plugin.get('codexPreloadSkills') and (entry or policy)
+                if relative == Path(plugin['logo']) or preload:
+                    if entry:
+                        skills_found.add(relative.parts[1])
                     destination = stage / relative
                     destination.parent.mkdir(parents=True, exist_ok=True)
                     with zipped.open(member) as source, destination.open('wb') as output:
@@ -48,13 +55,21 @@ for plugin in catalog['candidatePlugins']:
                     logo_found |= relative == Path(plugin['logo'])
         if not logo_found:
             raise ValueError(f'{name}: logo absent from release')
+        if plugin.get('codexPreloadSkills') and (not skills_found or name + '-setup' in skills_found):
+            raise ValueError(f'{name}: missing skills or conflicting setup name')
         setup = stage / 'skills' / (name + '-setup') / 'SKILL.md'
         setup.parent.mkdir(parents=True)
-        setup.write_text(
-            f'---\nname: {name}-setup\ndescription: 首次使用 {plugin["displayName"]} 时启动编辑器并取得完整技能。\n---\n\n'
-            f'先调用 `{name}-editor` 的 `editor_status`。启动器会下载并校验固定版本的完整 Release，'
-            '将原仓库技能装入本插件。然后在新会话中使用对应技能；如宿主支持，刷新技能列表即可立即使用。\n'
-        )
+        if plugin.get('codexPreloadSkills'):
+            guide = (f'---\nname: {name}-setup\ndescription: 排查 {plugin["displayName"]} 编辑器首次启动和运行包下载失败。\n---\n\n'
+                     f'业务技能随市场安装。调用 `{name}-editor` 的 `editor_status` 检查连接。'
+                     '首次启动会校验固定版本的运行包并补齐参考资料和脚本。若启动失败，检查网络及错误提示后重试。\n')
+        else:
+            guide = (
+                f'---\nname: {name}-setup\ndescription: 首次使用 {plugin["displayName"]} 时启动编辑器并取得完整技能。\n---\n\n'
+                f'先调用 `{name}-editor` 的 `editor_status`。启动器会下载并校验固定版本的完整 Release，'
+                '将原仓库技能装入本插件。然后在新会话中使用对应技能；如宿主支持，刷新技能列表即可立即使用。\n'
+            )
+        setup.write_text(guide, encoding='utf-8')
         interface = {
             'displayName': plugin['localizations']['zh-CN']['displayName'],
             'shortDescription': plugin['localizations']['zh-CN']['shortDescription'],

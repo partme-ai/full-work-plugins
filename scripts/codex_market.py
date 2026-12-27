@@ -63,12 +63,22 @@ def inventory(cli):
 
 def prompt_coverage(rows, cache, messages):
     """对照同一个工作目录的启用清单和默认会话提示，只比较本市场的插件限定名。"""
-    paths, _ = market_paths(rows, cache)
+    paths, disabled = market_paths(rows, cache)
+    # 清单中主动禁用的技能也说明安装包已展开，不能把它们误报为下载失败。
+    discovered = set()
+    for path in paths | disabled:
+        if path.is_relative_to(cache):
+            parts = path.relative_to(cache).parts
+            if len(parts) == 5 and parts[2] == 'skills' and parts[3] != parts[0] + '-setup':
+                discovered.add(parts[:2])
     active = set()
     for path in paths:
         parts = path.relative_to(cache).parts
         if len(parts) != 5 or parts[2] != 'skills' or parts[-1] != 'SKILL.md' or '..' in parts:
             raise ValueError('无法识别本市场的技能缓存路径')
+        if (parts[0].endswith('craft') and parts[3] == parts[0] + '-setup'
+                and parts[:2] not in discovered):
+            raise ValueError(f'{parts[0]} 仅发现安装引导，请更新市场与插件，待编辑器启动后新建会话复查')
         active.add(f'{parts[0]}:{parts[3]}')
     visible = set()
     for message in messages:

@@ -1,6 +1,6 @@
 ---
 name: gridcraft-setup
-description: 首次使用 GridCraft（电子表格） 时启动编辑器并取得完整技能。
+description: 排查 GridCraft（电子表格） 编辑器首次启动和运行包下载失败。
 ---
 
-先调用 `gridcraft-editor` 的 `editor_status`。启动器会下载并校验固定版本的完整 Release，将原仓库技能装入本插件。然后在新会话中使用对应技能；如宿主支持，刷新技能列表即可立即使用。
+业务技能随市场安装。调用 `gridcraft-editor` 的 `editor_status` 检查连接。首次启动会校验固定版本的运行包并补齐参考资料和脚本。若启动失败，检查网络及错误提示后重试。

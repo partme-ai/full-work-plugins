@@ -119,6 +119,7 @@
   "candidatePlugins": [
     {
       "id": "cadcraft",
+      "codexPreloadSkills": true,
       "displayName": "CADCraft（二维制图）",
       "repository": "full-work-plugins/cadcraft-plugin",
       "localDirectory": "cadcraft-plugin",
@@ -156,6 +157,7 @@
     },
     {
       "id": "deckcraft",
+      "codexPreloadSkills": true,
       "displayName": "DeckCraft（演示文稿）",
       "repository": "full-work-plugins/deckcraft-plugin",
       "localDirectory": "deckcraft-plugin",
@@ -193,6 +195,7 @@
     },
     {
       "id": "designcraft",
+      "codexPreloadSkills": true,
       "displayName": "DesignCraft（页面排版）",
       "repository": "full-work-plugins/designcraft-plugin",
       "localDirectory": "designcraft-plugin",
@@ -338,6 +341,7 @@
     },
     {
       "id": "gridcraft",
+      "codexPreloadSkills": true,
       "displayName": "GridCraft（电子表格）",
       "repository": "full-work-plugins/gridcraft-plugin",
       "localDirectory": "gridcraft-plugin",
@@ -411,6 +415,7 @@
     },
     {
       "id": "pdfcraft",
+      "codexPreloadSkills": true,
       "displayName": "PdfCraft（PDF 处理）",
       "repository": "full-work-plugins/pdfcraft-plugin",
       "localDirectory": "pdfcraft-plugin",
@@ -448,6 +453,7 @@
     },
     {
       "id": "photocraft",
+      "codexPreloadSkills": true,
       "displayName": "PhotoCraft（图片编辑）",
       "repository": "full-work-plugins/photocraft-plugin",
       "localDirectory": "photocraft-plugin",
@@ -485,6 +491,7 @@
     },
     {
       "id": "soundcraft",
+      "codexPreloadSkills": true,
       "displayName": "SoundCraft（音频处理）",
       "repository": "full-work-plugins/soundcraft-plugin",
       "localDirectory": "soundcraft-plugin",
@@ -522,6 +529,7 @@
     },
     {
       "id": "vectorcraft",
+      "codexPreloadSkills": true,
       "displayName": "VectorCraft（矢量设计）",
       "repository": "full-work-plugins/vectorcraft-plugin",
       "localDirectory": "vectorcraft-plugin",
@@ -559,6 +567,7 @@
     },
     {
       "id": "wordcraft",
+      "codexPreloadSkills": true,
       "displayName": "WordCraft（文档写作）",
       "repository": "full-work-plugins/wordcraft-plugin",
       "localDirectory": "wordcraft-plugin",

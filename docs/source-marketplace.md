@@ -22,9 +22,9 @@
 
 | 使用环境 | 安装来源 | 说明 |
 | --- | --- | --- |
-| Codex、ZCode、Kimi、Claude 等本机客户端 | [兼容包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.10/full-work-local-2026.12.27-rc.10.zip) | 保留 Agent Plugins 1.0.0 和各客户端的专用描述。Codex CLI 0.180.0 验证时会拒绝 1.1.0 入口。 |
+| Codex、ZCode、Kimi、Claude 等本机客户端 | [兼容包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.11/full-work-local-2026.12.27-rc.11.zip) | 保留 Agent Plugins 1.0.0 和各客户端的专用描述。Codex CLI 0.180.0 验证时会拒绝 1.1.0 入口。 |
 | Antigravity | 兼容包内的 `antigravity/<id>/` | 使用原生清单，按下文的市场同步步骤检查。 |
-| 支持 [Agent Plugins 1.1.0](https://agent-plugins.org/specification) 的客户端 | [标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.10/full-work-portable-1.1-2026.12.27-rc.10.zip) | 每个 `portable-1.1/<id>/` 是独立插件根目录。请按客户端支持的市场方式同步。 |
+| 支持 [Agent Plugins 1.1.0](https://agent-plugins.org/specification) 的客户端 | [标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.11/full-work-portable-1.1-2026.12.27-rc.11.zip) | 每个 `portable-1.1/<id>/` 是独立插件根目录。请按客户端支持的市场方式同步。 |
 
 两种压缩包共用 150 个技能的同一份内容。每个技能都包含使用条件、任务示例、误用修正和复核方法。9 个 Craft 保留编辑器启动器，首次启动按锁定摘要获取运行包。4 个办公插件需要相应厂商的 CLI 和用户账号。请在同一客户端仅启用同一插件的一个版本。
 
@@ -82,7 +82,7 @@ Antigravity 本地验证应选择 `antigravity/<id>/`。本机版本的市场校
 需要本地市场的客户端使用以下命令。准备 Python 3.9 及以上版本、Node.js 24、Git 和各客户端。建议使用新的测试配置。示例使用空目录，生成后请保持目录路径稳定。
 
 ```sh
-git clone --depth 1 --branch v2026.12.27-rc.10 https://github.com/partme-ai/full-work-plugins.git
+git clone --depth 1 --branch v2026.12.27-rc.11 https://github.com/partme-ai/full-work-plugins.git
 cd full-work-plugins
 dest="$(mktemp -d)/market"
 python3 scripts/sync-market-release.py --gemini "$dest"
@@ -101,7 +101,7 @@ gemini skills list --all
 gemini mcp list
 ```
 
-**Antigravity** 可用 `agy plugin validate https://raw.githubusercontent.com/partme-ai/full-work-plugins/v2026.12.27-rc.10/antigravity/marketplace.json --strict` 检查公开清单。CLI 若报告未知市场，可用以下命令在独立配置中同步原生市场目录。请勿叠加 `agy plugin import claude`，否则同一插件可能加载两份编辑器配置。
+**Antigravity** 可用 `agy plugin validate https://raw.githubusercontent.com/partme-ai/full-work-plugins/v2026.12.27-rc.11/antigravity/marketplace.json --strict` 检查公开清单。CLI 若报告未知市场，可用以下命令在独立配置中同步原生市场目录。请勿叠加 `agy plugin import claude`，否则同一插件可能加载两份编辑器配置。
 
 ```sh
 sandbox="$(mktemp -d)"
@@ -173,7 +173,7 @@ traecli plugin list
 traecli mcp list --json
 ```
 
-应列出 13 个市场条目。轻量入口首次只提供引导技能，启动 9 个 Craft 编辑器后刷新技能或重开会话。此次通过 TRAE 的 app-server 读取到 150 个插件技能、418 个 MCP 工具和 9 份编辑器面板。
+应列出 13 个市场条目。如旧缓存只显示安装引导，请更新市场和对应插件，重开会话后核对技能。此次通过 TRAE 的 app-server 读取到 150 个插件技能、418 个 MCP 工具和 9 份编辑器面板。
 
 **TRAE IDE** 使用同一份市场包里的项目安装器。在 macOS 的 TRAE 3.6.2 上，向用户配置执行 `--add-mcp` 可能把已有的 `mcpServers` 改写成另一种结构，指定 `--profile` 也未能隔离这次写入。请使用下方命令，保留市场目录的绝对路径。
 
@@ -230,6 +230,10 @@ python3 "$market/install-cursor.py" --workspace "$project"
 
 ## 核对 Codex 默认会话的技能清单
 
+从 rc.11 起，上述 9 个 Craft 的 Codex 入口直接随市场提供固定发布包内的 142 份 `SKILL.md` 和 43 份 `agents/openai.yaml`。加上 4 个办公 CLI 的 8 个技能，合计 150 项业务技能。另有 9 个安装引导。技能目录可在编辑器启动前读取，调用时仍需等待编辑器下载并校验运行包，补齐参考资料与脚本。
+
+已有用户请在原市场更新并刷新已安装的插件。如果缓存仍只有安装引导，检查编辑器启动状态，再新建会话核对。使用原插件版本号的客户端可能保留缓存。下方检查会区分仅有安装引导和技能已载入两种情况。目录完整时，模型仍会根据用户问题选择是否调用技能。
+
 在实际工作目录运行以下命令。将路径换成本市场的克隆目录。使用支持 `debug prompt-input` 的 Codex 和 Python 3.11 以上版本。
 
 ```sh
@@ -265,7 +269,7 @@ compress_skill_paths = true
 
 ## Codex 同时安装了很多技能时
 
-初次从市场安装后，请等 Craft 编辑器连接并新建会话，让宿主重新发现完整技能。DesignCraft、PdfCraft 和 VectorCraft 的专业入口允许自然语言匹配，具体任务仍由模型选用。Codex 会按上下文预算裁剪技能清单，详见[官方说明](https://learn.chatgpt.com/docs/build-skills)。
+更新市场及已安装插件后请新建会话。DesignCraft、PdfCraft 和 VectorCraft 的专业入口允许自然语言匹配，具体任务仍由模型选用。Codex 会按上下文预算裁剪技能清单，详见[官方说明](https://learn.chatgpt.com/docs/build-skills)。
 
 如果其他市场或个人技能过多，可以在工作项目中使用市场仓库的临时启动脚本。下列命令中的目录指已从本市场克隆的目录。要求 Python 3.11+，以及支持 app-server 和 skills.config 的 Codex CLI。
 

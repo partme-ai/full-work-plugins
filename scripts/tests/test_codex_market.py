@@ -65,6 +65,17 @@ class CodexMarketTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             market.prompt_coverage([], self.cache, [])
 
+    def test_setup_alone_does_not_prove_the_catalog_was_loaded(self):
+        path = self.cache / 'cadcraft/1.0/skills'
+        rows = [self.row(path / 'cadcraft-setup')]
+        body = '<skills_instructions>### Available skills\n- cadcraft:cadcraft-setup [r1]\n</skills_instructions>'
+        messages = [{'role': 'developer', 'content': [{'text': body}]}]
+        with self.assertRaisesRegex(ValueError, '安装引导'):
+            market.prompt_coverage(rows, self.cache, messages)
+        # 显式禁用其余技能不等于未安装。
+        rows.append(self.row(path / 'cadcraft-editor', enabled=False))
+        self.assertEqual(market.prompt_coverage(rows, self.cache, messages), (1, []))
+
     def test_prompt_respects_disabled_duplicates_and_stops_at_next_heading(self):
         path = self.cache / 'paper/1.0/skills'
         rows = [self.row(path / 'open'), self.row(path / 'hidden'),
