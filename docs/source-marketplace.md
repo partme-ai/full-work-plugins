@@ -10,8 +10,9 @@
 | wecom-cli | 0.1.1 | 0.1.6 |
 | lark-cli | 0.1.2 | 0.1.6 |
 | tencent-meeting-cli | 0.1.3 | 0.1.5 |
-| cadcraft、deckcraft、designcraft、gridcraft、pdfcraft、photocraft、soundcraft、wordcraft | 0.2.4 | 0.2.4-dev.20261227.2 |
-| vectorcraft | 0.2.4 | 0.2.4-dev.20261227.3 |
+| cadcraft、deckcraft、gridcraft、photocraft、soundcraft、wordcraft | 0.2.4 | 0.2.4-dev.20261227.2 |
+| designcraft、pdfcraft | 0.2.4 | 0.2.4-dev.20261227.3 |
+| vectorcraft | 0.2.4 | 0.2.4-dev.20261227.4 |
 
 每个插件仓的 `zcode.lock.json` 记录上游提交、目录树和版本。CLI 保留独立版本序列、账号检查和写操作确认。Craft 保留增强版编辑器和已有运行包的 SHA-256，插件版本与内置编辑器版本分别管理。EffectCraft、FigCraft、FilmCraft 和 LightCraft 在本次上游清单中没有同名条目。
 
@@ -21,13 +22,13 @@
 
 | 使用环境 | 安装来源 | 说明 |
 | --- | --- | --- |
-| Codex、ZCode、Kimi、Claude 等本机客户端 | [兼容包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.7/full-work-local-2026.12.27-rc.7.zip) | 保留 Agent Plugins 1.0.0 和各客户端的专用描述。Codex CLI 0.180.0 验证时会拒绝 1.1.0 入口。 |
+| Codex、ZCode、Kimi、Claude 等本机客户端 | [兼容包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.8/full-work-local-2026.12.27-rc.8.zip) | 保留 Agent Plugins 1.0.0 和各客户端的专用描述。Codex CLI 0.180.0 验证时会拒绝 1.1.0 入口。 |
 | Antigravity | 兼容包内的 `antigravity/<id>/` | 使用原生清单，按下文的市场同步步骤检查。 |
-| 支持 [Agent Plugins 1.1.0](https://agent-plugins.org/specification) 的客户端 | [标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.7/full-work-portable-1.1-2026.12.27-rc.7.zip) | 每个 `portable-1.1/<id>/` 是独立插件根目录。请按客户端支持的市场方式同步。 |
+| 支持 [Agent Plugins 1.1.0](https://agent-plugins.org/specification) 的客户端 | [标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.8/full-work-portable-1.1-2026.12.27-rc.8.zip) | 每个 `portable-1.1/<id>/` 是独立插件根目录。请按客户端支持的市场方式同步。 |
 
 两种压缩包共用 150 个技能的同一份内容。每个技能都包含使用条件、任务示例、误用修正和复核方法。9 个 Craft 保留编辑器启动器，首次启动按锁定摘要获取运行包。4 个办公插件需要相应厂商的 CLI 和用户账号。请在同一客户端仅启用同一插件的一个版本。
 
-标准包 SHA-256 为 `38fd1d39813b9c7eceec8e660b5a9a7258e996906e94da92cc961edc73d8c8ec`。构建时给下方命令添加 `--portable` 即可额外生成 `portable-1.1/`。未指定该参数时，仍只生成兼容目录。不要直接替换兼容目录内的 `plugin.json`。
+标准包 SHA-256 为 `411b4f344003aca62b43e86be6d3c6eb15b4bb7db9d3a4fb77db47f287cfdc4c`。构建时给下方命令添加 `--portable` 即可额外生成 `portable-1.1/`。未指定该参数时，仍只生成兼容目录。不要直接替换兼容目录内的 `plugin.json`。
 
 ## 构建与复测
 
@@ -81,7 +82,7 @@ Antigravity 本地验证应选择 `antigravity/<id>/`。本机版本的市场校
 需要本地市场的客户端使用以下命令。准备 Python 3.9 及以上版本、Node.js 24、Git 和各客户端。建议使用新的测试配置。示例使用空目录，生成后请保持目录路径稳定。
 
 ```sh
-git clone --depth 1 --branch v2026.12.27-rc.7 https://github.com/partme-ai/full-work-plugins.git
+git clone --depth 1 --branch v2026.12.27-rc.8 https://github.com/partme-ai/full-work-plugins.git
 cd full-work-plugins
 dest="$(mktemp -d)/market"
 python3 scripts/sync-market-release.py --gemini "$dest"
@@ -100,7 +101,7 @@ gemini skills list --all
 gemini mcp list
 ```
 
-**Antigravity** 可用 `agy plugin validate https://raw.githubusercontent.com/partme-ai/full-work-plugins/v2026.12.27-rc.7/antigravity/marketplace.json --strict` 检查公开清单。CLI 若报告未知市场，可用以下命令在独立配置中同步原生市场目录。请勿叠加 `agy plugin import claude`，否则同一插件可能加载两份编辑器配置。
+**Antigravity** 可用 `agy plugin validate https://raw.githubusercontent.com/partme-ai/full-work-plugins/v2026.12.27-rc.8/antigravity/marketplace.json --strict` 检查公开清单。CLI 若报告未知市场，可用以下命令在独立配置中同步原生市场目录。请勿叠加 `agy plugin import claude`，否则同一插件可能加载两份编辑器配置。
 
 ```sh
 sandbox="$(mktemp -d)"
@@ -117,7 +118,7 @@ sandbox="$(mktemp -d)"
 
 ## 五个客户端的本地安装
 
-下文的 `out` 取自[从市场同步](#从市场同步)。ZIP 的 SHA-256 为 `aad0f7662511b148e2cb582c5d2b1fde959b92feccde182b15271d48ef25f940`。下方每种安装方式择一使用，避免在同一项目重复注册插件。原生安装命令作用于当前用户，测试时请使用独立配置。
+下文的 `out` 取自[从市场同步](#从市场同步)。ZIP 的 SHA-256 为 `d14947dc8d2fbfe97ee69f78ece6c29f4469f1f7ebff655fefbf9616bd10d2a3`。下方每种安装方式择一使用，避免在同一项目重复注册插件。原生安装命令作用于当前用户，测试时请使用独立配置。
 
 以下路径以构建目录或解压后的 `full-work-local/` 为根。请保留隐藏目录。轻量包保留启动器和运行包锁文件，首次使用 Craft 需要联网。建议使用新建的测试用户目录和空项目验证，已有同名插件时先检查来源和版本，避免覆盖本机配置。
 
@@ -226,6 +227,19 @@ python3 "$market/install-cursor.py" --workspace "$project"
 ## 办公插件的使用边界
 
 安装包不携带厂商二进制或账号凭据。按 setup 技能检查 `dws`、`lark-cli`、`tmeet` 和 `wecom-cli`。不要仅凭进程退出码判断授权状态。未登录时钉钉的 JSON 可同时出现 `success: true` 和 `authenticated: false`，腾讯会议和企业微信也可能返回退出码 0。飞书尚未配置时可能在预览阶段就要求配置应用。使用业务命令前确认身份和目标权限，登录及远端写操作另行确认。
+
+## Codex 同时安装了很多技能时
+
+初次从市场安装后，请等 Craft 编辑器连接并新建会话，让宿主重新发现完整技能。DesignCraft、PdfCraft 和 VectorCraft 的专业入口允许自然语言匹配，具体任务仍由模型选用。Codex 会按上下文预算裁剪技能清单，详见[官方说明](https://learn.chatgpt.com/docs/build-skills)。
+
+如果其他市场或个人技能过多，可以在工作项目中使用市场仓库的临时启动脚本。下列命令中的目录指已从本市场克隆的目录。要求 Python 3.11+，以及支持 app-server 和 skills.config 的 Codex CLI。
+
+```sh
+python3 /path/to/full-work-plugins/scripts/codex_market.py --check
+python3 /path/to/full-work-plugins/scripts/codex_market.py
+```
+
+第一条列出本市场启用的入口数量，其中包含安装引导。第二条只在这次 CLI 会话中保留系统技能和本市场已启用的技能，将技能上下文预算设为 10000。其他个人、项目和插件技能在本次会话内不可用。脚本不会写入 Codex 设置或安装插件。直接启动 Codex 即可使用原配置。请在目标工作目录中启动，不要在参数里另行切换目录或覆盖技能配置。
 
 ## 在新会话中核对触发
 

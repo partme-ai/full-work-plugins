@@ -10,8 +10,8 @@ from urllib.request import urlopen
 from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '2026.12.27-rc.7'
-SHA256 = 'aad0f7662511b148e2cb582c5d2b1fde959b92feccde182b15271d48ef25f940'
+VERSION = '2026.12.27-rc.8'
+SHA256 = 'd14947dc8d2fbfe97ee69f78ece6c29f4469f1f7ebff655fefbf9616bd10d2a3'
 URL = (f'https://github.com/partme-ai/full-work-plugins/releases/download/v{VERSION}/'
        f'full-work-local-{VERSION}.zip')
 

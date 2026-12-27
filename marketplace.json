@@ -138,13 +138,13 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://github.com/full-work-plugins/designcraft-plugin/releases/download/v0.2.4-dev.20261227.2/designcraft-plugin-0.2.4-dev.20261227.2.zip",
-        "sha256": "074af19a48d744f0c8c76ceffb4839802b7a983fb137cd2926c3c674026f8e4b",
+        "url": "https://github.com/full-work-plugins/designcraft-plugin/releases/download/v0.2.4-dev.20261227.3/designcraft-plugin-0.2.4-dev.20261227.3.zip",
+        "sha256": "168c6e432abe4c59afd85a386890501c963f2230a94bf8771d0bc2a78bb6cb89",
         "path": "designcraft-plugin"
       },
       "displayName": "DesignCraft（页面排版）",
       "description": "海报、长文档、刊物和画册一次排好：母版、页码与出血统一处理，导出 PDF、IDML 或 EPUB。",
-      "version": "0.2.4-dev.20261227.2",
+      "version": "0.2.4-dev.20261227.3",
       "category": "Creativity",
       "line": "full-work",
       "componentTypes": [
@@ -157,7 +157,7 @@
         "mcp",
         "editor"
       ],
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/designcraft-plugin@v0.2.4-dev.20261227.2/assets/official-logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/designcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png",
       "strict": true
     },
     {
@@ -298,13 +298,13 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://github.com/full-work-plugins/pdfcraft-plugin/releases/download/v0.2.4-dev.20261227.2/pdfcraft-plugin-0.2.4-dev.20261227.2.zip",
-        "sha256": "7a08c78cc193df5abf13c7d3321786ba71f802453111afc10d14ff28c3b7565a",
+        "url": "https://github.com/full-work-plugins/pdfcraft-plugin/releases/download/v0.2.4-dev.20261227.3/pdfcraft-plugin-0.2.4-dev.20261227.3.zip",
+        "sha256": "225a8e85cb64c5846ffafd02a086f62a62fa9c916a2fc0575c2afdb26ff3ff58",
         "path": "pdfcraft-plugin"
       },
       "displayName": "PdfCraft（PDF 处理）",
       "description": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
-      "version": "0.2.4-dev.20261227.2",
+      "version": "0.2.4-dev.20261227.3",
       "category": "productivity",
       "line": "full-work",
       "componentTypes": [
@@ -317,7 +317,7 @@
         "mcp",
         "editor"
       ],
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/pdfcraft-plugin@v0.2.4-dev.20261227.2/assets/official-logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/pdfcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png",
       "strict": true
     },
     {
@@ -379,13 +379,13 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://github.com/full-work-plugins/vectorcraft-plugin/releases/download/v0.2.4-dev.20261227.3/vectorcraft-plugin-0.2.4-dev.20261227.3.zip",
-        "sha256": "35b7e1940af499e05658c9f3577acf049d7ad1c759573368c0e98f1f2dfe6e2d",
+        "url": "https://github.com/full-work-plugins/vectorcraft-plugin/releases/download/v0.2.4-dev.20261227.4/vectorcraft-plugin-0.2.4-dev.20261227.4.zip",
+        "sha256": "aab52bf0a259d00d83a2e4e89e5cbb5e80d04078b51366c1b88d81e8645524d2",
         "path": "vectorcraft-plugin"
       },
       "displayName": "VectorCraft（矢量设计）",
       "description": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
-      "version": "0.2.4-dev.20261227.3",
+      "version": "0.2.4-dev.20261227.4",
       "category": "Creativity",
       "line": "full-work",
       "componentTypes": [
@@ -398,7 +398,7 @@
         "mcp",
         "editor"
       ],
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.4/assets/official-logo.png",
       "strict": true
     },
     {

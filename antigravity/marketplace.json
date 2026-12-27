@@ -57,11 +57,11 @@
     },
     {
       "name": "designcraft",
-      "version": "0.2.4-dev.20261227.2",
+      "version": "0.2.4-dev.20261227.3",
       "description": "海报、长文档、刊物和画册一次排好：母版、页码与出血统一处理，导出 PDF、IDML 或 EPUB。",
       "source": {
-        "url": "https://github.com/full-work-plugins/designcraft-plugin/releases/download/v0.2.4-dev.20261227.2/designcraft-antigravity-0.2.4-dev.20261227.2.zip",
-        "sha256": "91063b5f50f4894c6c22c21d63d69f536432d3fba12711c49fbf86900a5a57f5"
+        "url": "https://github.com/full-work-plugins/designcraft-plugin/releases/download/v0.2.4-dev.20261227.3/designcraft-antigravity-0.2.4-dev.20261227.3.zip",
+        "sha256": "62850ab3f78821b64e766a717a28aa6ad4c66df36e067d9d291712f5feacca7e"
       }
     },
     {
@@ -75,11 +75,11 @@
     },
     {
       "name": "pdfcraft",
-      "version": "0.2.4-dev.20261227.2",
+      "version": "0.2.4-dev.20261227.3",
       "description": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
       "source": {
-        "url": "https://github.com/full-work-plugins/pdfcraft-plugin/releases/download/v0.2.4-dev.20261227.2/pdfcraft-antigravity-0.2.4-dev.20261227.2.zip",
-        "sha256": "4d8299ef16e093c445d0b5bd5ef001c71bcffef9cc02c333e984004541fd5add"
+        "url": "https://github.com/full-work-plugins/pdfcraft-plugin/releases/download/v0.2.4-dev.20261227.3/pdfcraft-antigravity-0.2.4-dev.20261227.3.zip",
+        "sha256": "6ea9b2dca23ea10945aafba22bd96e897506d537e301bb0a130c27fa6a07ac9e"
       }
     },
     {
@@ -102,11 +102,11 @@
     },
     {
       "name": "vectorcraft",
-      "version": "0.2.4-dev.20261227.3",
+      "version": "0.2.4-dev.20261227.4",
       "description": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
       "source": {
-        "url": "https://github.com/full-work-plugins/vectorcraft-plugin/releases/download/v0.2.4-dev.20261227.3/vectorcraft-antigravity-0.2.4-dev.20261227.3.zip",
-        "sha256": "5be8a8a29ccac3ec0a9d2c36aec30b766428f55d6e663544b7c0a2a024101755"
+        "url": "https://github.com/full-work-plugins/vectorcraft-plugin/releases/download/v0.2.4-dev.20261227.4/vectorcraft-antigravity-0.2.4-dev.20261227.4.zip",
+        "sha256": "37f2e046e336f56ca53713f24c90bccc6d4e4a7b33a105af5387e80867d42170"
       }
     },
     {

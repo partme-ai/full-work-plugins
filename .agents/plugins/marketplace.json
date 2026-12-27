@@ -165,13 +165,13 @@
       "componentTypes": [
         "ui"
       ],
-      "version": "0.2.4-dev.20261227.2",
+      "version": "0.2.4-dev.20261227.3",
       "description": "海报、长文档、刊物和画册一次排好：母版、页码与出血统一处理，导出 PDF、IDML 或 EPUB。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/designcraft-plugin@v0.2.4-dev.20261227.2/assets/official-logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/designcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png",
       "interface": {
         "displayName": "DesignCraft（页面排版）",
         "shortDescription": "海报、长文档、刊物和画册一次排好：母版、页码与出血统一处理，导出 PDF、IDML 或 EPUB。",
-        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/designcraft-plugin@v0.2.4-dev.20261227.2/assets/official-logo.png"
+        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/designcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png"
       }
     },
     {
@@ -309,13 +309,13 @@
       "componentTypes": [
         "ui"
       ],
-      "version": "0.2.4-dev.20261227.2",
+      "version": "0.2.4-dev.20261227.3",
       "description": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/pdfcraft-plugin@v0.2.4-dev.20261227.2/assets/official-logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/pdfcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png",
       "interface": {
         "displayName": "PdfCraft（PDF 处理）",
         "shortDescription": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
-        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/pdfcraft-plugin@v0.2.4-dev.20261227.2/assets/official-logo.png"
+        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/pdfcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png"
       }
     },
     {
@@ -381,13 +381,13 @@
       "componentTypes": [
         "ui"
       ],
-      "version": "0.2.4-dev.20261227.3",
+      "version": "0.2.4-dev.20261227.4",
       "description": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.4/assets/official-logo.png",
       "interface": {
         "displayName": "VectorCraft（矢量设计）",
         "shortDescription": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
-        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png"
+        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.4/assets/official-logo.png"
       }
     },
     {

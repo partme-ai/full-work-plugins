@@ -68,12 +68,12 @@
     },
     {
       "name": "designcraft",
-      "version": "0.2.4-dev.20261227.2",
+      "version": "0.2.4-dev.20261227.3",
       "description": "海报、长文档、刊物和画册一次排好：母版、页码与出血统一处理，导出 PDF、IDML 或 EPUB。",
       "source": {
         "source": "github",
         "repo": "full-work-plugins/designcraft-plugin",
-        "ref": "v0.2.4-dev.20261227.2"
+        "ref": "v0.2.4-dev.20261227.3"
       }
     },
     {
@@ -128,12 +128,12 @@
     },
     {
       "name": "pdfcraft",
-      "version": "0.2.4-dev.20261227.2",
+      "version": "0.2.4-dev.20261227.3",
       "description": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
       "source": {
         "source": "github",
         "repo": "full-work-plugins/pdfcraft-plugin",
-        "ref": "v0.2.4-dev.20261227.2"
+        "ref": "v0.2.4-dev.20261227.3"
       }
     },
     {
@@ -158,12 +158,12 @@
     },
     {
       "name": "vectorcraft",
-      "version": "0.2.4-dev.20261227.3",
+      "version": "0.2.4-dev.20261227.4",
       "description": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
       "source": {
         "source": "github",
         "repo": "full-work-plugins/vectorcraft-plugin",
-        "ref": "v0.2.4-dev.20261227.3"
+        "ref": "v0.2.4-dev.20261227.4"
       }
     },
     {

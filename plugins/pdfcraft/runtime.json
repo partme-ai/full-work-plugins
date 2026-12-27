@@ -1,9 +1,9 @@
 {
   "name": "pdfcraft",
-  "version": "0.2.4-dev.20261227.2",
+  "version": "0.2.4-dev.20261227.3",
   "archiveRoot": "pdfcraft-plugin",
-  "url": "https://github.com/full-work-plugins/pdfcraft-plugin/releases/download/v0.2.4-dev.20261227.2/pdfcraft-plugin-0.2.4-dev.20261227.2.zip",
-  "sha256": "7a08c78cc193df5abf13c7d3321786ba71f802453111afc10d14ff28c3b7565a",
+  "url": "https://github.com/full-work-plugins/pdfcraft-plugin/releases/download/v0.2.4-dev.20261227.3/pdfcraft-plugin-0.2.4-dev.20261227.3.zip",
+  "sha256": "225a8e85cb64c5846ffafd02a086f62a62fa9c916a2fc0575c2afdb26ff3ff58",
   "sourceRepository": "full-work-plugins/pdfcraft-plugin",
-  "sourceCommit": "ee1d46b21ef031592469e6ed63f59910aa1a8fea"
+  "sourceCommit": "cbd05a0ce726db8fe7a6c4385364d7f9880754e5"
 }
