@@ -1,5 +1,6 @@
 """从轻量包生成 Cursor CLI 的项目入口。"""
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -36,7 +37,60 @@ class CursorProject(unittest.TestCase):
 
     def invoke(self, *flags):
         return subprocess.run([sys.executable, SCRIPT, '--market', self.base, '--workspace', self.workspace, *flags],
-                              capture_output=True, text=True)
+                              env={**os.environ, 'HOME': str(self.workspace.parent)}, capture_output=True, text=True)
+
+    def trae_market(self):
+        (self.base / '.claude-plugin').mkdir()
+        (self.base / '.claude-plugin/marketplace.json').write_text(json.dumps(
+            dict(name='full-work-local', plugins=self.entries)))
+        for item in self.entries:
+            folder = self.base / 'plugins' / item['name'] / '.trae-plugin'
+            folder.mkdir()
+            manifest = dict(name=item['name'], version=item['version'], skills='./skills/')
+            if item['name'] == 'drawing':
+                manifest['mcpServers'] = {'drawing-editor': dict(
+                    type='stdio', command='node', args=['ui/bootstrap.mjs'], cwd='./')}
+            (folder / 'plugin.json').write_text(json.dumps(manifest))
+        return self.workspace / '.trae'
+
+    def test_trae_install_only_in_project(self):
+        target = self.trae_market()
+        profile = self.workspace.parent / 'Library/Application Support/Trae/User/mcp.json'
+        profile.parent.mkdir(parents=True)
+        profile.write_text('{"mcpServers":{"existing":{}}}')
+        result = self.invoke('--host', 'trae')
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(2, len(list(target.glob('skills/*/SKILL.md'))))
+        config = json.loads((target / 'mcp.json').read_text())
+        server = config['mcpServers']['drawing-editor']
+        self.assertEqual(server['args'], [str(self.base.resolve() / 'plugins/drawing/ui/bootstrap.mjs')])
+        self.assertEqual(server['env']['CRAFT_WORKSPACE_ROOT'], str(self.workspace.resolve()))
+        self.assertEqual('{"mcpServers":{"existing":{}}}', profile.read_text())
+        self.assertFalse(list(self.cursor.iterdir()))
+
+    def test_trae_rejects_existing_config_and_symlinks(self):
+        target = self.trae_market()
+        target.mkdir()
+        config = target / 'mcp.json'
+        config.write_text('original')
+        self.assertNotEqual(0, self.invoke('--host', 'trae').returncode)
+        self.assertEqual('original', config.read_text())
+        self.assertFalse((target / 'skills').exists())
+        config.unlink()
+        target.rmdir()
+        target.symlink_to(self.cursor, target_is_directory=True)
+        self.assertNotEqual(0, self.invoke('--host', 'trae').returncode)
+        self.assertFalse(list(self.cursor.iterdir()))
+
+    def test_trae_requires_matching_launcher_and_manifest(self):
+        target = self.trae_market()
+        path = self.base / 'plugins/drawing/.trae-plugin/plugin.json'
+        manifest = json.loads(path.read_text())
+        for invalid in ({'version': '9.0'}, {'mcpServers': {}},
+                        {'mcpServers': {'drawing-editor': dict(command='node', args=['../other.mjs'])}}):
+            path.write_text(json.dumps({**manifest, **invalid}))
+            self.assertNotEqual(0, self.invoke('--host', 'trae').returncode)
+            self.assertFalse(target.exists())
 
     def test_project_skills_and_explicit_editor(self):
         p = self.invoke()

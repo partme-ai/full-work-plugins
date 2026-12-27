@@ -20,9 +20,9 @@
 
 | 使用环境 | 安装来源 | 说明 |
 | --- | --- | --- |
-| Codex、ZCode、Kimi、Claude 等本机客户端 | [兼容包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.4/full-work-local-2026.12.27-rc.4.zip) | 保留 Agent Plugins 1.0.0 和各客户端的专用描述。Codex CLI 0.180.0 验证时会拒绝 1.1.0 入口。 |
+| Codex、ZCode、Kimi、Claude 等本机客户端 | [兼容包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.5/full-work-local-2026.12.27-rc.5.zip) | 保留 Agent Plugins 1.0.0 和各客户端的专用描述。Codex CLI 0.180.0 验证时会拒绝 1.1.0 入口。 |
 | Antigravity | 兼容包内的 `antigravity/<id>/` | 使用原生清单，按下文的市场同步步骤检查。 |
-| 支持 [Agent Plugins 1.1.0](https://agent-plugins.org/specification) 的客户端 | [标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.4/full-work-portable-1.1-2026.12.27-rc.4.zip) | 每个 `portable-1.1/<id>/` 是独立插件根目录。请按客户端支持的市场方式同步。 |
+| 支持 [Agent Plugins 1.1.0](https://agent-plugins.org/specification) 的客户端 | [标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.5/full-work-portable-1.1-2026.12.27-rc.5.zip) | 每个 `portable-1.1/<id>/` 是独立插件根目录。请按客户端支持的市场方式同步。 |
 
 两种压缩包共用 150 个技能的同一份内容。每个技能都包含使用条件、任务示例、误用修正和复核方法。9 个 Craft 保留编辑器启动器，首次启动按锁定摘要获取运行包。4 个办公插件需要相应厂商的 CLI 和用户账号。请在同一客户端仅启用同一插件的一个版本。
 
@@ -74,7 +74,7 @@ Antigravity 本地验证应选择 `antigravity/<id>/`。本机版本的市场校
 需要本地市场的客户端使用以下命令。准备 Python 3.9 及以上版本、Node.js 24、Git 和各客户端。建议使用新的测试配置。示例使用空目录，生成后请保持目录路径稳定。
 
 ```sh
-git clone --depth 1 --branch v2026.12.27-rc.4 https://github.com/partme-ai/full-work-plugins.git
+git clone --depth 1 --branch v2026.12.27-rc.5 https://github.com/partme-ai/full-work-plugins.git
 cd full-work-plugins
 dest="$(mktemp -d)/market"
 python3 scripts/sync-market-release.py --gemini "$dest"
@@ -93,7 +93,7 @@ gemini skills list --all
 gemini mcp list
 ```
 
-**Antigravity** 可用 `agy plugin validate https://raw.githubusercontent.com/partme-ai/full-work-plugins/v2026.12.27-rc.4/antigravity/marketplace.json --strict` 检查公开清单。CLI 若报告未知市场，可用以下命令在独立配置中同步原生市场目录。请勿叠加 `agy plugin import claude`，否则同一插件可能加载两份编辑器配置。
+**Antigravity** 可用 `agy plugin validate https://raw.githubusercontent.com/partme-ai/full-work-plugins/v2026.12.27-rc.5/antigravity/marketplace.json --strict` 检查公开清单。CLI 若报告未知市场，可用以下命令在独立配置中同步原生市场目录。请勿叠加 `agy plugin import claude`，否则同一插件可能加载两份编辑器配置。
 
 ```sh
 sandbox="$(mktemp -d)"
@@ -110,7 +110,7 @@ sandbox="$(mktemp -d)"
 
 ## 五个客户端的本地安装
 
-下文的 `out` 取自[从市场同步](#从市场同步)。ZIP 的 SHA-256 为 `1428a2c3f7cd2421a08806b2575854fe8673d8bd4c29e8eaddccaeee9f4b0533`。下方每种安装方式择一使用，避免在同一项目重复注册插件。原生安装命令作用于当前用户，测试时请使用独立配置。
+下文的 `out` 取自[从市场同步](#从市场同步)。ZIP 的 SHA-256 为 `8acbf3b8d276fa71912e21789645e7cb6e4dbf51fed67898dfe430c9af98aca1`。下方每种安装方式择一使用，避免在同一项目重复注册插件。原生安装命令作用于当前用户，测试时请使用独立配置。
 
 以下路径以构建目录或解压后的 `full-work-local/` 为根。请保留隐藏目录。轻量包保留启动器和运行包锁文件，首次使用 Craft 需要联网。建议使用新建的测试用户目录和空项目验证，已有同名插件时先检查来源和版本，避免覆盖本机配置。
 
@@ -167,26 +167,17 @@ traecli mcp list --json
 
 应列出 13 个市场条目。轻量入口首次只提供引导技能，启动 9 个 Craft 编辑器后刷新技能或重开会话。此次通过 TRAE 的 app-server 读取到 150 个插件技能、418 个 MCP 工具和 9 份编辑器面板。
 
-**TRAE** 3.6.2 的 IDE 命令支持 `--add-mcp`。在空项目下把各插件 `skills/` 的直接子目录复制到 `.trae/skills/`，保留每个技能的完整目录。以下示例给 9 个 Craft 分别注册服务。保持轻量包和项目的绝对路径不变。
+**TRAE IDE** 使用同一份市场包里的项目安装器。在 macOS 的 TRAE 3.6.2 上，向用户配置执行 `--add-mcp` 可能把已有的 `mcpServers` 改写成另一种结构，指定 `--profile` 也未能隔离这次写入。请使用下方命令，保留市场目录的绝对路径。
 
 ```sh
 market="$(cd "$out" && pwd)"
-sandbox="$(mktemp -d)"
-mkdir -p "$sandbox/project/.trae/skills"
-cp -R "$market"/plugins/*/skills/* "$sandbox/project/.trae/skills/"
-for dir in "$market"/plugins/*craft; do
-  server="$(node -e '
-    const [dir, workspace] = process.argv.slice(1)
-    console.log(JSON.stringify({
-      name: require("node:path").basename(dir) + "-editor",
-      command: process.execPath, args: [dir + "/ui/bootstrap.mjs"],
-      env: {CRAFT_WORKSPACE_ROOT: workspace}
-    }))
-  ' "$dir" "$sandbox/project")"
-  trae --user-data-dir "$sandbox/profile" --extensions-dir "$sandbox/extensions" --add-mcp "$server"
-done
-trae --user-data-dir "$sandbox/profile" --extensions-dir "$sandbox/extensions" "$sandbox/project"
+project="$(mktemp -d)"
+python3 "$market/install-project.py" --host trae --workspace "$project" && trae "$project"
 ```
+
+安装器核对市场版本和各插件的 TRAE 入口，将 150 个技能复制到项目的 `.trae/skills/`，把 9 个编辑器写入项目的 `.trae/mcp.json`。已有 MCP 文件、同名技能或指向外部目录的链接会使检查停止。遇到冲突时请在新目录复测，保留原配置。安装器不会修改用户级开关。
+
+在 TRAE 的设置 → MCP 中检查“启用项目级 MCP”。该开关会影响其他项目，请先审查即将加载的配置，再决定是否启用。关闭时仍可读取指南。启用后请复核服务与 [Agent 工具选择](https://docs.trae.cn/ide_use-mcp-servers-in-agents)，在新会话中请求检查一个编辑器的当前状态。以实际调用记录和返回值确认连通性。需要编辑时，另行核对窗口和文档。详见[项目级导入说明](https://docs.trae.cn/ide_add-mcp-servers?_lang=zh)和[工具未被识别的排查步骤](https://docs.trae.cn/ide_troubleshoot-mcp-server-related-issues)。
 
 **Grok Build** 2.0.25 支持原生安装。先审查来源，再按客户端提示确认是否信任。检查 `inspect` 中每个插件的启用状态、技能和服务。插件自带的服务可能不出现在 `grok mcp list` 中，直接按名称查询工具。
 
