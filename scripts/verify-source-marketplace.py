@@ -25,6 +25,17 @@ def run(*cmd, env=None, cwd=None):
     return result.stdout
 
 
+def check_desktop_catalogs(base, versions):
+    expected = {name: (version, './plugins/' + name) for name, version in versions.items()}
+    for host in ('claude', 'codebuddy', 'cursor'):
+        path = base / f'.{host}-plugin/marketplace.json'
+        index = read(path)
+        entries = index['plugins']
+        actual = {row['name']: (row['version'], row['source']) for row in entries}
+        if index['name'] != 'full-work-local' or len(entries) != len(expected) or actual != expected:
+            raise ValueError(f'{path}: inconsistent local package list')
+
+
 def check_claude(base, versions, temp):
     # --plugin-dir 的作用范围仅限本次命令，不写入常用宿主配置。
     home, workspace = temp/'claude', temp/'workspace'
@@ -129,10 +140,15 @@ def check(base, temp):
     kimi = {item['id']:item for item in read(base/'kimi-marketplace.json')['plugins']}
     if versions != {e['name']:e['version'] for e in read(base/'marketplace.json')['plugins']} or set(kimi) != set(versions):
         raise ValueError('Codex/ZCode/Kimi catalog mismatch')
+    check_desktop_catalogs(base, versions)
     check_claude(base, versions, temp)
     total = 0
     for name, version in versions.items():
         package = base/'plugins'/name
+        for host in ('codebuddy', 'trae', 'cursor'):
+            manifest = read(package / f'.{host}-plugin/plugin.json')
+            if (manifest['name'], manifest['version']) != (name, version):
+                raise ValueError(f'{name}: {host} manifest mismatch')
         skills = list(package.glob('skills/*/SKILL.md'))
         mcp = int((package/'mcp.json').exists())
         if (base / kimi[name]['source']).resolve() != package or not skills:

@@ -33,6 +33,31 @@ def write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
+def write_desktop_catalogs(output, header, entries):
+    # WorkBuddy 的内置插件管理器使用 CodeBuddy 市场。Grok Build 与 Cursor 使用同一种清单。
+    for host in ('claude', 'codebuddy'):
+        write(output / f'.{host}-plugin/marketplace.json', dict(**header, plugins=entries))
+    write(output / '.cursor-plugin/marketplace.json', {
+        'name': header['name'], 'owner': header['owner'],
+        'metadata': {'description': header['description']}, 'plugins': entries,
+    })
+
+
+def validate_local_size(package):
+    # MiniMax Code 0.7.1 跳过超限包，即使 plugin list 退出码为零。
+    files = [p for p in package.rglob('*') if p.is_file()]
+    if len(files) > 1024:
+        raise ValueError(f'{package.name} 超过 MiniMax Code 的 1024 个文件限制')
+    total = 0
+    for path in files:
+        size = path.stat().st_size
+        if size > 16 * 1024 * 1024:
+            raise ValueError(f'{path} 超过 MiniMax Code 的单文件 16 MiB 限制')
+        total += size
+    if total > 64 * 1024 * 1024:
+        raise ValueError(f'{package.name} 超过 MiniMax Code 的总计 64 MiB 限制')
+
+
 def copy_package(repo, package, native):
     tracked = subprocess.check_output(['git', '-C', repo, 'ls-files', '-z']).decode().split('\0')
     selected = set(HOSTS)
@@ -77,6 +102,7 @@ def build(output):
         source = './plugins/' + name
         package = output / source
         copy_package(repo, package, output / 'antigravity' / name)
+        validate_local_size(package)
         pkg = read(package / 'plugin.json')
         panel = read(package / '.zcode-plugin/plugin.json')
         interface = pkg['extensions']['com.openai']['interface']
@@ -94,7 +120,7 @@ def build(output):
     header = dict(name=NAME, owner=owner, description=desc)
     write(output / 'marketplace.json', dict(**header, plugins=zcode, description_i18n={'en':'Full Work local packages','zh-CN':desc}))
     write(output / '.agents/plugins/marketplace.json', dict(**header, plugins=codex))
-    write(output / '.claude-plugin/marketplace.json', dict(**header, plugins=claude))
+    write_desktop_catalogs(output, header, claude)
     write(output / 'kimi-marketplace.json', dict(version='2', displayName=desc, plugins=kimi))
     print(f'{len(codex)} plugins in {output}')
 

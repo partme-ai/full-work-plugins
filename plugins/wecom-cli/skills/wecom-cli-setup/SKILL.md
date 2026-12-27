@@ -30,33 +30,25 @@ description: Check and set up the latest WeCom CLI (wecom-cli), guide QR or loca
    npx skills add WeComTeam/wecom-cli -y -g
    ```
 
-4. 先执行 `wecom-cli auth show --status`。已有 `authorized` 时复用现有授权，跳到步骤 5；仅未授权或用户要求重登时初始化。Agent 非交互环境显式选择扫码：
+4. 先运行 `wecom-cli auth show --help`，只使用帮助中列出的状态参数。
 
-   ```bash
-   wecom-cli auth init --noninteractive
-   ```
+   - 有 `--status` 时执行 `wecom-cli auth show --status`。
+   - 仅有 `--auth-status` 时执行 `wecom-cli auth show --auth-status`，例如 CLI 0.1.9。
+   - 帮助失败或两项均缺失时停止，报告 CLI 版本和缺失的参数。不要用会打印完整账号信息的命令代替状态检查。
 
-   等用户扫码完成后再继续验证；无终端二维码显示时，先查 `auth init --help`，可用 `--output-qrcode qr.png` 输出到当前临时目录展示，完成后清理二维码。普通终端可运行不带参数的 `auth init` 交互选择。无扫码条件时，可由用户在本机交互输入：
+   仅当命令成功且去除首尾空白后输出整行等于 `authorized` 时，才认定本地已配置授权。`unauthorized` 也可能返回退出码 0，且包含 authorized 子串。其他输出按状态未知处理，停止业务操作。
 
-   ```bash
-   wecom-cli auth init --manual
-   ```
+5. 已授权且用户未要求重登时直接复用。仅在明确未授权或用户要求重登时，向用户说明登录方式，取得同意后再初始化。先查 `wecom-cli auth --help`。
 
-   Bot ID/Secret 只能在用户自己的终端输入，不能要求用户粘贴到对话、Skill 参数、日志或代码中。基础能力通常在扫码后即可使用；高级机器人能力可能还需要 Bot ID/Secret 和管理员配置。
+   - 列出 `init` 时，查 `wecom-cli auth init --help`。支持非交互扫码时用 `wecom-cli auth init --noninteractive`。仅在帮助明确支持时使用 `--output-qrcode` 或 `--manual`。
+   - 仅列出 `show` 时，查 `wecom-cli --help` 和 `wecom-cli init --help`。CLI 0.1.9 使用顶层 `wecom-cli init --noninteractive`，可以按需加 `--no-open`。若缺少非交互选项，请用户在自己的终端按帮助完成登录。
+   - 二维码仅供用户本机查看，临时二维码文件用完即清理。不得收集或回显 Bot ID、Secret、密钥或完整凭证。用户完成授权后重复第 4 步，确认结果。
 
-5. 验证授权：
-
-   ```bash
-   wecom-cli auth show --status
-   ```
-
-   严格比较输出整行为 `authorized`；`unauthorized` 也可能退出码为 0，且含有 authorized 子串。该状态只证明本地凭据存在，不能证明远端授权或目标业务可用。
-
-   只汇报是否 `authorized`、CLI 版本和可用能力，不复制凭证文件或完整 Bot 信息。
+6. 运行 `wecom-cli --help` 和目标服务的 `--help`，只报告授权状态、版本和可用能力。
 
 ## 成功条件
 
-只有 CLI 可执行、`auth show --status` 返回 `authorized` 且用户需要的服务可通过帮助发现时只能报告“本地授权已配置”。随后根据用户任务，读取目标方法帮助/schema 并执行最小只读请求，远端成功后才能报告该能力已验证；帮助或 dry-run 成功不算业务验收。失败时区分安装、扫码/手动授权、管理员权限和服务 discovery 问题，并停止业务写操作。
+本地授权与目标服务均已确认后，按用户任务检查目标方法的参数并执行最小只读请求。只有远端请求成功才能报告该能力已验证。帮助和 dry-run 仅用于本地检查。安装、登录、管理员权限或服务发现失败时，说明原因并停止业务写操作。
 
 ## 参考
 

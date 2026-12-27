@@ -92,7 +92,7 @@
       "displayName": "WeCom CLI (Office Collaboration)",
       "repository": "full-work-plugins/wecom-cli-plugin",
       "localDirectory": "wecom-cli-plugin",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [

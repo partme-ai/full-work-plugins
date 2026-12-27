@@ -5,17 +5,19 @@ description: Use WeCom CLI (wecom-cli) for messages, docs, sheets, mail, calenda
 
 # 使用企业微信 CLI
 
-所有企业微信操作优先通过本机 `wecom-cli` 完成。若本回合没有可信的 setup 结果，先读取并执行 `**`wecom-cli-setup`** Skill` 的检查。
+使用本机 `wecom-cli` 完成企业微信操作。若本回合没有可信的设置结果，先按 **`wecom-cli-setup`** 检查。若缺少该技能，取得用户同意后可运行 `npx skills add full-work-plugins/wecom-cli-plugin --skill wecom-cli-setup`。
 
 ## 命令选择
 
-1. 先确认授权状态：
+1. 先运行 `wecom-cli auth show --help`，只使用帮助中列出的状态参数。
 
-   ```bash
-   wecom-cli auth show --status
-   ```
+   - 有 `--status` 时执行 `wecom-cli auth show --status`。
+   - 仅有 `--auth-status` 时执行 `wecom-cli auth show --auth-status`，例如 CLI 0.1.9。
+   - 帮助失败或两项均缺失时停止，报告 CLI 版本和缺失的参数。不要用会打印完整账号信息的命令代替状态检查。
 
-   输出必须整行等于 `authorized`，不能判断退出码或用子串匹配。此状态只证明本地凭据存在；远端拒绝时报告实际错误，不重复初始化或自动扩权。
+   仅当命令成功且去除首尾空白后输出整行等于 `authorized` 时，才认定本地已配置授权。`unauthorized` 也可能返回退出码 0，且包含 authorized 子串。其他输出按状态未知处理，停止业务操作。
+
+   未授权时转入设置流程。远端拒绝时报告实际错误，不重复初始化或自动扩权。
 
 2. 服务目录和 schema 是动态 discovery，必须以当前 CLI 帮助为准：
 
@@ -25,9 +27,9 @@ description: Use WeCom CLI (wecom-cli) for messages, docs, sheets, mail, calenda
    wecom-cli <service> [resource...] <method> --help
    ```
 
-   常见服务包括 `message`、`mail`、`doc`、`sheet`、`smartsheet`、`smartpage`、`calendar`、`meeting`、`todo`、`disk`、`contact` 和 `media`，实际列表以当前输出为准。
+   常见服务包括 `message`、`mail`、`doc`、`sheet`、`smartsheet`、`smartpage`、`calendar`、`meeting`、`todo`、`disk`、`contact` 和 `media`，部分版本使用 `msg`、`schedule` 等名称。以本机输出为准，只调用该版本实际提供的命令。
 
-3. 查询优先使用结构化参数或 JSON：
+3. 查询优先使用结构化参数。仅当 `wecom-cli doc search --help` 明确支持以下参数时，才使用这个示例。
 
    ```bash
    wecom-cli doc search --json '{"keywords":["周报"],"limit":1}'

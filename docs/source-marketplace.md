@@ -6,7 +6,8 @@
 
 | 插件 | ZCode 基线 | 本次发布版 |
 | --- | --- | --- |
-| dingtalk-cli、wecom-cli | 0.1.1 | 0.1.3 |
+| dingtalk-cli | 0.1.1 | 0.1.3 |
+| wecom-cli | 0.1.1 | 0.1.4 |
 | lark-cli | 0.1.2 | 0.1.3 |
 | tencent-meeting-cli | 0.1.3 | 0.1.3 |
 | cadcraft、deckcraft、designcraft、gridcraft、pdfcraft、photocraft、soundcraft、vectorcraft、wordcraft | 0.2.4 | 0.2.4-dev.20261227.1 |
@@ -21,13 +22,14 @@
 
 ```sh
 out="dist/source-$(git -C ../research/zcode-plugins rev-parse --short=7 HEAD)"
+python3 -B scripts/tests/test_local_hosts.py
 python3 scripts/build-source-marketplace.py "$out"
 python3 scripts/verify-source-marketplace.py "$out"
 ```
 
 构建时自动运行 `node --test scripts/tests/source-hosts.test.mjs`，核对上游版本、图标、宿主入口、技能清单及 DSH 加载。上游 HEAD 变化后，先审阅相关目录、市场字段和资源差异，再更新各仓的锁文件与实现。仅改提交号无法证明新行为兼容。
 
-复测需要本机的 Codex、Claude Code、Antigravity、Gemini CLI 和 Qoder CLI，以及工作区的 portable 校验器和 ZCode 仓的 `scripts/validate.py`。脚本在临时 Codex 配置内登记本地市场，校验清单并逐个启动 MCP，核对版本、工具和面板资源。它不会安装插件、登录账号或调用业务接口。实际打开 Craft 时，首次启动可能需要联网获取固定运行包。
+复测需要本机的 Codex、Claude Code、Antigravity、Gemini CLI 和 Qoder CLI，以及工作区的 portable 校验器和 ZCode 仓的 `scripts/validate.py`。脚本在临时 Codex 配置内登记本地市场，校验清单并逐个启动 MCP，核对版本、工具和面板资源。它还会对照版本、插件 ID 和相对路径检查 Claude、CodeBuddy 和 Cursor 三份本地市场清单，拒绝重复条目。该脚本不会安装插件、登录账号或调用业务接口。实际打开 Craft 时，首次启动可能需要联网获取固定运行包。
 
 ## 输出目录与入口
 
@@ -37,17 +39,84 @@ python3 scripts/verify-source-marketplace.py "$out"
 | ZCode | `marketplace.json`、`plugins/<id>/.zcode-plugin/` | 上游校验器、面板资源与 MCP |
 | [Kimi Code](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins) | `kimi-marketplace.json` 或 `plugins/<id>/kimi.plugin.json` | 本地来源、技能目录及相对工作目录 |
 | Claude Code、Qoder | `.claude-plugin/marketplace.json`、`plugins/<id>/.claude-plugin/` | Claude 严格校验、会话加载和 MCP 连接，Qoder 插件校验 |
-| [Grok Build](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/09-plugins.md) | `.claude-plugin/marketplace.json`、`skills/` 和 `.mcp.json` | 沿用兼容格式，尚未验证桌面加载 |
+| [Grok Build](https://docs.grok.com/build/agents-window/plugins)、Cursor | `.cursor-plugin/marketplace.json` 和每个插件的 `.cursor-plugin/plugin.json` | 已测试本地目录和 MCP 启动，未确认桌面会话加载 |
 | [Antigravity](https://antigravity.google/docs/build-plugins/) | `antigravity/<id>/` | 独立原生目录，严格校验技能和 MCP 服务数量 |
 | Gemini CLI | `plugins/<id>/gemini-extension.json` | 扩展校验及 MCP |
-| [CodeBuddy](https://www.codebuddy.ai/docs/cli/plugins-reference)、Cursor、TRAE | `plugins/<id>/` 下各自的隐藏清单目录 | 入口路径和 MCP 启动参数 |
+| [CodeBuddy](https://www.codebuddy.ai/docs/cli/plugins-reference)、[WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/Plugins) | `.codebuddy-plugin/marketplace.json` 和每个插件的 `.codebuddy-plugin/plugin.json` | WorkBuddy 内置 CLI 安装、技能加载、MCP 连接 |
 | DeepSeek Harness | `plugins/<id>/package.json` 与 `dsh/` | 加载技能提供器，逐条列举和读取 |
-| WorkBuddy | `plugins/<id>/scripts/configure_editor_host.py` | 在临时工作区生成并验证 9 个编辑器的 MCP 配置 |
+| [TRAE](https://docs.trae.cn/ide_skills) | 插件内的 `.trae-plugin/plugin.json`、`skills/` 和编辑器启动脚本 | IDE 实测使用项目技能目录和 `--add-mcp`，未确认整包加载 |
 | [OpenClaw](https://docs.openclaw.ai/plugins/bundles) | `plugins/<id>/` | 使用兼容的 Codex 包入口 |
-| [MiniMax Code](https://github.com/MiniMax-AI/MiniMax-Code-Plugins/blob/main/docs/plugin-compatibility.md) | `plugins/<id>/plugin.json`、`skills/`，Craft 另带 `mcp.json` | 已验证可移植格式和 MCP。本机 0.7.1 构建提示市场不可用，未验收市场安装 |
+| [MiniMax Code](https://github.com/MiniMax-AI/MiniMax-Code-Plugins/blob/main/docs/plugin-compatibility.md) | 插件根目录的 `plugin.json`、`skills/`，Craft 另带 `mcp.json` | 0.7.1 本地安装、启用状态、技能和 MCP 工具发现。该构建未开放市场命令 |
 
 Antigravity 本地验证应选择 `antigravity/<id>/`。本机版本的市场校验要求来源为 HTTPS 地址，不能直接读取 Codex 或 Claude 的本地市场路径。
 
 四个办公 CLI 各带 setup 和 use 两个技能。实际调用还需本机厂商 CLI 和相应账号权限。九个 Craft 提供 MCP 编辑器服务，支持面板的宿主可请求 `ui://<id>/panel.html`。其他宿主可通过 `open_browser_editor` 打开本地编辑器，再用 `editor_status` 确认已连接。
 
 宿主能发现插件、MCP 能响应、编辑器能连接和真实业务操作分别验收。桌面安装、登录、文档导出和厂商写操作需要单独验证。
+
+## 五个客户端的本地安装
+
+以下路径以构建目录或解压后的 `full-work-local/` 为根。请保留隐藏目录。轻量包保留启动器和运行包锁文件，首次使用 Craft 需要联网。使用新建的测试用户目录和空项目验证，已有同名插件时先检查来源和版本，避免覆盖本机配置。
+
+**WorkBuddy** 在 macOS 5.13.2 中可以调用应用随附的插件管理器。以下示例在子 Shell 中设置临时环境，`out` 指向上面的构建目录。测试目录保留在 `sandbox` 所指位置。
+
+```sh
+market="$(cd "$out" && pwd)"
+sandbox="$(mktemp -d)"
+(
+  set -e
+  export HOME="$sandbox"
+  export CODEBUDDY_CONFIG_DIR="$HOME/.workbuddy" WORKBUDDY_CONFIG_DIR="$HOME/.workbuddy"
+  wb="/Applications/WorkBuddy.app/Contents/Resources/app.asar.unpacked/cli/dist/codebuddy-lite-wb.mjs"
+  cd "$sandbox"
+  node "$wb" plugin marketplace add "$market"
+  for dir in "$market"/plugins/*; do
+    node "$wb" plugin install "${dir##*/}@full-work-local"
+  done
+  node "$wb" plugin list --json
+)
+```
+
+确认 13 条记录均已启用，再检查新会话中的技能与编辑器连接。内置 CLI 路径随应用版本变化。本次还从运行日志逐个核对了 150 个技能和 9 个 MCP 连接。
+
+**MiniMax Code** 0.7.1 会跳过超限的本地插件。每个插件至多 1024 个文件，单文件不超过 16 MiB，总量不超过 64 MiB。请使用轻量包。直接解压完整开发仓或带 `ui/dist` 的发布包可能漏装，对照 `installed` 的实际插件列表检查。
+
+```sh
+market="$(cd "$out" && pwd)"
+sandbox="$(mktemp -d)"
+(
+  set -e
+  export HOME="$sandbox"
+  cd "$sandbox"
+  mkdir -p "$HOME/.minimax"
+  cp -R "$market/plugins" "$HOME/.minimax/plugins"
+  mcode plugin list --json
+)
+```
+
+每条记录的 `installed` 和 `enabled` 均应为真。`capabilities` 中的技能数合计 150，MCP 服务合计 9。本次还核对了运行时登记的 418 个工具。模型会话需要另行登录。
+
+**TRAE** 3.6.2 的 IDE 命令支持 `--add-mcp`。在空项目下把各插件 `skills/` 的直接子目录复制到 `.trae/skills/`，保留每个技能的完整目录。以下示例给 9 个 Craft 分别注册服务。保持轻量包和项目的绝对路径不变。
+
+```sh
+market="$(cd "$out" && pwd)"
+sandbox="$(mktemp -d)"
+mkdir -p "$sandbox/project/.trae/skills"
+cp -R "$market"/plugins/*/skills/* "$sandbox/project/.trae/skills/"
+for dir in "$market"/plugins/*craft; do
+  server="$(node -e '
+    const [dir, workspace] = process.argv.slice(1)
+    console.log(JSON.stringify({
+      name: require("node:path").basename(dir) + "-editor",
+      command: process.execPath, args: [dir + "/ui/bootstrap.mjs"],
+      env: {CRAFT_WORKSPACE_ROOT: workspace}
+    }))
+  ' "$dir" "$sandbox/project")"
+  trae --user-data-dir "$sandbox/profile" --extensions-dir "$sandbox/extensions" --add-mcp "$server"
+done
+trae --user-data-dir "$sandbox/profile" --extensions-dir "$sandbox/extensions" "$sandbox/project"
+```
+
+**Grok Build 和 Cursor** 使用本地开发目录 `~/.cursor/plugins/local/<id>/`。将 `plugins/<id>/` 连同隐藏清单一起复制进去，不要多套一层目录。在隔离用户下重启客户端，再从插件列表和新会话检查加载情况。本次两个入口都由 Grok Build 3.35.4 提供，Cursor 使用经典模式。没有单独验证独立 Cursor 安装。
+
+上述五套配置逐一完成了 9 个编辑器的协议连接、新建和内容回读。协议测试直接使用安装后的入口，不代表桌面智能体已主动选择技能。办公插件需分别检查 `dws`、`lark-cli`、`tmeet` 和 `wecom-cli`。企业微信插件 0.1.4 通过本机帮助选择授权参数，只有输出整行等于 `authorized` 且命令成功才认可本地授权。
