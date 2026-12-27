@@ -43,3 +43,33 @@ class CodexMarketTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             market.scope([self.row(self.cache / 'demo/1/skills/a'), {'path': 'relative/SKILL.md'}],
                          self.cache)
+
+    def test_prompt_checks_active_market_entries_and_ignores_user_text(self):
+        rows = [self.row(self.cache / 'paper/1.0/skills' / key)
+                for key in ('open', 'save', 'proof', 'merge')]
+        rows += [self.row(self.cache / 'paper/1.0/skills/disabled', enabled=False),
+                 self.row(self.home / 'plugins/another/1.0/skills/merge')]
+        body = ('<skills_instructions>\n### Available skills\n'
+                '- paper:open: (file: r2/open/SKILL.md)\n'
+                '- paper:save [r2]\n- paper:proof\n- another:merge [r3]\n'
+                '- paper:merge-more [r2]\n</skills_instructions>')
+        messages = [{'role': 'developer', 'content': [{'text': body}]},
+                    {'role': 'user', 'content': [{'text': '- paper:merge [r2]'}]}]
+        self.assertEqual(market.prompt_coverage(rows, self.cache, messages),
+                         (4, ['paper:merge']))
+
+    def test_prompt_rejects_an_unrecognized_format_and_empty_market(self):
+        row = self.row(self.cache / 'paper/1.0/skills/open')
+        with self.assertRaises(ValueError):
+            market.prompt_coverage([row], self.cache, [{'role': 'user', 'content': []}])
+        with self.assertRaises(ValueError):
+            market.prompt_coverage([], self.cache, [])
+
+    def test_prompt_respects_disabled_duplicates_and_stops_at_next_heading(self):
+        path = self.cache / 'paper/1.0/skills'
+        rows = [self.row(path / 'open'), self.row(path / 'hidden'),
+                self.row(path / 'hidden', enabled=False), self.row(path / 'save')]
+        body = ('<skills_instructions>\n### Available skills\n- paper:open [r2]\n'
+                '### Examples\n- paper:save [r2]\n</skills_instructions>')
+        messages = [{'role': 'developer', 'content': [{'text': body}]}]
+        self.assertEqual(market.prompt_coverage(rows, self.cache, messages), (2, ['paper:save']))

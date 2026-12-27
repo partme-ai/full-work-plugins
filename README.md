@@ -6,9 +6,11 @@
 
 对齐 ZCode 的本地开发包使用单独的市场目录。参见[源码版本、宿主入口与验证方法](docs/source-marketplace.md)。
 
-[下载 13 个插件的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.8)，解压后保留隐藏目录。在目标项目中使用包内的 `install-project.py --host trae` 或 `--host cursor`，通过 `--workspace` 指定项目路径。安装器保留现有 MCP 配置，遇到冲突会停止。首次启动 Craft 编辑器需联网。请参阅[五个客户端的安装和核对方法](docs/source-marketplace.md#五个客户端的本地安装)。
+[下载 13 个插件的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.9)，解压后保留隐藏目录。在目标项目中使用包内的 `install-project.py --host trae` 或 `--host cursor`，通过 `--workspace` 指定项目路径。安装器保留现有 MCP 配置，遇到冲突会停止。首次启动 Craft 编辑器需联网。请参阅[五个客户端的安装和核对方法](docs/source-marketplace.md#五个客户端的本地安装)。
 
-[Agent Plugins 1.1.0 标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.8/full-work-portable-1.1-2026.12.27-rc.8.zip)适用于支持该版本的客户端。Codex、ZCode、Kimi、Claude 和 Antigravity 可按[安装指南](docs/source-marketplace.md)从同一市场同步。两种包均包含 150 个技能。
+[Agent Plugins 1.1.0 标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.9/full-work-portable-1.1-2026.12.27-rc.9.zip)适用于支持该版本的客户端。Codex、ZCode、Kimi、Claude 和 Antigravity 可按[安装指南](docs/source-marketplace.md)从同一市场同步。两种包均包含 150 个技能。
+
+如果 Codex 已安装技能却在新会话中找不到，或 ZCode 报错 `properties.steps`，请按[默认会话排查指南](docs/source-marketplace.md#核对-codex-默认会话的技能清单)检查当前项目。
 
 ## 插件目录与来源
 
