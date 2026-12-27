@@ -1,6 +1,6 @@
 ---
 name: pdfcraft-cli
-description: 用户明确要求 PrintCraft 原生 CLI、具体工具、参数 Schema、表单、签名、脱敏或 PDF/A 专项操作时使用；先发现固定版本能力。适合核对运行版本、目标操作与输入类型，尤其要避免把开发版接口套在固定版上。
+description: 用 PdfCraft 命令行（原生程序名 PrintCraft）查询可用命令、列出 PDF 书签或核对工具参数时使用。也负责表单、签名、脱敏和 PDF/A 专项命令，先检查已安装版本与实际 Schema，避免套用开发版参数。
 license: Apache-2.0
 ---
 

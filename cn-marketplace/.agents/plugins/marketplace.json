@@ -261,7 +261,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/full-work-plugins/pdfcraft-plugin.git",
-        "ref": "v0.2.4-dev.20261227.3"
+        "ref": "v0.2.4-dev.20261228.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -272,13 +272,13 @@
       "componentTypes": [
         "ui"
       ],
-      "version": "0.2.4-dev.20261227.3",
+      "version": "0.2.4-dev.20261228.1",
       "description": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/pdfcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/pdfcraft-plugin@v0.2.4-dev.20261228.1/assets/official-logo.png",
       "interface": {
         "displayName": "PdfCraft（PDF 处理）",
         "shortDescription": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
-        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/pdfcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png"
+        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/pdfcraft-plugin@v0.2.4-dev.20261228.1/assets/official-logo.png"
       }
     },
     {

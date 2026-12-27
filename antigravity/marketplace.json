@@ -75,11 +75,11 @@
     },
     {
       "name": "pdfcraft",
-      "version": "0.2.4-dev.20261227.3",
+      "version": "0.2.4-dev.20261228.1",
       "description": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
       "source": {
-        "url": "https://github.com/full-work-plugins/pdfcraft-plugin/releases/download/v0.2.4-dev.20261227.3/pdfcraft-antigravity-0.2.4-dev.20261227.3.zip",
-        "sha256": "6ea9b2dca23ea10945aafba22bd96e897506d537e301bb0a130c27fa6a07ac9e"
+        "url": "https://github.com/full-work-plugins/pdfcraft-plugin/releases/download/v0.2.4-dev.20261228.1/pdfcraft-antigravity-0.2.4-dev.20261228.1.zip",
+        "sha256": "49699234b6b23843f851a214b4b93c6a661799546d1891500a89cb21316847e7"
       }
     },
     {
