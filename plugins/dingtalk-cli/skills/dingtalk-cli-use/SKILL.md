@@ -36,7 +36,25 @@ description: 查询钉钉待办、门店排班、日程、文档或表格，或�
 
 ## 具体操作
 
-所有钉钉操作优先通过本机 `dws` CLI 完成。若本回合没有可信的 setup 结果，先读取并执行 `**`dingtalk-cli-setup`** Skill` 的检查。
+钉钉业务通过本机 `dws` CLI 执行。连接账号前，若本回合没有可信的环境检查结果，先按 **`dingtalk-cli-setup`** 核对身份。只起草命令时无需登录。
+
+### 查询本人负责的未完成待办
+
+在 `dws` 1.0.74 中，先用 `dws todo task list --help` 核对命令。列表在 `todo task` 下，未完成用 `--status false`，每页条数用 `--size`。其他版本按本机帮助核对，不猜参数。
+
+只检查参数时，用下面的本地预览。确认返回的 `dry_run` 为 true、`executed` 为 false。预览不会返回实际待办。
+
+```bash
+dws todo task list --page 1 --size 5 --status false --role-types executor --format json --dry-run --mock
+```
+
+已确认当前组织和身份，且用户要求实际查询时，按默认顺序读取第一页，最多五条。
+
+```bash
+dws todo task list --page 1 --size 5 --status false --role-types executor --format json
+```
+
+按实际返回的字段提取标题和截止时间。如果用户要截止时间最早的五条，先确认全部匹配记录和排序方式，再取前五条。缺少截止时间的待办单列。不要把第一页当成全量结果。
 
 ## 命令选择
 

@@ -3,11 +3,11 @@
   "plugins": [
     {
       "name": "dingtalk-cli",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "钉钉 Workspace CLI 工作流：OAuth/设备授权、组织账号验证与消息、文档、日程操作。",
       "source": {
-        "url": "https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/download/v0.1.5/dingtalk-cli-antigravity-0.1.5.zip",
-        "sha256": "1cd8c1defb59ad23a99b78850b185dc854964c12446653d16b2267d118f889fb"
+        "url": "https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/download/v0.1.6/dingtalk-cli-antigravity-0.1.6.zip",
+        "sha256": "11a725a4eccca0a0afc5eb9705305e63d00b27452655935c0a6e01034968bc4f"
       }
     },
     {

@@ -21,13 +21,13 @@
       "componentTypes": [
         "skills"
       ],
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "钉钉 Workspace CLI 工作流：OAuth/设备授权、组织账号验证与消息、文档、日程操作。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.5/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.6/assets/logo.png",
       "interface": {
         "displayName": "钉钉 CLI",
         "shortDescription": "钉钉 Workspace CLI 工作流：OAuth/设备授权、组织账号验证与消息、文档、日程操作。",
-        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.5/assets/logo.png"
+        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.6/assets/logo.png"
       }
     },
     {

@@ -8,7 +8,7 @@
       "displayName": "DingTalk CLI (Office Collaboration)",
       "repository": "full-work-plugins/dingtalk-cli-plugin",
       "localDirectory": "dingtalk-cli-plugin",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -29,7 +29,7 @@
         }
       },
       "logo": "assets/logo.png",
-      "antigravitySha256": "1cd8c1defb59ad23a99b78850b185dc854964c12446653d16b2267d118f889fb"
+      "antigravitySha256": "11a725a4eccca0a0afc5eb9705305e63d00b27452655935c0a6e01034968bc4f"
     },
     {
       "id": "lark-cli",

@@ -8,19 +8,19 @@
       "name": "dingtalk-cli",
       "title": "DingTalk CLI (Office Collaboration)",
       "description": "Use the local DingTalk Workspace CLI for messages, docs, tables, calendars, and tasks.",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.5/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.6/assets/logo.png",
       "homepage": "https://github.com/full-work-plugins/dingtalk-cli-plugin",
       "repository": {
         "url": "https://github.com/full-work-plugins/dingtalk-cli-plugin"
       },
       "versions": [
         {
-          "version": "0.1.5",
-          "publishTimestamp": 1798340939,
+          "version": "0.1.6",
+          "publishTimestamp": 1798377924,
           "source": {
             "type": "git",
             "url": "https://github.com/full-work-plugins/dingtalk-cli-plugin",
-            "commit": "56b7e9c9359e67d9e0c20075999d79193f4afd13"
+            "commit": "8ce9fcbf8d69fc17040763db6274ea648c68a538"
           }
         }
       ]

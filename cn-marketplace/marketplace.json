@@ -83,11 +83,11 @@
       "source": {
         "source": "url",
         "url": "https://github.com/full-work-plugins/dingtalk-cli-plugin.git",
-        "ref": "v0.1.5"
+        "ref": "v0.1.6"
       },
       "displayName": "钉钉 CLI",
       "description": "钉钉 Workspace CLI 工作流：OAuth/设备授权、组织账号验证与消息、文档、日程操作。",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -98,7 +98,7 @@
         "office",
         "cli"
       ],
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.5/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.6/assets/logo.png",
       "strict": true
     },
     {

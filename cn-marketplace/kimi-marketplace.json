@@ -23,8 +23,8 @@
     {
       "id": "dingtalk-cli",
       "displayName": "钉钉 CLI",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.5/assets/logo.png",
-      "source": "https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/download/v0.1.5/dingtalk-cli-plugin-0.1.5.zip"
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.6/assets/logo.png",
+      "source": "https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/download/v0.1.6/dingtalk-cli-plugin-0.1.6.zip"
     },
     {
       "id": "effectcraft",
