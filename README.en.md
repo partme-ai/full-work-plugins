@@ -4,9 +4,9 @@ A marketplace line for everyday office work, following the catalog plus independ
 
 The 13 Craft repositories now live under [full-work-plugins](https://github.com/full-work-plugins). Nine Craft plugins shared with ZCode are pinned to `0.2.4-dev.20261227.2`. The other four retain their previous versions. See [local source packages and verification](docs/source-marketplace.md) for the plugins shared with ZCode.
 
-[Download the lightweight bundle of 13 plugins](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.2). Keep hidden directories when extracting the ZIP. Use `install-cursor.py` for project setup with Cursor CLI. Craft downloads the pinned editor runtime on first use. See the [installation guide](docs/source-marketplace.md).
+[Download the lightweight bundle of 13 plugins](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.3). Keep hidden directories when extracting the ZIP. Use `install-cursor.py` for project setup with Cursor CLI. Craft downloads the pinned editor runtime on first use. See the [installation guide](docs/source-marketplace.md).
 
-The [Agent Plugins 1.1.0 bundle](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.2/full-work-portable-1.1-2026.12.27-rc.2.zip) is available for clients that support this version. See the [installation guide](docs/source-marketplace.md) for Codex, ZCode, Kimi, Claude and Antigravity. Both bundles contain the same 150 skills.
+The [Agent Plugins 1.1.0 bundle](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.3/full-work-portable-1.1-2026.12.27-rc.3.zip) is available for clients that support this version. See the [installation guide](docs/source-marketplace.md) for Codex, ZCode, Kimi, Claude and Antigravity. Both bundles contain the same 150 skills.
 
 ## Packages and sources
 
@@ -19,10 +19,12 @@ The [Agent Plugins 1.1.0 bundle](https://github.com/partme-ai/full-work-plugins/
 
 ## Install and use
 
+Start with `https://github.com/partme-ai/full-work-plugins.git`. For clients that use the bundled catalog, run `python3 scripts/sync-market-release.py --gemini ./work-market` from the marketplace checkout. It checks the release digest and plugin versions before creating a new directory containing the catalog and an optional single Gemini CLI extension. See the [marketplace sync guide](docs/source-marketplace.md#从市场同步).
+
 - In Codex or ZCode, add the `partme-ai/full-work-plugins` marketplace and select a plugin.
 - In Kimi Code CLI, use `/plugins marketplace https://raw.githubusercontent.com/partme-ai/full-work-plugins/main/kimi-marketplace.json`.
 - In Claude Code, run `/plugin marketplace add partme-ai/full-work-plugins`, then `/plugin install lark-cli@full-work-plugins`. Substitute the desired plugin ID.
-- In Antigravity, use the [native catalog](https://raw.githubusercontent.com/partme-ai/full-work-plugins/main/antigravity/marketplace.json) or extract the Antigravity ZIP and run `agy plugin install <directory>`.
+- In Antigravity, use the [native catalog](https://raw.githubusercontent.com/partme-ai/full-work-plugins/main/antigravity/marketplace.json) or sync the complete `antigravity/` directory from the marketplace bundle. Importing the same plugins from Claude can duplicate editor registrations.
 
 Office plugins provide setup and use skills. Run setup to check your local vendor CLI and account. Install vendor binaries and authenticate separately. For Craft plugins, use `editor_status` to check the connection and `open_browser_editor` to launch the local editor.
 

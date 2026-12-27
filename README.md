@@ -6,9 +6,9 @@
 
 对齐 ZCode 的本地开发包使用单独的市场目录。参见[源码版本、宿主入口与验证方法](docs/source-marketplace.md)。
 
-[下载 13 个插件的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.2)，解压后保留隐藏目录。Cursor CLI 可用包内的 `install-cursor.py` 配置项目。首次启动 Craft 编辑器需联网。请参阅[五个客户端的安装和核对方法](docs/source-marketplace.md#五个客户端的本地安装)。
+[下载 13 个插件的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.3)，解压后保留隐藏目录。Cursor CLI 可用包内的 `install-cursor.py` 配置项目。首次启动 Craft 编辑器需联网。请参阅[五个客户端的安装和核对方法](docs/source-marketplace.md#五个客户端的本地安装)。
 
-[Agent Plugins 1.1.0 标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.2/full-work-portable-1.1-2026.12.27-rc.2.zip)适用于支持该版本的客户端。Codex、ZCode、Kimi、Claude 和 Antigravity 可按[安装指南](docs/source-marketplace.md)选择兼容包或原生目录。两种包均包含 150 个技能。
+[Agent Plugins 1.1.0 标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.3/full-work-portable-1.1-2026.12.27-rc.3.zip)适用于支持该版本的客户端。Codex、ZCode、Kimi、Claude 和 Antigravity 可按[安装指南](docs/source-marketplace.md)从同一市场同步。两种包均包含 150 个技能。
 
 ## 插件目录与来源
 
@@ -25,10 +25,12 @@ CADCraft、DeckCraft、DesignCraft、EffectCraft、FigCraft、FilmCraft、GridCr
 
 ## 安装与使用
 
+请从 `https://github.com/partme-ai/full-work-plugins.git` 添加市场。使用整包的客户端可在市场仓根目录执行 `python3 scripts/sync-market-release.py --gemini ./work-market`。命令校验固定版本 ZIP 的 SHA-256 和每个插件的市场版本，生成 `work-market/full-work-local` 及可选的 Gemini 整库扩展，保留已有目录。详见[按市场同步和安装](docs/source-marketplace.md#从市场同步)。
+
 - Codex 和 ZCode 在插件市场添加 `partme-ai/full-work-plugins`，选择插件并安装。
 - Kimi Code CLI 使用 `/plugins marketplace https://raw.githubusercontent.com/partme-ai/full-work-plugins/main/kimi-marketplace.json`，选择对应的发布包。
 - Claude Code 运行 `/plugin marketplace add partme-ai/full-work-plugins`，然后运行 `/plugin install lark-cli@full-work-plugins`。将 `lark-cli` 换成目标插件 ID。
-- Antigravity 使用[原生市场清单](https://raw.githubusercontent.com/partme-ai/full-work-plugins/main/antigravity/marketplace.json)，也可解压对应版本的 Antigravity ZIP 后运行 `agy plugin install <插件目录>`。
+- Antigravity 使用[原生市场清单](https://raw.githubusercontent.com/partme-ai/full-work-plugins/main/antigravity/marketplace.json)，或同步整包中的 `antigravity/`。不要在同一配置中再从 Claude 导入，可能重复注册编辑器。
 
 办公 CLI 插件提供 setup 和 use 技能。先用 setup 检查本机厂商 CLI 与登录状态，再用 use 执行业务操作。插件包不附带厂商二进制或凭证。Craft 编辑器可通过 `editor_status` 检查连接，通过 `open_browser_editor` 打开本地页面。
 

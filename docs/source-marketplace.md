@@ -20,9 +20,9 @@
 
 | 使用环境 | 安装来源 | 说明 |
 | --- | --- | --- |
-| Codex、ZCode、Kimi、Claude 等本机客户端 | [兼容包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.2/full-work-local-2026.12.27-rc.2.zip) | 保留 Agent Plugins 1.0.0 和各客户端的专用描述。Codex CLI 0.180.0 验证时会拒绝 1.1.0 入口。 |
-| Antigravity | 兼容包内的 `antigravity/<id>/` | 使用原生清单，可用 `agy plugin validate --strict` 先检查。 |
-| 支持 [Agent Plugins 1.1.0](https://agent-plugins.org/specification) 的客户端 | [标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.2/full-work-portable-1.1-2026.12.27-rc.2.zip) | 每个 `portable-1.1/<id>/` 是独立插件根目录。只选择需要的目录，按客户端方式安装。 |
+| Codex、ZCode、Kimi、Claude 等本机客户端 | [兼容包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.3/full-work-local-2026.12.27-rc.3.zip) | 保留 Agent Plugins 1.0.0 和各客户端的专用描述。Codex CLI 0.180.0 验证时会拒绝 1.1.0 入口。 |
+| Antigravity | 兼容包内的 `antigravity/<id>/` | 使用原生清单，按下文的市场同步步骤检查。 |
+| 支持 [Agent Plugins 1.1.0](https://agent-plugins.org/specification) 的客户端 | [标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.3/full-work-portable-1.1-2026.12.27-rc.3.zip) | 每个 `portable-1.1/<id>/` 是独立插件根目录。请按客户端支持的市场方式同步。 |
 
 两种压缩包共用 150 个技能的同一份内容。每个技能都包含使用条件、任务示例、误用修正和复核方法。9 个 Craft 保留编辑器启动器，首次启动按锁定摘要获取运行包。4 个办公插件需要相应厂商的 CLI 和用户账号。请在同一客户端仅启用同一插件的一个版本。
 
@@ -67,16 +67,50 @@ Antigravity 本地验证应选择 `antigravity/<id>/`。本机版本的市场校
 
 宿主能发现插件、MCP 能响应、编辑器能连接和真实业务操作分别验收。桌面安装、登录、文档导出和厂商写操作需要单独验证。
 
-## 五个客户端的本地安装
+## 从市场同步
 
-可以[下载固定版本的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.2)，无需准备源码工作区。ZIP 含 4 个办公插件、9 个 Craft 插件和 Cursor 项目安装脚本。使用 Node.js 24 和 Python 3.9 或更高版本，在下载目录运行以下命令。确保目标目录尚不存在。
+市场入口是 `https://github.com/partme-ai/full-work-plugins.git`。支持在线市场的客户端可直接添加该地址，再按插件 ID 安装。Codex、ZCode、Claude Code 和 WorkBuddy 使用 `<id>@full-work-plugins`，Kimi Code 使用该仓的 `kimi-marketplace.json`。DeepSeek Harness 从检出的市场运行 `node scripts/dsh-install.mjs --list`，再用 `--profile <名称> --only <逗号分隔的插件 ID>` 安装。脚本会解析仓库名和包名不同的条目。
+
+需要本地市场的客户端使用以下命令。准备 Python 3.9 及以上版本、Node.js 24、Git 和各客户端。建议使用新的测试配置。示例使用空目录，生成后请保持目录路径稳定。
 
 ```sh
-unzip full-work-local-2026.12.27-rc.2.zip
-out="$PWD/full-work-local"
+git clone --depth 1 --branch v2026.12.27-rc.3 https://github.com/partme-ai/full-work-plugins.git
+cd full-work-plugins
+dest="$(mktemp -d)/market"
+python3 scripts/sync-market-release.py --gemini "$dest"
+out="$dest/full-work-local"
 ```
 
-ZIP 的 SHA-256 为 `f361bc274e535e9cb67ccd2789d9d379e8ee1d449f891d5b94e1d25428e24823`。下方每种安装方式择一使用，避免在同一项目重复注册插件。原生安装命令作用于当前用户，测试时请使用独立配置。
+脚本从此仓的固定发布地址请求整包，校验摘要、目录及清单中的版本。失败时请检查下载和版本，切勿跳过校验。`--gemini` 可省略。更新时同步到新目录，核对安装结果后再移除原目录。安装后请重新加载客户端。
+
+**Gemini CLI** 会跳过没有安装完整性记录的目录。下方命令一次登记 `full-work-plugins` 扩展，包含 150 个技能和 9 个编辑器。不要把解压目录直接复制到 `.gemini/extensions`。
+
+```sh
+gemini extensions validate "$dest/gemini"
+gemini extensions install "$dest/gemini"
+gemini extensions list
+gemini skills list --all
+gemini mcp list
+```
+
+**Antigravity** 可用 `agy plugin validate https://raw.githubusercontent.com/partme-ai/full-work-plugins/v2026.12.27-rc.3/antigravity/marketplace.json --strict` 检查公开清单。CLI 若报告未知市场，可用以下命令在独立配置中同步原生市场目录。请勿叠加 `agy plugin import claude`，否则同一插件可能加载两份编辑器配置。
+
+```sh
+sandbox="$(mktemp -d)"
+(
+  set -e
+  export HOME="$sandbox"
+  mkdir -p "$HOME/.gemini/config"
+  cp -R "$out/antigravity" "$HOME/.gemini/config/plugins"
+  agy plugin list --json
+)
+```
+
+**CodeBuddy** 在已有同名目录时可能报告克隆失败却返回成功退出码。可用 `codebuddy plugin marketplace add "$out"` 添加已同步的 `full-work-local` 市场，然后按 `<id>@full-work-local` 安装。检查启用状态、列表和实际命令输出。
+
+## 五个客户端的本地安装
+
+下文的 `out` 取自[从市场同步](#从市场同步)。ZIP 的 SHA-256 为 `f361bc274e535e9cb67ccd2789d9d379e8ee1d449f891d5b94e1d25428e24823`。下方每种安装方式择一使用，避免在同一项目重复注册插件。原生安装命令作用于当前用户，测试时请使用独立配置。
 
 以下路径以构建目录或解压后的 `full-work-local/` 为根。请保留隐藏目录。轻量包保留启动器和运行包锁文件，首次使用 Craft 需要联网。建议使用新建的测试用户目录和空项目验证，已有同名插件时先检查来源和版本，避免覆盖本机配置。
 
@@ -101,7 +135,7 @@ sandbox="$(mktemp -d)"
 
 确认 13 条记录均已启用，再检查新会话中的技能与编辑器连接。内置 CLI 路径随应用版本变化。本次还从运行日志逐个核对了 150 个技能和 9 个 MCP 连接。
 
-**MiniMax Code** 0.7.1 会跳过超限的本地插件。每个插件至多 1024 个文件，单文件不超过 16 MiB，总量不超过 64 MiB。请使用轻量包。直接解压完整开发仓或带 `ui/dist` 的发布包可能漏装，对照 `installed` 的实际插件列表检查。
+**MiniMax Code** 0.7.1 的此构建未开放第三方在线市场。整包导入后会跳过超限的本地插件。每个插件至多 1024 个文件，单文件不超过 16 MiB，总量不超过 64 MiB。请使用轻量包。直接解压完整开发仓或带 `ui/dist` 的发布包可能漏装，对照 `installed` 的实际插件列表检查。
 
 ```sh
 market="$(cd "$out" && pwd)"
@@ -118,20 +152,20 @@ sandbox="$(mktemp -d)"
 
 每条记录的 `installed` 和 `enabled` 均应为真。`capabilities` 中的技能数合计 150，MCP 服务合计 9。本次还核对了运行时登记的 418 个工具。模型会话需要另行登录。
 
-**[TRAE CLI](https://docs.trae.cn/cli_plugins?lang=zh)** 0.226.0 支持整包安装。检查安装后的技能清单并列出已启用的 MCP 服务。
+**[TRAE CLI](https://docs.trae.cn/cli_plugins?lang=zh)** 0.226.0 可以从公开市场直接安装。下方通过同步得到的市场目录确定本批 13 个 ID。
 
 ```sh
 market="$(cd "$out" && pwd)"
+traecli plugin marketplace add https://github.com/partme-ai/full-work-plugins.git
 for dir in "$market"/plugins/*; do
-  traecli plugin validate --path "$dir" || break
-  traecli plugin install "$dir" || break
+  traecli plugin install "${dir##*/}@full-work-plugins" --type marketplace || break
   traecli plugin validate "${dir##*/}" || break
 done
 traecli plugin list
 traecli mcp list --json
 ```
 
-应列出 13 个已安装的本地插件。此次通过 TRAE 的 app-server 读取到 150 个插件技能、418 个 MCP 工具和 9 份编辑器面板。
+应列出 13 个市场条目。轻量入口首次只提供引导技能，启动 9 个 Craft 编辑器后刷新技能或重开会话。此次通过 TRAE 的 app-server 读取到 150 个插件技能、418 个 MCP 工具和 9 份编辑器面板。
 
 **TRAE** 3.6.2 的 IDE 命令支持 `--add-mcp`。在空项目下把各插件 `skills/` 的直接子目录复制到 `.trae/skills/`，保留每个技能的完整目录。以下示例给 9 个 Craft 分别注册服务。保持轻量包和项目的绝对路径不变。
 
@@ -158,9 +192,11 @@ trae --user-data-dir "$sandbox/profile" --extensions-dir "$sandbox/extensions" "
 
 ```sh
 market="$(cd "$out" && pwd)"
+grok plugin marketplace add "$market"
+grok plugin marketplace list
+# 确认只有已核验的市场提供这些名称后再继续。
 for dir in "$market"/plugins/*; do
-  grok plugin validate "$dir" || break
-  grok plugin install "$dir" || break
+  grok plugin install "${dir##*/}" --trust || break
 done
 grok plugin list --json
 grok inspect --json
@@ -169,7 +205,7 @@ grok mcp list-tools cadcraft-editor
 
 本次检测到 150 个插件技能和 9 条独立的 `open` 命令。9 个编辑器各自返回的工具名称与插件锁文件一致。
 
-**Cursor CLI** 2026.12.23-045d656 的 `mcp` 子命令没有从 `--plugin-dir` 自动导入服务。项目模式将 150 个技能放到 `.cursor/skills/`，并向新建的 `.cursor/mcp.json` 写入 9 个编辑器的绝对路径。由项目指定工作目录，请保留解压目录并避免将含本机路径的配置提交给其他用户。以下示例只创建临时项目。
+**Cursor CLI** 在线市场需要登录。项目安装可从已校验的整包同步。2026.12.23-045d656 的 `mcp` 子命令没有从 `--plugin-dir` 自动导入服务。项目模式将 150 个技能放到 `.cursor/skills/`，并向新建的 `.cursor/mcp.json` 写入 9 个编辑器的绝对路径。由项目指定工作目录，请保留解压目录并避免将含本机路径的配置提交给其他用户。以下示例只创建临时项目。
 
 ```sh
 market="$(cd "$out" && pwd)"
