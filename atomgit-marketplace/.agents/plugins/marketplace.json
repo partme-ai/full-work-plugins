@@ -211,7 +211,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/full-work-plugins/lark-cli-plugin.git",
-        "ref": "v0.1.5"
+        "ref": "v0.1.6"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -222,13 +222,13 @@
       "componentTypes": [
         "skills"
       ],
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "Lark CLI 工作流：覆盖文档、表格、多维表格、日历、消息等办公资源，并引导应用配置与 OAuth 登录。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.5/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.6/assets/logo.png",
       "interface": {
         "displayName": "飞书 CLI",
         "shortDescription": "Lark CLI 工作流：覆盖文档、表格、多维表格、日历、消息等办公资源，并引导应用配置与 OAuth 登录。",
-        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.5/assets/logo.png"
+        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.6/assets/logo.png"
       }
     },
     {

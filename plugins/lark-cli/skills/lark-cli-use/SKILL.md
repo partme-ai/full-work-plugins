@@ -1,6 +1,6 @@
 ---
 name: lark-cli-use
-description: 查询飞书多维表格中的记录、读写文档和电子表格、安排日程或收发消息时使用。只排查权限请用设置技能。Use Lark CLI for Base records, docs, sheets, calendar and messages.
+description: 用飞书 lark-cli 查询多维表格、按批读缺货货号、起草分页命令，或操作文档、表格、日历和消息时使用。仅排查权限请用设置技能。Use Lark CLI to page through Base records, edit docs or sheets, schedule and chat.
 ---
 
 # 使用飞书 Lark CLI
@@ -8,6 +8,7 @@ description: 查询飞书多维表格中的记录、读写文档和电子表格�
 ## 快速开始
 
 - “帮我从指定多维表格看本周缺货的型号，只列数量，别改单元格。”
+- “缺货视图有 240 行，每批读 100 行。先写出取前两批货号的命令，别连接飞书。”
 - “只检查飞书文档与协作所需的表格链接、视图和库存列，先给我缺项清单。”
 - “帮我复核飞书文档与协作，重点排查是否按列序号猜库存字段，按证据逐项说明。”
 
@@ -36,7 +37,7 @@ description: 查询飞书多维表格中的记录、读写文档和电子表格�
 
 ## 具体操作
 
-所有飞书操作优先通过本机 `lark-cli` 完成。若本回合没有可信的 setup 结果，先读取并执行 `**`lark-cli-setup`** Skill` 的检查。
+仅起草命令时使用占位符，不访问业务资源。实际调用前，若本回合没有可信的环境检查结果，按 **`lark-cli-setup`** 核对身份和权限。
 
 ## 命令选择
 
@@ -62,6 +63,19 @@ description: 查询飞书多维表格中的记录、读写文档和电子表格�
    ```
 
    需要机器人身份时必须由用户明确指定，并在结果中标明变化。用户指定 profile 时每次保留 `--profile <name>`；否则沿用当前配置。权限不足按当前身份和缺少的 scope 处理，不切换账号，也不以用户登录修复 bot 权限。
+
+### 分批读取多维表格
+
+先核对 `lark-cli base +record-list --help`。在 1.0.102 中，`--offset` 指跳过的记录数，`--limit` 指本批最多读取的行数。不要给这个命令传 `--page-token`。其他版本以本机帮助为准。无法查帮助时标明示例适用版本和待核项。
+
+假定已确认缺货视图和货号字段，以下两条只读命令分别取第 1 至 100 行和第 101 至 200 行。替换引号内的标识后再运行。用 `--format json` 直接返回结果，避免默认写入 NDJSON 文件。
+
+```bash
+lark-cli base +record-list --as user --base-token '<BASE>' --table-id '<TABLE>' --view-id '<缺货视图>' --field-id '<货号字段>' --format json --offset 0 --limit 100
+lark-cli base +record-list --as user --base-token '<BASE>' --table-id '<TABLE>' --view-id '<缺货视图>' --field-id '<货号字段>' --format json --offset 100 --limit 100
+```
+
+保持两次查询的视图与排序一致。若记录发生增删，先核对是否重读或漏读。缺少缺货判定条件时请用户确认，不能把整表当成缺货清单。
 
 ## 写操作和数据边界
 

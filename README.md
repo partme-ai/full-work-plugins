@@ -6,16 +6,16 @@
 
 对齐 ZCode 的本地开发包使用单独的市场目录。参见[源码版本、宿主入口与验证方法](docs/source-marketplace.md)。
 
-[下载 13 个插件的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.5)，解压后保留隐藏目录。在目标项目中使用包内的 `install-project.py --host trae` 或 `--host cursor`，通过 `--workspace` 指定项目路径。安装器保留现有 MCP 配置，遇到冲突会停止。首次启动 Craft 编辑器需联网。请参阅[五个客户端的安装和核对方法](docs/source-marketplace.md#五个客户端的本地安装)。
+[下载 13 个插件的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.6)，解压后保留隐藏目录。在目标项目中使用包内的 `install-project.py --host trae` 或 `--host cursor`，通过 `--workspace` 指定项目路径。安装器保留现有 MCP 配置，遇到冲突会停止。首次启动 Craft 编辑器需联网。请参阅[五个客户端的安装和核对方法](docs/source-marketplace.md#五个客户端的本地安装)。
 
-[Agent Plugins 1.1.0 标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.5/full-work-portable-1.1-2026.12.27-rc.5.zip)适用于支持该版本的客户端。Codex、ZCode、Kimi、Claude 和 Antigravity 可按[安装指南](docs/source-marketplace.md)从同一市场同步。两种包均包含 150 个技能。
+[Agent Plugins 1.1.0 标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.6/full-work-portable-1.1-2026.12.27-rc.6.zip)适用于支持该版本的客户端。Codex、ZCode、Kimi、Claude 和 Antigravity 可按[安装指南](docs/source-marketplace.md)从同一市场同步。两种包均包含 150 个技能。
 
 ## 插件目录与来源
 
 | 插件 | 本地插件目录 | 上游 CLI | 来源 |
 | --- | --- | --- | --- |
 | [钉钉 CLI v0.1.5](https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/tag/v0.1.5) | `../full-work-plugins-repositories/dingtalk-cli-plugin` | [DingTalk Workspace CLI](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli) | [ZCode dingtalk-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/dingtalk-cli) |
-| [飞书 CLI v0.1.5](https://github.com/full-work-plugins/lark-cli-plugin/releases/tag/v0.1.5) | `../full-work-plugins-repositories/lark-cli-plugin` | [Lark CLI](https://github.com/larksuite/cli) | [ZCode lark-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/lark-cli) |
+| [飞书 CLI v0.1.6](https://github.com/full-work-plugins/lark-cli-plugin/releases/tag/v0.1.6) | `../full-work-plugins-repositories/lark-cli-plugin` | [Lark CLI](https://github.com/larksuite/cli) | [ZCode lark-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/lark-cli) |
 | [企业微信 CLI v0.1.6](https://github.com/full-work-plugins/wecom-cli-plugin/releases/tag/v0.1.6) | `../full-work-plugins-repositories/wecom-cli-plugin` | [WeCom CLI](https://github.com/WecomTeam/wecom-cli) | [ZCode wecom-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/wecom-cli) |
 | [腾讯会议 CLI v0.1.5](https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/tag/v0.1.5) | `../full-work-plugins-repositories/tencent-meeting-cli-plugin` | [Tencent Meeting CLI](https://github.com/TencentCloud/tencentmeeting-cli) | [ZCode tencent-meeting-cli](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/tencent-meeting-cli) |
 

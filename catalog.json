@@ -36,7 +36,7 @@
       "displayName": "Lark CLI (Office Collaboration)",
       "repository": "full-work-plugins/lark-cli-plugin",
       "localDirectory": "lark-cli-plugin",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -57,7 +57,7 @@
         }
       },
       "logo": "assets/logo.png",
-      "antigravitySha256": "8357b5c1123e045b6d379711932456e55a10682caa40c19b0a0699d54ffdb849"
+      "antigravitySha256": "dbc18989e9aad3ddf195d7207f64425caace8a3791d4901c2ad2190f637b7a40"
     },
     {
       "id": "tencent-meeting-cli",

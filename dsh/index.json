@@ -29,19 +29,19 @@
       "name": "lark-cli",
       "title": "Lark CLI (Office Collaboration)",
       "description": "Use the local Lark CLI for docs, sheets, Base, messages, and calendars.",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.5/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.6/assets/logo.png",
       "homepage": "https://github.com/full-work-plugins/lark-cli-plugin",
       "repository": {
         "url": "https://github.com/full-work-plugins/lark-cli-plugin"
       },
       "versions": [
         {
-          "version": "0.1.5",
-          "publishTimestamp": 1798340939,
+          "version": "0.1.6",
+          "publishTimestamp": 1798344985,
           "source": {
             "type": "git",
             "url": "https://github.com/full-work-plugins/lark-cli-plugin",
-            "commit": "08b1b7a2cb472a24d000b06622e734c9b9a25c8a"
+            "commit": "2f9f8d5f4a4a0bf9759e3cab36c346bc573e7e4a"
           }
         }
       ]

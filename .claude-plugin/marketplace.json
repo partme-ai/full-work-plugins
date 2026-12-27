@@ -18,12 +18,12 @@
     },
     {
       "name": "lark-cli",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "Lark CLI 工作流：覆盖文档、表格、多维表格、日历、消息等办公资源，并引导应用配置与 OAuth 登录。",
       "source": {
         "source": "github",
         "repo": "full-work-plugins/lark-cli-plugin",
-        "ref": "v0.1.5"
+        "ref": "v0.1.6"
       }
     },
     {
