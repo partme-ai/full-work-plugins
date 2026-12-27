@@ -30,11 +30,11 @@
     },
     {
       "name": "wecom-cli",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "description": "企业微信 CLI 工作流：覆盖消息、文档、表格、邮件、日历、会议、通讯录和待办，并支持扫码授权。",
       "source": {
-        "url": "https://github.com/full-work-plugins/wecom-cli-plugin/releases/download/v0.1.6/wecom-cli-antigravity-0.1.6.zip",
-        "sha256": "1ca9e59c7d9b1e5684a0048731e66ebbf17c91fbad4c7bc117fa18412f4fe4cc"
+        "url": "https://github.com/full-work-plugins/wecom-cli-plugin/releases/download/v0.1.7/wecom-cli-antigravity-0.1.7.zip",
+        "sha256": "9d9d25aba3fbd4391f3f5e468eee8deeed2e27574511c23568a21fdf28e6203c"
       }
     },
     {

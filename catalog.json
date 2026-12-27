@@ -92,7 +92,7 @@
       "displayName": "WeCom CLI (Office Collaboration)",
       "repository": "full-work-plugins/wecom-cli-plugin",
       "localDirectory": "wecom-cli-plugin",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -113,7 +113,7 @@
         }
       },
       "logo": "assets/logo.png",
-      "antigravitySha256": "1ca9e59c7d9b1e5684a0048731e66ebbf17c91fbad4c7bc117fa18412f4fe4cc"
+      "antigravitySha256": "9d9d25aba3fbd4391f3f5e468eee8deeed2e27574511c23568a21fdf28e6203c"
     }
   ],
   "candidatePlugins": [

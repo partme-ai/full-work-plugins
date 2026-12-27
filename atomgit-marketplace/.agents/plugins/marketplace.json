@@ -386,7 +386,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/full-work-plugins/wecom-cli-plugin.git",
-        "ref": "v0.1.6"
+        "ref": "v0.1.7"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -397,13 +397,13 @@
       "componentTypes": [
         "skills"
       ],
-      "version": "0.1.6",
+      "version": "0.1.7",
       "description": "企业微信 CLI 工作流：覆盖消息、文档、表格、邮件、日历、会议、通讯录和待办，并支持扫码授权。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.6/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.7/assets/logo.png",
       "interface": {
         "displayName": "企业微信 CLI",
         "shortDescription": "企业微信 CLI 工作流：覆盖消息、文档、表格、邮件、日历、会议、通讯录和待办，并支持扫码授权。",
-        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.6/assets/logo.png"
+        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.7/assets/logo.png"
       }
     },
     {

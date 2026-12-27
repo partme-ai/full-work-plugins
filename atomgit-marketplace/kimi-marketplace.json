@@ -95,8 +95,8 @@
     {
       "id": "wecom-cli",
       "displayName": "企业微信 CLI",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.6/assets/logo.png",
-      "source": "https://github.com/full-work-plugins/wecom-cli-plugin/releases/download/v0.1.6/wecom-cli-plugin-0.1.6.zip"
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.7/assets/logo.png",
+      "source": "https://github.com/full-work-plugins/wecom-cli-plugin/releases/download/v0.1.7/wecom-cli-plugin-0.1.7.zip"
     },
     {
       "id": "wordcraft",

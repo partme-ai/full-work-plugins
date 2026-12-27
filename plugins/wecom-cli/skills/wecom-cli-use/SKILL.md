@@ -1,6 +1,6 @@
 ---
 name: wecom-cli-use
-description: 查找企微文档、摘要企业微信周报、处理表格、邮件、日程、通讯录和消息时使用。只检查 wecom-cli 授权请用设置技能。Use WeCom CLI for docs, mail, contacts, schedules and messages.
+description: 按链接或文档号读取企微文档、转 Markdown、摘要企业微信周报、处理表格、邮件、日程、通讯录和消息时使用。只检查 wecom-cli 授权请用设置技能。Use WeCom CLI for docs, mail, contacts and schedules.
 ---
 
 # 使用企业微信 CLI
@@ -36,11 +36,11 @@ description: 查找企微文档、摘要企业微信周报、处理表格、邮�
 
 ## 具体操作
 
-使用本机 `wecom-cli` 完成企业微信操作。若本回合没有可信的设置结果，先按 **`wecom-cli-setup`** 检查。若缺少该技能，取得用户同意后可运行 `npx skills add full-work-plugins/wecom-cli-plugin --skill wecom-cli-setup`。
+使用本机 `wecom-cli` 完成企业微信操作。若本回合没有可信的设置结果，先按 **`wecom-cli-setup`** 检查。若设置技能缺失，请从 [Full Work 插件市场](https://github.com/partme-ai/full-work-plugins.git) 更新企业微信插件并新建会话。
 
 ## 命令选择
 
-1. 先运行 `wecom-cli auth show --help`，只使用帮助中列出的状态参数。
+1. 只问用法时可直接查本地帮助和方法定义，无需登录或查询账号。实际读取或写入前，先运行 `wecom-cli auth show --help`，只使用帮助中列出的状态参数。
 
    - 有 `--status` 时执行 `wecom-cli auth show --status`。
    - 仅有 `--auth-status` 时执行 `wecom-cli auth show --auth-status`，例如 CLI 0.1.9。
@@ -60,15 +60,27 @@ description: 查找企微文档、摘要企业微信周报、处理表格、邮�
 
    常见服务包括 `message`、`mail`、`doc`、`sheet`、`smartsheet`、`smartpage`、`calendar`、`meeting`、`todo`、`disk`、`contact` 和 `media`，部分版本使用 `msg`、`schedule` 等名称。以本机输出为准，只调用该版本实际提供的命令。
 
-3. 查询优先使用结构化参数。仅当 `wecom-cli doc search --help` 明确支持以下参数时，才使用这个示例。
+3. 读取普通在线文档前先核实可用方法。企业微信 CLI 0.1.9 没有按标题检索文档的 `doc search` 子命令。若当前版本无法检索且只有标题，先请用户提供文档号或访问链接。智能文档和智能主页另查对应的导出方法。
 
    ```bash
-   wecom-cli doc search --json '{"keywords":["周报"],"limit":1}'
+   wecom-cli doc --help
+   wecom-cli doc get_doc_content --help
+   wecom-cli doc get_doc_content --schema
    ```
 
-   该示例会读取真实文档；按用户实际关键词执行并限制为一条，只汇报摘要。可追加 `--dry-run` 做本地请求预览，但不会可靠校验 `--json` 的必填字段/类型，也不能验证远端授权；执行前需对照方法 schema 检查请求体。
+   在 0.1.9 中，普通文档转 Markdown 必须传整数 `type=2`，`docid` 与 `url` 二选一。以下使用虚构值演示两次真实请求的格式，只有获得读取授权后才能用实际值执行。首次省略 `task_id`。
 
-   复杂方法先查看 `--schema`/`--doc`，不要凭旧版本参数猜调用体。
+   ```bash
+   wecom-cli doc get_doc_content --json '{"docid":"demo_doc","type":2}'
+   ```
+
+   返回 `task_done=true` 时核对正文并只提取用户所需内容。仅在 `task_done=false` 且返回有效任务号时，保留原文档参数，使用上次返回的 `task_id` 续查。
+
+   ```bash
+   wecom-cli doc get_doc_content --json '{"docid":"demo_doc","type":2,"task_id":"demo_task"}'
+   ```
+
+   若任务未完成却没有返回任务号、文档不匹配或请求超时，停止并说明原因。续查仍未完成时告知进度，避免反复创建新任务。仅检查本地方法定义不能证明真实文档可访问。
 
 ## 写操作和凭证边界
 

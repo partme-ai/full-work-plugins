@@ -6,4 +6,4 @@ Workflow adapted from the [ZCode `wecom-cli` plugin](https://github.com/zai-org/
 
 ## Version and updates
 
-Version `0.1.6` tracks [ZCode 0.1.1](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/wecom-cli). See `zcode.lock.json` for the source revision. Codex, ZCode, Kimi, Claude Code, Antigravity, Cursor, CodeBuddy, TRAE, Gemini CLI and DeepSeek Harness use the same skills. After updating `wecom-cli` via the [marketplace](https://github.com/partme-ai/full-work-plugins.git), start a fresh session and verify the version.
+Version `0.1.7` tracks [ZCode 0.1.1](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/wecom-cli). See `zcode.lock.json` for the source revision. Codex, ZCode, Kimi, Claude Code, Antigravity, Cursor, CodeBuddy, TRAE, Gemini CLI and DeepSeek Harness use the same skills. After updating `wecom-cli` via the [marketplace](https://github.com/partme-ai/full-work-plugins.git), start a fresh session and verify the version.

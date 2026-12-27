@@ -71,19 +71,19 @@
       "name": "wecom-cli",
       "title": "WeCom CLI (Office Collaboration)",
       "description": "Use the local WeCom CLI for messages, docs, sheets, mail, meetings, and tasks.",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.6/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.7/assets/logo.png",
       "homepage": "https://github.com/full-work-plugins/wecom-cli-plugin",
       "repository": {
         "url": "https://github.com/full-work-plugins/wecom-cli-plugin"
       },
       "versions": [
         {
-          "version": "0.1.6",
-          "publishTimestamp": 1798340939,
+          "version": "0.1.7",
+          "publishTimestamp": 1798382000,
           "source": {
             "type": "git",
             "url": "https://github.com/full-work-plugins/wecom-cli-plugin",
-            "commit": "790798b8e9da9caef97fd08df7ab9bcc160975ec"
+            "commit": "6a2bb78ecd538abeffe22e4a2af44eafd0c030e0"
           }
         }
       ]
