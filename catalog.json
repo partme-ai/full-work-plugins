@@ -419,7 +419,7 @@
       "displayName": "PdfCraft（PDF 处理）",
       "repository": "full-work-plugins/pdfcraft-plugin",
       "localDirectory": "pdfcraft-plugin",
-      "version": "0.2.4-dev.20261228.1",
+      "version": "0.2.4-dev.20261228.2",
       "status": "release_candidate_installable",
       "releaseGate": "docs/verification/release-candidate.json",
       "description": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
@@ -449,7 +449,7 @@
         "icon": "file-text",
         "availability": "session"
       },
-      "antigravitySha256": "49699234b6b23843f851a214b4b93c6a661799546d1891500a89cb21316847e7"
+      "antigravitySha256": "cb132a6ddd86d43450cf212f77df4295dd4b45ff3483be6c9e61fabc2f5ca7f8"
     },
     {
       "id": "photocraft",

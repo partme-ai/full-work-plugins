@@ -260,19 +260,19 @@
       "name": "pdfcraft",
       "title": "PdfCraft（PDF 处理）",
       "description": "PDF 重排、扫描件 OCR、表单填写、脱敏与印前检查，原件保留，逐页核对。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/pdfcraft-plugin@v0.2.4-dev.20261228.1/assets/official-logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/pdfcraft-plugin@v0.2.4-dev.20261228.2/assets/official-logo.png",
       "homepage": "https://github.com/full-work-plugins/pdfcraft-plugin",
       "repository": {
         "url": "https://github.com/full-work-plugins/pdfcraft-plugin"
       },
       "versions": [
         {
-          "version": "0.2.4-dev.20261228.1",
-          "publishTimestamp": 1798412613,
+          "version": "0.2.4-dev.20261228.2",
+          "publishTimestamp": 1798413899,
           "source": {
             "type": "git",
             "url": "https://github.com/full-work-plugins/pdfcraft-plugin",
-            "commit": "b658109493cb7b3547e654c7b4508e2f4052008b"
+            "commit": "6b9f144e7cf6d9d6fecb3460f21f1a3d143e7da2"
           }
         }
       ]

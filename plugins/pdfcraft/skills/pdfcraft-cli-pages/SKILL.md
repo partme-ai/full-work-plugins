@@ -51,7 +51,7 @@ python3 -I -B "$SKILL_DIR/scripts/commands.py" list --runtime-home "$RUNTIME_DIR
 python3 -I -B "$SKILL_DIR/scripts/commands.py" describe doc_open --runtime-home "$RUNTIME_DIR"
 ```
 
-`--archive` 可指定离线固定 ZIP，仍验证全部摘要；不修改 PATH。`cli.py -- tools` 首用可能安装，不能称为只读安装诊断。
+查询用的 `commands.py list`、`describe` 与 `check` 只使用已校验的运行时。缺少运行时时返回状态，使用 `--catalog` 可查询明确提供的离线目录。 `--runtime-home` 指运行时根目录，例如 `~/.local/share/craft-runtimes`。显式安装时，`--archive` 可指定离线固定 ZIP，仍验证全部摘要；不修改 PATH。`cli.py -- tools` 首用可能安装，不能称为只读安装诊断。
 
 计划格式：`{"domain":"printcraft","steps":[{"command":"实际工具名","params":{}}]}`。先查 Schema 再填参数。
 

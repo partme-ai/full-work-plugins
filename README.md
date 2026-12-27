@@ -2,13 +2,13 @@
 
 面向非技术岗位的办公插件线，沿用 [Full Stack Plugins](https://github.com/partme-ai/full-stack-plugins) 的“市场仓 + 独立插件仓”结构。首批提供钉钉、飞书、企业微信和腾讯会议的本机 CLI 工作流，覆盖消息、文档、表格、日历与待办。
 
-办公市场还收录 13 个 Craft 创作插件，当前均为预发布候选。独立仓库已迁移至 [full-work-plugins](https://github.com/full-work-plugins)。与 ZCode 同名的 9 个插件中，VectorCraft 为 `0.2.4-dev.20261227.4`，DesignCraft 为 `0.2.4-dev.20261227.3`，PdfCraft 为 `0.2.4-dev.20261228.1`，另外 6 个为 `0.2.4-dev.20261227.2`，其余 4 个沿用原版本。
+办公市场还收录 13 个 Craft 创作插件，当前均为预发布候选。独立仓库已迁移至 [full-work-plugins](https://github.com/full-work-plugins)。与 ZCode 同名的 9 个插件中，VectorCraft 为 `0.2.4-dev.20261227.4`，DesignCraft 为 `0.2.4-dev.20261227.3`，PdfCraft 为 `0.2.4-dev.20261228.2`，另外 6 个为 `0.2.4-dev.20261227.2`，其余 4 个沿用原版本。
 
 对齐 ZCode 的本地开发包使用单独的市场目录。参见[源码版本、宿主入口与验证方法](docs/source-marketplace.md)。
 
-[下载 13 个插件的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.28-rc.1)，解压后保留隐藏目录。在目标项目中使用包内的 `install-project.py --host trae` 或 `--host cursor`，通过 `--workspace` 指定项目路径。安装器保留现有 MCP 配置，遇到冲突会停止。首次启动 Craft 编辑器需联网。请参阅[五个客户端的安装和核对方法](docs/source-marketplace.md#五个客户端的本地安装)。
+[下载 13 个插件的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.28-rc.2)，解压后保留隐藏目录。在目标项目中使用包内的 `install-project.py --host trae` 或 `--host cursor`，通过 `--workspace` 指定项目路径。安装器保留现有 MCP 配置，遇到冲突会停止。首次启动 Craft 编辑器需联网。请参阅[五个客户端的安装和核对方法](docs/source-marketplace.md#五个客户端的本地安装)。
 
-[Agent Plugins 1.1.0 标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.28-rc.1/full-work-portable-1.1-2026.12.28-rc.1.zip)适用于支持该版本的客户端。Codex、ZCode、Kimi、Claude 和 Antigravity 可按[安装指南](docs/source-marketplace.md)从同一市场同步。两种包均包含 150 个技能。
+[Agent Plugins 1.1.0 标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.28-rc.2/full-work-portable-1.1-2026.12.28-rc.2.zip)适用于支持该版本的客户端。Codex、ZCode、Kimi、Claude 和 Antigravity 可按[安装指南](docs/source-marketplace.md)从同一市场同步。两种包均包含 150 个技能。
 
 从该市场安装上述 13 个插件时，Codex 在编辑器启动前即可发现 150 个业务技能。9 个安装引导单独计数。首次启动编辑器时仍需联网获取运行包、参考资料和脚本。
 
