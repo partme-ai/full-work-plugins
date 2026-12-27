@@ -9,7 +9,8 @@ import codex_market as market
 
 
 class CodexMarketTest(unittest.TestCase):
-    cache = Path('/home/test/.codex/plugins/cache/full-work-plugins')
+    home = Path(__file__).resolve().parent / 'test-home'
+    cache = home / '.codex/plugins/cache/full-work-plugins'
 
     def row(self, where, scope='user', enabled=True):
         return dict(path=str(where / 'SKILL.md'), scope=scope, enabled=enabled)
@@ -17,11 +18,11 @@ class CodexMarketTest(unittest.TestCase):
     def test_scope_does_not_select_individual_tasks_or_reenable_disabled_skills(self):
         target = self.cache / 'demo/2.0/skills'
         external = self.cache.parent / 'other/demo/1.0/skills/example'
-        local = Path('/home/test/custom "skills"/示例')
+        local = self.home / 'custom "skills"/示例'
         disabled = target / 'disabled'
         paths = [self.row(target / 'one'), self.row(target / 'two'),
                  self.row(external), self.row(external), self.row(local),
-                 self.row(Path('/builtin/core'), 'system'), self.row(disabled, enabled=False)]
+                 self.row(self.home / 'builtin/core', 'system'), self.row(disabled, enabled=False)]
         count, options = market.scope(paths, self.cache)
         self.assertEqual(count, 2)
         doc = tomllib.loads('\n'.join(options[1::2]))
