@@ -4,6 +4,8 @@ A marketplace line for everyday office work, following the catalog plus independ
 
 The 13 Craft repositories now live under [full-work-plugins](https://github.com/full-work-plugins). Nine Craft plugins shared with ZCode are pinned to `0.2.4-dev.20261227.1`. The other four retain their previous versions. See [local source packages and verification](docs/source-marketplace.md) for the plugins shared with ZCode.
 
+[Download the lightweight bundle of 13 plugins](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.1). Keep hidden directories when extracting the ZIP. Use `install-cursor.py` for project setup with Cursor CLI. Craft downloads the pinned editor runtime on first use. See the [installation guide](docs/source-marketplace.md).
+
 ## Packages and sources
 
 | Plugin | Local package | CLI source | Workflow source |

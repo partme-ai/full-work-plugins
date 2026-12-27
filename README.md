@@ -6,6 +6,8 @@
 
 对齐 ZCode 的本地开发包使用单独的市场目录。参见[源码版本、宿主入口与验证方法](docs/source-marketplace.md)。
 
+[下载 13 个插件的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.1)，解压后保留隐藏目录。Cursor CLI 可用包内的 `install-cursor.py` 配置项目。首次启动 Craft 编辑器需联网。请参阅[五个客户端的安装和核对方法](docs/source-marketplace.md#五个客户端的本地安装)。
+
 ## 插件目录与来源
 
 | 插件 | 本地插件目录 | 上游 CLI | 来源 |

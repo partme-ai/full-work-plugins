@@ -121,6 +121,7 @@ def build(output):
     write(output / 'marketplace.json', dict(**header, plugins=zcode, description_i18n={'en':'Full Work local packages','zh-CN':desc}))
     write(output / '.agents/plugins/marketplace.json', dict(**header, plugins=codex))
     write_desktop_catalogs(output, header, claude)
+    shutil.copy2(ROOT / "scripts/install-cursor.py", output / "install-cursor.py")
     write(output / 'kimi-marketplace.json', dict(version='2', displayName=desc, plugins=kimi))
     print(f'{len(codex)} plugins in {output}')
 

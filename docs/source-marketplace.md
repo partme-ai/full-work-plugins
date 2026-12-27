@@ -39,12 +39,13 @@ python3 scripts/verify-source-marketplace.py "$out"
 | ZCode | `marketplace.json`、`plugins/<id>/.zcode-plugin/` | 上游校验器、面板资源与 MCP |
 | [Kimi Code](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins) | `kimi-marketplace.json` 或 `plugins/<id>/kimi.plugin.json` | 本地来源、技能目录及相对工作目录 |
 | Claude Code、Qoder | `.claude-plugin/marketplace.json`、`plugins/<id>/.claude-plugin/` | Claude 严格校验、会话加载和 MCP 连接，Qoder 插件校验 |
-| [Grok Build](https://docs.grok.com/build/agents-window/plugins)、Cursor | `.cursor-plugin/marketplace.json` 和每个插件的 `.cursor-plugin/plugin.json` | 已测试本地目录和 MCP 启动，未确认桌面会话加载 |
+| [Grok Build](https://docs.grok.com/build/features/skills-plugins-marketplaces) | `plugins/<id>/` | CLI 原生安装、技能清单和 MCP 工具发现 |
+| [Cursor CLI](https://cursor.com/docs/cli/installation) | 本地插件目录、`install-cursor.py` | 项目技能文件和 MCP 工具发现。未验证已登录会话中的技能选择 |
 | [Antigravity](https://antigravity.google/docs/build-plugins/) | `antigravity/<id>/` | 独立原生目录，严格校验技能和 MCP 服务数量 |
 | Gemini CLI | `plugins/<id>/gemini-extension.json` | 扩展校验及 MCP |
 | [CodeBuddy](https://www.codebuddy.ai/docs/cli/plugins-reference)、[WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/Plugins) | `.codebuddy-plugin/marketplace.json` 和每个插件的 `.codebuddy-plugin/plugin.json` | WorkBuddy 内置 CLI 安装、技能加载、MCP 连接 |
 | DeepSeek Harness | `plugins/<id>/package.json` 与 `dsh/` | 加载技能提供器，逐条列举和读取 |
-| [TRAE](https://docs.trae.cn/ide_skills) | 插件内的 `.trae-plugin/plugin.json`、`skills/` 和编辑器启动脚本 | IDE 实测使用项目技能目录和 `--add-mcp`，未确认整包加载 |
+| [TRAE](https://docs.trae.cn/ide_skills) | 插件内的 `.trae-plugin/plugin.json`、`skills/` 和编辑器启动脚本 | CLI 原生安装、技能和 MCP 工具发现、面板读取。IDE 可单独配置 |
 | [OpenClaw](https://docs.openclaw.ai/plugins/bundles) | `plugins/<id>/` | 使用兼容的 Codex 包入口 |
 | [MiniMax Code](https://github.com/MiniMax-AI/MiniMax-Code-Plugins/blob/main/docs/plugin-compatibility.md) | 插件根目录的 `plugin.json`、`skills/`，Craft 另带 `mcp.json` | 0.7.1 本地安装、启用状态、技能和 MCP 工具发现。该构建未开放市场命令 |
 
@@ -56,7 +57,16 @@ Antigravity 本地验证应选择 `antigravity/<id>/`。本机版本的市场校
 
 ## 五个客户端的本地安装
 
-以下路径以构建目录或解压后的 `full-work-local/` 为根。请保留隐藏目录。轻量包保留启动器和运行包锁文件，首次使用 Craft 需要联网。使用新建的测试用户目录和空项目验证，已有同名插件时先检查来源和版本，避免覆盖本机配置。
+可以[下载固定版本的轻量包](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.1)，无需准备源码工作区。ZIP 含 4 个办公插件、9 个 Craft 插件和 Cursor 项目安装脚本。使用 Node.js 24 和 Python 3.9 或更高版本，在下载目录运行以下命令。确保目标目录尚不存在。
+
+```sh
+unzip full-work-local-2026.12.27-rc.1.zip
+out="$PWD/full-work-local"
+```
+
+ZIP 的 SHA-256 为 `c6078cb9201a22ab4f6f27c4e7d7d3cbf0e463c5c72c08a67b772093f0a700d1`。下方每种安装方式择一使用，避免在同一项目重复注册插件。原生安装命令作用于当前用户，测试时请使用独立配置。
+
+以下路径以构建目录或解压后的 `full-work-local/` 为根。请保留隐藏目录。轻量包保留启动器和运行包锁文件，首次使用 Craft 需要联网。建议使用新建的测试用户目录和空项目验证，已有同名插件时先检查来源和版本，避免覆盖本机配置。
 
 **WorkBuddy** 在 macOS 5.13.2 中可以调用应用随附的插件管理器。以下示例在子 Shell 中设置临时环境，`out` 指向上面的构建目录。测试目录保留在 `sandbox` 所指位置。
 
@@ -96,6 +106,21 @@ sandbox="$(mktemp -d)"
 
 每条记录的 `installed` 和 `enabled` 均应为真。`capabilities` 中的技能数合计 150，MCP 服务合计 9。本次还核对了运行时登记的 418 个工具。模型会话需要另行登录。
 
+**[TRAE CLI](https://docs.trae.cn/cli_plugins?lang=zh)** 0.226.0 支持整包安装。检查安装后的技能清单并列出已启用的 MCP 服务。
+
+```sh
+market="$(cd "$out" && pwd)"
+for dir in "$market"/plugins/*; do
+  traecli plugin validate --path "$dir" || break
+  traecli plugin install "$dir" || break
+  traecli plugin validate "${dir##*/}" || break
+done
+traecli plugin list
+traecli mcp list --json
+```
+
+应列出 13 个已安装的本地插件。此次通过 TRAE 的 app-server 读取到 150 个插件技能、418 个 MCP 工具和 9 份编辑器面板。
+
 **TRAE** 3.6.2 的 IDE 命令支持 `--add-mcp`。在空项目下把各插件 `skills/` 的直接子目录复制到 `.trae/skills/`，保留每个技能的完整目录。以下示例给 9 个 Craft 分别注册服务。保持轻量包和项目的绝对路径不变。
 
 ```sh
@@ -117,6 +142,41 @@ done
 trae --user-data-dir "$sandbox/profile" --extensions-dir "$sandbox/extensions" "$sandbox/project"
 ```
 
-**Grok Build 和 Cursor** 使用本地开发目录 `~/.cursor/plugins/local/<id>/`。将 `plugins/<id>/` 连同隐藏清单一起复制进去，不要多套一层目录。在隔离用户下重启客户端，再从插件列表和新会话检查加载情况。本次两个入口都由 Grok Build 3.35.4 提供，Cursor 使用经典模式。没有单独验证独立 Cursor 安装。
+**Grok Build** 2.0.25 支持原生安装。先审查来源，再按客户端提示确认是否信任。检查 `inspect` 中每个插件的启用状态、技能和服务。插件自带的服务可能不出现在 `grok mcp list` 中，直接按名称查询工具。
 
-上述五套配置逐一完成了 9 个编辑器的协议连接、新建和内容回读。协议测试直接使用安装后的入口，不代表桌面智能体已主动选择技能。办公插件需分别检查 `dws`、`lark-cli`、`tmeet` 和 `wecom-cli`。企业微信插件 0.1.4 通过本机帮助选择授权参数，只有输出整行等于 `authorized` 且命令成功才认可本地授权。
+```sh
+market="$(cd "$out" && pwd)"
+for dir in "$market"/plugins/*; do
+  grok plugin validate "$dir" || break
+  grok plugin install "$dir" || break
+done
+grok plugin list --json
+grok inspect --json
+grok mcp list-tools cadcraft-editor
+```
+
+本次检测到 150 个插件技能和 9 条独立的 `open` 命令。9 个编辑器各自返回的工具名称与插件锁文件一致。
+
+**Cursor CLI** 2026.12.23-045d656 的 `mcp` 子命令没有从 `--plugin-dir` 自动导入服务。项目模式将 150 个技能放到 `.cursor/skills/`，并向新建的 `.cursor/mcp.json` 写入 9 个编辑器的绝对路径。由项目指定工作目录，请保留解压目录并避免将含本机路径的配置提交给其他用户。以下示例只创建临时项目。
+
+```sh
+market="$(cd "$out" && pwd)"
+project="$(mktemp -d)"
+python3 "$market/install-cursor.py" --workspace "$project"
+(
+  cd "$project" || exit 1
+  cursor-agent mcp list
+  # 先核对服务名、路径和来源，确认信任后逐一启用。
+  for dir in "$market"/plugins/*craft; do
+    cursor-agent mcp enable "${dir##*/}-editor" || break
+    cursor-agent mcp list-tools "${dir##*/}-editor" || break
+  done
+  cursor-agent mcp list
+)
+```
+
+若已经使用 `~/.cursor/plugins/local/<id>/` 加载插件，可加 `--mcp-only` 跳过项目技能复制。已有配置或同名技能时脚本会停止。需要合并时先在空项目生成样例，再逐项核对项目路径与服务。重新打开目标项目或启动新会话使技能生效。验收时 9 个服务均为 `ready`，418 个工具名与各插件锁文件一致。Cursor CLI 的市场子命令不提供已加载技能列表，文件核对无法证明已登录会话完成了技能选择。
+
+## 办公插件的使用边界
+
+安装包不携带厂商二进制或账号凭据。按 setup 技能检查 `dws`、`lark-cli`、`tmeet` 和 `wecom-cli`。不要仅凭进程退出码判断授权状态。未登录时钉钉的 JSON 可同时出现 `success: true` 和 `authenticated: false`，腾讯会议和企业微信也可能返回退出码 0。飞书尚未配置时可能在预览阶段就要求配置应用。使用业务命令前确认身份和目标权限，登录及远端写操作另行确认。
