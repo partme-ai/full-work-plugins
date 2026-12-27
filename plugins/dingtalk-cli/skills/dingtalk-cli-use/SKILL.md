@@ -1,6 +1,6 @@
 ---
 name: dingtalk-cli-use
-description: 需要用钉钉 dws办理已授权的业务操作时使用。Use DingTalk Workspace CLI (dws) for enterprise messages, docs, tables, calendar, and tasks after setup, preserving profile context and gating remote writes.
+description: 查询钉钉待办、门店排班、日程、文档或表格，或按授权发送消息时使用。只检查 dws 环境请用设置技能。Use DingTalk CLI for tasks, schedules, documents and messages.
 ---
 
 # 使用钉钉 Workspace CLI

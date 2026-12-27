@@ -1,6 +1,6 @@
 ---
 name: tencent-meeting-cli-use
-description: 需要用腾讯会议 tmeet办理已授权的业务操作时使用。Use Tencent Meeting CLI (tmeet) to query or manage meetings, recordings, and attendee reports. Discover task-specific commands from live help after checking authentication.
+description: 查询腾讯会议中已结束的评审会、时长、参会报告和录制，或经确认预约会议时使用。只检查 tmeet 环境请用设置技能。Use Tencent Meeting CLI for meeting history, reports and bookings.
 ---
 
 # 使用腾讯会议 CLI

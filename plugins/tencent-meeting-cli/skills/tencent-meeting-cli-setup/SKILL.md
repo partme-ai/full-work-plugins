@@ -1,6 +1,6 @@
 ---
 name: tencent-meeting-cli-setup
-description: 当用户要检查或安装腾讯会议 tmeet、确认登录身份或排查授权时使用。Set up Tencent Meeting CLI (tmeet) when installation, OAuth2 login, or authentication checks are needed. Resolve missing executables and verify readiness without exposing credentials.
+description: 换电脑后检查腾讯会议 tmeet 能不能用、是否安装、登录是否过期或排查 OAuth 授权时使用。只做环境诊断时不创建会议。Check Tencent Meeting CLI setup and login.
 ---
 
 # 设置腾讯会议 CLI

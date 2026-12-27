@@ -5,26 +5,26 @@
     {
       "id": "dingtalk-cli",
       "displayName": "DingTalk CLI (Office Collaboration)",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.4/assets/logo.png",
-      "source": "https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/download/v0.1.4/dingtalk-cli-plugin-0.1.4.zip"
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.5/assets/logo.png",
+      "source": "https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/download/v0.1.5/dingtalk-cli-plugin-0.1.5.zip"
     },
     {
       "id": "lark-cli",
       "displayName": "Lark CLI (Office Collaboration)",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.4/assets/logo.png",
-      "source": "https://github.com/full-work-plugins/lark-cli-plugin/releases/download/v0.1.4/lark-cli-plugin-0.1.4.zip"
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.5/assets/logo.png",
+      "source": "https://github.com/full-work-plugins/lark-cli-plugin/releases/download/v0.1.5/lark-cli-plugin-0.1.5.zip"
     },
     {
       "id": "tencent-meeting-cli",
       "displayName": "Tencent Meeting CLI (Office Collaboration)",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/tencent-meeting-cli-plugin@v0.1.4/assets/logo.png",
-      "source": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/download/v0.1.4/tencent-meeting-cli-plugin-0.1.4.zip"
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/tencent-meeting-cli-plugin@v0.1.5/assets/logo.png",
+      "source": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/download/v0.1.5/tencent-meeting-cli-plugin-0.1.5.zip"
     },
     {
       "id": "wecom-cli",
       "displayName": "WeCom CLI (Office Collaboration)",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.5/assets/logo.png",
-      "source": "https://github.com/full-work-plugins/wecom-cli-plugin/releases/download/v0.1.5/wecom-cli-plugin-0.1.5.zip"
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.6/assets/logo.png",
+      "source": "https://github.com/full-work-plugins/wecom-cli-plugin/releases/download/v0.1.6/wecom-cli-plugin-0.1.6.zip"
     },
     {
       "id": "cadcraft",

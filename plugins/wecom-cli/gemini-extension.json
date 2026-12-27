@@ -1,5 +1,5 @@
 {
   "name": "wecom-cli",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Use the local WeCom CLI for messages, docs, sheets, mail, meetings, and tasks."
 }

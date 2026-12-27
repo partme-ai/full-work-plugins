@@ -3,38 +3,38 @@
   "plugins": [
     {
       "name": "dingtalk-cli",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "钉钉 Workspace CLI 工作流：OAuth/设备授权、组织账号验证与消息、文档、日程操作。",
       "source": {
-        "url": "https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/download/v0.1.4/dingtalk-cli-antigravity-0.1.4.zip",
-        "sha256": "b3bd75d4e83b9059657f20b58de83188ecbe20c6998b8bfc18485d0e6001eb62"
+        "url": "https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/download/v0.1.5/dingtalk-cli-antigravity-0.1.5.zip",
+        "sha256": "1cd8c1defb59ad23a99b78850b185dc854964c12446653d16b2267d118f889fb"
       }
     },
     {
       "name": "lark-cli",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "Lark CLI 工作流：覆盖文档、表格、多维表格、日历、消息等办公资源，并引导应用配置与 OAuth 登录。",
       "source": {
-        "url": "https://github.com/full-work-plugins/lark-cli-plugin/releases/download/v0.1.4/lark-cli-antigravity-0.1.4.zip",
-        "sha256": "d9ad01a447a8cb61264534be13e6229ee5ffff212fc948d5d81c28f6a1185ce8"
+        "url": "https://github.com/full-work-plugins/lark-cli-plugin/releases/download/v0.1.5/lark-cli-antigravity-0.1.5.zip",
+        "sha256": "8357b5c1123e045b6d379711932456e55a10682caa40c19b0a0699d54ffdb849"
       }
     },
     {
       "name": "tencent-meeting-cli",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "腾讯会议 CLI 工作流：OAuth2 授权、会议管理、录制管理和参会报告查询。",
       "source": {
-        "url": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/download/v0.1.4/tencent-meeting-cli-antigravity-0.1.4.zip",
-        "sha256": "6a6ff25acf8a72db01c99ba1aadbda689cedd4c32eba11773d3dcaddcc3a7e9c"
+        "url": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/download/v0.1.5/tencent-meeting-cli-antigravity-0.1.5.zip",
+        "sha256": "098afa1b239604fa5187bcaac80c5b206c32a57b9e2b267aa0f6b8f21d6bb089"
       }
     },
     {
       "name": "wecom-cli",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "企业微信 CLI 工作流：覆盖消息、文档、表格、邮件、日历、会议、通讯录和待办，并支持扫码授权。",
       "source": {
-        "url": "https://github.com/full-work-plugins/wecom-cli-plugin/releases/download/v0.1.5/wecom-cli-antigravity-0.1.5.zip",
-        "sha256": "4e25f68a95253df2f90dd8cde9151cc223fa1fd3867af5ea6f9e9e44f65fc7eb"
+        "url": "https://github.com/full-work-plugins/wecom-cli-plugin/releases/download/v0.1.6/wecom-cli-antigravity-0.1.6.zip",
+        "sha256": "1ca9e59c7d9b1e5684a0048731e66ebbf17c91fbad4c7bc117fa18412f4fe4cc"
       }
     },
     {

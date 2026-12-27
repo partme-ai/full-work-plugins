@@ -1,6 +1,6 @@
 ---
 name: dingtalk-cli-setup
-description: 当用户要检查或安装钉钉 dws、确认登录身份或排查授权时使用。Check or install the latest DingTalk Workspace CLI (dws), reuse or authenticate an organization profile, and optionally install upstream Skills for the user's agent host.
+description: 换电脑后检查钉钉 dws 能不能用、是否安装、登录哪个组织或缺哪些权限时使用。只做环境诊断时不查询排班或待办。Check DingTalk CLI readiness, login and organization access.
 ---
 
 # 设置钉钉 Workspace CLI

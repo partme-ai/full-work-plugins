@@ -1,6 +1,6 @@
 ---
 name: wecom-cli-setup
-description: 当用户要检查或安装企业微信 wecom-cli、确认登录身份或排查授权时使用。Check and set up the latest WeCom CLI (wecom-cli), guide QR or local credential initialization, install optional official Agent Skills, and verify authorization.
+description: 检查企业微信（企微）wecom-cli 是否可用、是否已授权，或处理安装、扫码登录和凭证初始化时使用。Check WeCom CLI installation, sign-in and authorization.
 ---
 
 # 设置企业微信 CLI

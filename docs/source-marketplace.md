@@ -6,10 +6,10 @@
 
 | 插件 | ZCode 基线 | 本次发布版 |
 | --- | --- | --- |
-| dingtalk-cli | 0.1.1 | 0.1.4 |
-| wecom-cli | 0.1.1 | 0.1.5 |
-| lark-cli | 0.1.2 | 0.1.4 |
-| tencent-meeting-cli | 0.1.3 | 0.1.4 |
+| dingtalk-cli | 0.1.1 | 0.1.5 |
+| wecom-cli | 0.1.1 | 0.1.6 |
+| lark-cli | 0.1.2 | 0.1.5 |
+| tencent-meeting-cli | 0.1.3 | 0.1.5 |
 | cadcraft、deckcraft、designcraft、gridcraft、pdfcraft、photocraft、soundcraft、vectorcraft、wordcraft | 0.2.4 | 0.2.4-dev.20261227.2 |
 
 每个插件仓的 `zcode.lock.json` 记录上游提交、目录树和版本。CLI 保留独立版本序列、账号检查和写操作确认。Craft 保留增强版编辑器和已有运行包的 SHA-256，插件版本与内置编辑器版本分别管理。EffectCraft、FigCraft、FilmCraft 和 LightCraft 在本次上游清单中没有同名条目。
@@ -20,13 +20,13 @@
 
 | 使用环境 | 安装来源 | 说明 |
 | --- | --- | --- |
-| Codex、ZCode、Kimi、Claude 等本机客户端 | [兼容包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.3/full-work-local-2026.12.27-rc.3.zip) | 保留 Agent Plugins 1.0.0 和各客户端的专用描述。Codex CLI 0.180.0 验证时会拒绝 1.1.0 入口。 |
+| Codex、ZCode、Kimi、Claude 等本机客户端 | [兼容包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.4/full-work-local-2026.12.27-rc.4.zip) | 保留 Agent Plugins 1.0.0 和各客户端的专用描述。Codex CLI 0.180.0 验证时会拒绝 1.1.0 入口。 |
 | Antigravity | 兼容包内的 `antigravity/<id>/` | 使用原生清单，按下文的市场同步步骤检查。 |
-| 支持 [Agent Plugins 1.1.0](https://agent-plugins.org/specification) 的客户端 | [标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.3/full-work-portable-1.1-2026.12.27-rc.3.zip) | 每个 `portable-1.1/<id>/` 是独立插件根目录。请按客户端支持的市场方式同步。 |
+| 支持 [Agent Plugins 1.1.0](https://agent-plugins.org/specification) 的客户端 | [标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.4/full-work-portable-1.1-2026.12.27-rc.4.zip) | 每个 `portable-1.1/<id>/` 是独立插件根目录。请按客户端支持的市场方式同步。 |
 
 两种压缩包共用 150 个技能的同一份内容。每个技能都包含使用条件、任务示例、误用修正和复核方法。9 个 Craft 保留编辑器启动器，首次启动按锁定摘要获取运行包。4 个办公插件需要相应厂商的 CLI 和用户账号。请在同一客户端仅启用同一插件的一个版本。
 
-标准包 SHA-256 为 `0428a11f60f879f8b26e2375101e954edbd457afa5bedbd1477e90436be0268b`。构建时给下方命令添加 `--portable` 即可额外生成 `portable-1.1/`。未指定该参数时，仍只生成兼容目录。不要直接替换兼容目录内的 `plugin.json`。
+标准包 SHA-256 为 `51f5df82dc7c1ffdb8d3c9774fa3e7c5682e7bd3a2a831bd2e661d00f1282942`。构建时给下方命令添加 `--portable` 即可额外生成 `portable-1.1/`。未指定该参数时，仍只生成兼容目录。不要直接替换兼容目录内的 `plugin.json`。
 
 ## 构建与复测
 
@@ -74,7 +74,7 @@ Antigravity 本地验证应选择 `antigravity/<id>/`。本机版本的市场校
 需要本地市场的客户端使用以下命令。准备 Python 3.9 及以上版本、Node.js 24、Git 和各客户端。建议使用新的测试配置。示例使用空目录，生成后请保持目录路径稳定。
 
 ```sh
-git clone --depth 1 --branch v2026.12.27-rc.3 https://github.com/partme-ai/full-work-plugins.git
+git clone --depth 1 --branch v2026.12.27-rc.4 https://github.com/partme-ai/full-work-plugins.git
 cd full-work-plugins
 dest="$(mktemp -d)/market"
 python3 scripts/sync-market-release.py --gemini "$dest"
@@ -93,7 +93,7 @@ gemini skills list --all
 gemini mcp list
 ```
 
-**Antigravity** 可用 `agy plugin validate https://raw.githubusercontent.com/partme-ai/full-work-plugins/v2026.12.27-rc.3/antigravity/marketplace.json --strict` 检查公开清单。CLI 若报告未知市场，可用以下命令在独立配置中同步原生市场目录。请勿叠加 `agy plugin import claude`，否则同一插件可能加载两份编辑器配置。
+**Antigravity** 可用 `agy plugin validate https://raw.githubusercontent.com/partme-ai/full-work-plugins/v2026.12.27-rc.4/antigravity/marketplace.json --strict` 检查公开清单。CLI 若报告未知市场，可用以下命令在独立配置中同步原生市场目录。请勿叠加 `agy plugin import claude`，否则同一插件可能加载两份编辑器配置。
 
 ```sh
 sandbox="$(mktemp -d)"
@@ -110,7 +110,7 @@ sandbox="$(mktemp -d)"
 
 ## 五个客户端的本地安装
 
-下文的 `out` 取自[从市场同步](#从市场同步)。ZIP 的 SHA-256 为 `f361bc274e535e9cb67ccd2789d9d379e8ee1d449f891d5b94e1d25428e24823`。下方每种安装方式择一使用，避免在同一项目重复注册插件。原生安装命令作用于当前用户，测试时请使用独立配置。
+下文的 `out` 取自[从市场同步](#从市场同步)。ZIP 的 SHA-256 为 `1428a2c3f7cd2421a08806b2575854fe8673d8bd4c29e8eaddccaeee9f4b0533`。下方每种安装方式择一使用，避免在同一项目重复注册插件。原生安装命令作用于当前用户，测试时请使用独立配置。
 
 以下路径以构建目录或解压后的 `full-work-local/` 为根。请保留隐藏目录。轻量包保留启动器和运行包锁文件，首次使用 Craft 需要联网。建议使用新建的测试用户目录和空项目验证，已有同名插件时先检查来源和版本，避免覆盖本机配置。
 
@@ -194,9 +194,9 @@ trae --user-data-dir "$sandbox/profile" --extensions-dir "$sandbox/extensions" "
 market="$(cd "$out" && pwd)"
 grok plugin marketplace add "$market"
 grok plugin marketplace list
-# 确认只有已核验的市场提供这些名称后再继续。
+# 显式限定来源，其他已登记的市场离线时也能定位到已校验的市场。
 for dir in "$market"/plugins/*; do
-  grok plugin install "${dir##*/}" --trust || break
+  grok plugin install "${dir##*/}@full-work-local" --trust || break
 done
 grok plugin list --json
 grok inspect --json
@@ -228,3 +228,15 @@ python3 "$market/install-cursor.py" --workspace "$project"
 ## 办公插件的使用边界
 
 安装包不携带厂商二进制或账号凭据。按 setup 技能检查 `dws`、`lark-cli`、`tmeet` 和 `wecom-cli`。不要仅凭进程退出码判断授权状态。未登录时钉钉的 JSON 可同时出现 `success: true` 和 `authenticated: false`，腾讯会议和企业微信也可能返回退出码 0。飞书尚未配置时可能在预览阶段就要求配置应用。使用业务命令前确认身份和目标权限，登录及远端写操作另行确认。
+
+## 在新会话中核对触发
+
+先在客户端核对来源、版本和启用状态，再新建会话。用实际任务提问，第一轮不指定技能名。例如：
+
+- “我换了电脑，想看看钉钉 dws 能不能用。只检查环境，先别安装。”预期加载设置技能，缺少程序时应停止。
+- “帮我拟一封到货延期函，订单 S29 从 6 月 3 日改到 6 月 9 日，要求 6 月 1 日前答复。用 WordCraft 起草，先别发。”核对订单号、三个日期及草稿状态。
+- “用 GridCraft 核对 D4=C4*B4、D5=C4*B5、D6=C6*B6 的行引用。”应指出 D5 引用了上一行。按各行独立计算时，建议改为 C5*B5。
+
+查看工具事件中的技能名及加载结果，并单独核对回答、编辑器操作和交付物。只有回答时，无法判断客户端是否加载了对应技能。对照测试可提示客户端自动选择已安装技能，和首次自然提问分开记录。请勿把录入真实账号、对外发送或修改业务数据当作安装测试。
+
+Claude Code 在技能较多时可能省略部分描述。可用 `/doctor` 检查，再按[官方技能文档](https://code.claude.com/docs/en/skills)仅为当前进程调整 `SLASH_COMMAND_TOOL_CHAR_BUDGET`，重试原问题。记录该次测试的设置，勿将对照结果计入默认设置下的触发率。

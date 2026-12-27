@@ -1,6 +1,6 @@
 ---
 name: wecom-cli-use
-description: 需要用企业微信 wecom-cli办理已授权的业务操作时使用。Use WeCom CLI (wecom-cli) for messages, docs, sheets, mail, calendar, meetings, contacts, and todos after setup, with live schema discovery and write confirmation.
+description: 查找企微文档、摘要企业微信周报、处理表格、邮件、日程、通讯录和消息时使用。只检查 wecom-cli 授权请用设置技能。Use WeCom CLI for docs, mail, contacts, schedules and messages.
 ---
 
 # 使用企业微信 CLI

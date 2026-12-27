@@ -1,6 +1,6 @@
 ---
 name: lark-cli-setup
-description: 当用户要检查或安装飞书 lark-cli、确认登录身份或排查授权时使用。Check or install the latest Lark CLI, reuse existing profiles or guide first-time app and OAuth setup, and verify identity, scopes, and a minimal read-only call.
+description: 检查飞书 lark-cli 安装、登录和授权，或排查能读文档却打不开多维表格等权限问题时使用。Check Lark CLI setup, OAuth scopes and Base access errors.
 ---
 
 # 设置飞书 Lark CLI

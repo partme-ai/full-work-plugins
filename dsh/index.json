@@ -8,19 +8,19 @@
       "name": "dingtalk-cli",
       "title": "DingTalk CLI (Office Collaboration)",
       "description": "Use the local DingTalk Workspace CLI for messages, docs, tables, calendars, and tasks.",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.4/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.5/assets/logo.png",
       "homepage": "https://github.com/full-work-plugins/dingtalk-cli-plugin",
       "repository": {
         "url": "https://github.com/full-work-plugins/dingtalk-cli-plugin"
       },
       "versions": [
         {
-          "version": "0.1.4",
-          "publishTimestamp": 1798336717,
+          "version": "0.1.5",
+          "publishTimestamp": 1798340939,
           "source": {
             "type": "git",
             "url": "https://github.com/full-work-plugins/dingtalk-cli-plugin",
-            "commit": "c3827ad0189295e6cbdd2a59b41fc7261c98541e"
+            "commit": "56b7e9c9359e67d9e0c20075999d79193f4afd13"
           }
         }
       ]
@@ -29,19 +29,19 @@
       "name": "lark-cli",
       "title": "Lark CLI (Office Collaboration)",
       "description": "Use the local Lark CLI for docs, sheets, Base, messages, and calendars.",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.4/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.5/assets/logo.png",
       "homepage": "https://github.com/full-work-plugins/lark-cli-plugin",
       "repository": {
         "url": "https://github.com/full-work-plugins/lark-cli-plugin"
       },
       "versions": [
         {
-          "version": "0.1.4",
-          "publishTimestamp": 1798336717,
+          "version": "0.1.5",
+          "publishTimestamp": 1798340939,
           "source": {
             "type": "git",
             "url": "https://github.com/full-work-plugins/lark-cli-plugin",
-            "commit": "13a24e0a02fd4f2a8d65bdaa30981642d43ea739"
+            "commit": "08b1b7a2cb472a24d000b06622e734c9b9a25c8a"
           }
         }
       ]
@@ -50,19 +50,19 @@
       "name": "tencent-meeting-cli",
       "title": "Tencent Meeting CLI (Office Collaboration)",
       "description": "Use the local Tencent Meeting CLI for OAuth2 authentication, meetings, recordings, and attendee reports.",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/tencent-meeting-cli-plugin@v0.1.4/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/tencent-meeting-cli-plugin@v0.1.5/assets/logo.png",
       "homepage": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin",
       "repository": {
         "url": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin"
       },
       "versions": [
         {
-          "version": "0.1.4",
-          "publishTimestamp": 1798336717,
+          "version": "0.1.5",
+          "publishTimestamp": 1798340939,
           "source": {
             "type": "git",
             "url": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin",
-            "commit": "aba85a1c3b373fb7e9f26aa0db3a0340049ca365"
+            "commit": "fba205138f9ade913d53e806115c1baa7e22a082"
           }
         }
       ]
@@ -71,19 +71,19 @@
       "name": "wecom-cli",
       "title": "WeCom CLI (Office Collaboration)",
       "description": "Use the local WeCom CLI for messages, docs, sheets, mail, meetings, and tasks.",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.5/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.6/assets/logo.png",
       "homepage": "https://github.com/full-work-plugins/wecom-cli-plugin",
       "repository": {
         "url": "https://github.com/full-work-plugins/wecom-cli-plugin"
       },
       "versions": [
         {
-          "version": "0.1.5",
-          "publishTimestamp": 1798336717,
+          "version": "0.1.6",
+          "publishTimestamp": 1798340939,
           "source": {
             "type": "git",
             "url": "https://github.com/full-work-plugins/wecom-cli-plugin",
-            "commit": "7e98e72454185093eddf647a546650a8113b776e"
+            "commit": "790798b8e9da9caef97fd08df7ab9bcc160975ec"
           }
         }
       ]

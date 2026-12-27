@@ -1,6 +1,6 @@
 ---
 name: lark-cli-use
-description: 需要用飞书 lark-cli办理已授权的业务操作时使用。Use the Lark CLI for documents, sheets, Base, calendar, messages, and other SaaS operations after setup, with explicit user identity and write confirmation.
+description: 查询飞书多维表格中的记录、读写文档和电子表格、安排日程或收发消息时使用。只排查权限请用设置技能。Use Lark CLI for Base records, docs, sheets, calendar and messages.
 ---
 
 # 使用飞书 Lark CLI

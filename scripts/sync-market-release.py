@@ -10,8 +10,8 @@ from urllib.request import urlopen
 from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '2026.12.27-rc.3'
-SHA256 = 'f361bc274e535e9cb67ccd2789d9d379e8ee1d449f891d5b94e1d25428e24823'
+VERSION = '2026.12.27-rc.4'
+SHA256 = '1428a2c3f7cd2421a08806b2575854fe8673d8bd4c29e8eaddccaeee9f4b0533'
 URL = (f'https://github.com/partme-ai/full-work-plugins/releases/download/v{VERSION}/'
        f'full-work-local-{VERSION}.zip')
 
@@ -76,6 +76,14 @@ def unpack(archive, checksum, versions, target, gemini):
         if (not entries or catalog['name'] != 'full-work-local' or
                 set(entries) != {p.name for p in (market / 'plugins').iterdir()}):
             raise ValueError('市场包目录与清单不一致')
+        # Grok Build 和 WorkBuddy 用市场名限定来源。核对独立清单，避免同名插件指向其他包。
+        for host in ('cursor', 'codebuddy'):
+            desktop = read(market / f'.{host}-plugin/marketplace.json')
+            items = desktop['plugins']
+            if (desktop['name'] != catalog['name'] or len(items) != len(entries) or
+                    {item['name']: item['version'] for item in items} != entries or
+                    any(item['source'] != './plugins/' + item['name'] for item in items)):
+                raise ValueError(f'{host} 市场名称、版本或来源与兼容包不一致')
         if gemini:
             build_gemini(market, staging / 'gemini', entries)
         staging.rename(target)

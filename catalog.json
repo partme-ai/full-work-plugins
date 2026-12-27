@@ -8,7 +8,7 @@
       "displayName": "DingTalk CLI (Office Collaboration)",
       "repository": "full-work-plugins/dingtalk-cli-plugin",
       "localDirectory": "dingtalk-cli-plugin",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -29,14 +29,14 @@
         }
       },
       "logo": "assets/logo.png",
-      "antigravitySha256": "b3bd75d4e83b9059657f20b58de83188ecbe20c6998b8bfc18485d0e6001eb62"
+      "antigravitySha256": "1cd8c1defb59ad23a99b78850b185dc854964c12446653d16b2267d118f889fb"
     },
     {
       "id": "lark-cli",
       "displayName": "Lark CLI (Office Collaboration)",
       "repository": "full-work-plugins/lark-cli-plugin",
       "localDirectory": "lark-cli-plugin",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -57,14 +57,14 @@
         }
       },
       "logo": "assets/logo.png",
-      "antigravitySha256": "d9ad01a447a8cb61264534be13e6229ee5ffff212fc948d5d81c28f6a1185ce8"
+      "antigravitySha256": "8357b5c1123e045b6d379711932456e55a10682caa40c19b0a0699d54ffdb849"
     },
     {
       "id": "tencent-meeting-cli",
       "displayName": "Tencent Meeting CLI (Office Collaboration)",
       "repository": "full-work-plugins/tencent-meeting-cli-plugin",
       "localDirectory": "tencent-meeting-cli-plugin",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -85,14 +85,14 @@
         }
       },
       "logo": "assets/logo.png",
-      "antigravitySha256": "6a6ff25acf8a72db01c99ba1aadbda689cedd4c32eba11773d3dcaddcc3a7e9c"
+      "antigravitySha256": "098afa1b239604fa5187bcaac80c5b206c32a57b9e2b267aa0f6b8f21d6bb089"
     },
     {
       "id": "wecom-cli",
       "displayName": "WeCom CLI (Office Collaboration)",
       "repository": "full-work-plugins/wecom-cli-plugin",
       "localDirectory": "wecom-cli-plugin",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -113,7 +113,7 @@
         }
       },
       "logo": "assets/logo.png",
-      "antigravitySha256": "4e25f68a95253df2f90dd8cde9151cc223fa1fd3867af5ea6f9e9e44f65fc7eb"
+      "antigravitySha256": "1ca9e59c7d9b1e5684a0048731e66ebbf17c91fbad4c7bc117fa18412f4fe4cc"
     }
   ],
   "candidatePlugins": [

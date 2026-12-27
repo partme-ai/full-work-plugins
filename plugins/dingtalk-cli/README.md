@@ -4,7 +4,7 @@
 
 ## 使用
 
-1. 将本目录作为本地插件安装到支持 Agent Plugins 的宿主。
+1. 在客户端添加[插件市场](https://github.com/partme-ai/full-work-plugins.git)，从该市场安装 `dingtalk-cli`。
 2. 调用 `dingtalk-cli-setup` 检查本机 CLI 与身份；确需安装或登录时按 Skill 引导操作。
 3. 调用 `dingtalk-cli-use`，先发现当前 CLI 的命令/schema，再执行目标任务。
 
@@ -14,6 +14,6 @@
 
 本插件的工作流改写自 [ZCode `dingtalk-cli` 插件](https://github.com/zai-org/zcode-plugins/tree/0cc58d6/plugins/dingtalk-cli)；实际命令由[厂商 CLI](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli)提供。具体版本、作者和许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
-## 本地插件包
+## 版本与更新
 
-当前源码版 `0.1.4` 对齐 [ZCode 0.1.1](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/dingtalk-cli)，提交与目录记录在 `zcode.lock.json`。Codex、ZCode、Kimi、Claude Code、Antigravity、Cursor、CodeBuddy、TRAE、Gemini CLI 和 DeepSeek Harness 共用本仓技能。市场安装命令获取已发布版，验证本次改动时请加载本地包。
+当前源码版 `0.1.5` 对齐 [ZCode 0.1.1](https://github.com/zai-org/zcode-plugins/tree/35fbf90512809331040e83ea07952b183cb78f8a/plugins/dingtalk-cli)，提交与目录记录在 `zcode.lock.json`。Codex、ZCode、Kimi、Claude Code、Antigravity、Cursor、CodeBuddy、TRAE、Gemini CLI 和 DeepSeek Harness 共用本仓技能。更新后请从[插件市场](https://github.com/partme-ai/full-work-plugins.git)同步 `dingtalk-cli` 并新建会话，确认客户端加载的版本。

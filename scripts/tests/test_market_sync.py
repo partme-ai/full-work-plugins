@@ -35,6 +35,29 @@ class MarketSync(unittest.TestCase):
             self.items[rel + 'skills/' + name + '-use/SKILL.md'] = name
             self.items[rel + 'skills/' + name + '-use/references/guide.md'] = '原始说明'
         self.items['.claude-plugin/marketplace.json'] = json.dumps(dict(name='full-work-local', plugins=entries))
+        for host in ('cursor', 'codebuddy'):
+            self.items[f'.{host}-plugin/marketplace.json'] = self.items['.claude-plugin/marketplace.json']
+
+    def test_desktop_marketplaces_must_resolve_the_same_qualified_plugins(self):
+        for host in ('cursor', 'codebuddy'):
+            key = f'.{host}-plugin/marketplace.json'
+            original = self.items[key]
+            for change in ('name', 'source', 'version', 'missing', 'duplicate'):
+                with self.subTest(host=host, change=change):
+                    catalog = json.loads(original)
+                    if change == 'name':
+                        catalog['name'] = 'different-market'
+                    elif change == 'missing':
+                        catalog['plugins'].pop()
+                    elif change == 'duplicate':
+                        catalog['plugins'].append(catalog['plugins'][0])
+                    else:
+                        catalog['plugins'][0][change] = 'wrong'
+                    self.items[key] = json.dumps(catalog)
+                    with self.assertRaisesRegex(ValueError, host):
+                        sync.unpack(self.archive, self.pack(), self.versions, self.target, False)
+                    self.assertFalse(self.target.exists())
+            self.items[key] = original
 
     def pack(self):
         with ZipFile(self.archive, 'w') as out:

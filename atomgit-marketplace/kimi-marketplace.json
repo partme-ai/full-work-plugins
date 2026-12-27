@@ -23,8 +23,8 @@
     {
       "id": "dingtalk-cli",
       "displayName": "钉钉 CLI",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.4/assets/logo.png",
-      "source": "https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/download/v0.1.4/dingtalk-cli-plugin-0.1.4.zip"
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.5/assets/logo.png",
+      "source": "https://github.com/full-work-plugins/dingtalk-cli-plugin/releases/download/v0.1.5/dingtalk-cli-plugin-0.1.5.zip"
     },
     {
       "id": "effectcraft",
@@ -53,8 +53,8 @@
     {
       "id": "lark-cli",
       "displayName": "飞书 CLI",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.4/assets/logo.png",
-      "source": "https://github.com/full-work-plugins/lark-cli-plugin/releases/download/v0.1.4/lark-cli-plugin-0.1.4.zip"
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.5/assets/logo.png",
+      "source": "https://github.com/full-work-plugins/lark-cli-plugin/releases/download/v0.1.5/lark-cli-plugin-0.1.5.zip"
     },
     {
       "id": "lightcraft",
@@ -83,8 +83,8 @@
     {
       "id": "tencent-meeting-cli",
       "displayName": "腾讯会议 CLI",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/tencent-meeting-cli-plugin@v0.1.4/assets/logo.png",
-      "source": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/download/v0.1.4/tencent-meeting-cli-plugin-0.1.4.zip"
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/tencent-meeting-cli-plugin@v0.1.5/assets/logo.png",
+      "source": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin/releases/download/v0.1.5/tencent-meeting-cli-plugin-0.1.5.zip"
     },
     {
       "id": "vectorcraft",
@@ -95,8 +95,8 @@
     {
       "id": "wecom-cli",
       "displayName": "企业微信 CLI",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.5/assets/logo.png",
-      "source": "https://github.com/full-work-plugins/wecom-cli-plugin/releases/download/v0.1.5/wecom-cli-plugin-0.1.5.zip"
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.6/assets/logo.png",
+      "source": "https://github.com/full-work-plugins/wecom-cli-plugin/releases/download/v0.1.6/wecom-cli-plugin-0.1.6.zip"
     },
     {
       "id": "wordcraft",

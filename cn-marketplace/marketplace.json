@@ -83,11 +83,11 @@
       "source": {
         "source": "url",
         "url": "https://github.com/full-work-plugins/dingtalk-cli-plugin.git",
-        "ref": "v0.1.4"
+        "ref": "v0.1.5"
       },
       "displayName": "钉钉 CLI",
       "description": "钉钉 Workspace CLI 工作流：OAuth/设备授权、组织账号验证与消息、文档、日程操作。",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -98,7 +98,7 @@
         "office",
         "cli"
       ],
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.4/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/dingtalk-cli-plugin@v0.1.5/assets/logo.png",
       "strict": true
     },
     {
@@ -206,11 +206,11 @@
       "source": {
         "source": "url",
         "url": "https://github.com/full-work-plugins/lark-cli-plugin.git",
-        "ref": "v0.1.4"
+        "ref": "v0.1.5"
       },
       "displayName": "飞书 CLI",
       "description": "Lark CLI 工作流：覆盖文档、表格、多维表格、日历、消息等办公资源，并引导应用配置与 OAuth 登录。",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -221,7 +221,7 @@
         "office",
         "cli"
       ],
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.4/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/lark-cli-plugin@v0.1.5/assets/logo.png",
       "strict": true
     },
     {
@@ -329,11 +329,11 @@
       "source": {
         "source": "url",
         "url": "https://github.com/full-work-plugins/tencent-meeting-cli-plugin.git",
-        "ref": "v0.1.4"
+        "ref": "v0.1.5"
       },
       "displayName": "腾讯会议 CLI",
       "description": "腾讯会议 CLI 工作流：OAuth2 授权、会议管理、录制管理和参会报告查询。",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -344,7 +344,7 @@
         "office",
         "cli"
       ],
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/tencent-meeting-cli-plugin@v0.1.4/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/tencent-meeting-cli-plugin@v0.1.5/assets/logo.png",
       "strict": true
     },
     {
@@ -377,11 +377,11 @@
       "source": {
         "source": "url",
         "url": "https://github.com/full-work-plugins/wecom-cli-plugin.git",
-        "ref": "v0.1.5"
+        "ref": "v0.1.6"
       },
       "displayName": "企业微信 CLI",
       "description": "企业微信 CLI 工作流：覆盖消息、文档、表格、邮件、日历、会议、通讯录和待办，并支持扫码授权。",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "category": "Productivity",
       "line": "full-work",
       "componentTypes": [
@@ -392,7 +392,7 @@
         "office",
         "cli"
       ],
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.5/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/wecom-cli-plugin@v0.1.6/assets/logo.png",
       "strict": true
     },
     {
