@@ -379,13 +379,13 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://github.com/full-work-plugins/vectorcraft-plugin/releases/download/v0.2.4-dev.20261227.2/vectorcraft-plugin-0.2.4-dev.20261227.2.zip",
-        "sha256": "5612617b54855936c5de2d661ea6ae492cda08ce619d585a623e18a5b0a4b14a",
+        "url": "https://github.com/full-work-plugins/vectorcraft-plugin/releases/download/v0.2.4-dev.20261227.3/vectorcraft-plugin-0.2.4-dev.20261227.3.zip",
+        "sha256": "35b7e1940af499e05658c9f3577acf049d7ad1c759573368c0e98f1f2dfe6e2d",
         "path": "vectorcraft-plugin"
       },
       "displayName": "VectorCraft（矢量设计）",
       "description": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
-      "version": "0.2.4-dev.20261227.2",
+      "version": "0.2.4-dev.20261227.3",
       "category": "Creativity",
       "line": "full-work",
       "componentTypes": [
@@ -398,7 +398,7 @@
         "mcp",
         "editor"
       ],
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.2/assets/official-logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png",
       "strict": true
     },
     {

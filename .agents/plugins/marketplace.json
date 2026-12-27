@@ -381,13 +381,13 @@
       "componentTypes": [
         "ui"
       ],
-      "version": "0.2.4-dev.20261227.2",
+      "version": "0.2.4-dev.20261227.3",
       "description": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.2/assets/official-logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png",
       "interface": {
         "displayName": "VectorCraft（矢量设计）",
         "shortDescription": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
-        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.2/assets/official-logo.png"
+        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png"
       }
     },
     {

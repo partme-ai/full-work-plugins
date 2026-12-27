@@ -525,7 +525,7 @@
       "displayName": "VectorCraft（矢量设计）",
       "repository": "full-work-plugins/vectorcraft-plugin",
       "localDirectory": "vectorcraft-plugin",
-      "version": "0.2.4-dev.20261227.2",
+      "version": "0.2.4-dev.20261227.3",
       "status": "release_candidate_installable",
       "releaseGate": "docs/verification/release-candidate.json",
       "description": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
@@ -555,7 +555,7 @@
         "icon": "pen-tool",
         "availability": "session"
       },
-      "antigravitySha256": "ce104c41836bbd700011cd020450e3af8d9b53193b5e9e42a580fee984cd5c29"
+      "antigravitySha256": "5be8a8a29ccac3ec0a9d2c36aec30b766428f55d6e663544b7c0a2a024101755"
     },
     {
       "id": "wordcraft",

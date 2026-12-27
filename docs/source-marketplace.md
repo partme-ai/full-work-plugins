@@ -10,7 +10,8 @@
 | wecom-cli | 0.1.1 | 0.1.6 |
 | lark-cli | 0.1.2 | 0.1.6 |
 | tencent-meeting-cli | 0.1.3 | 0.1.5 |
-| cadcraft、deckcraft、designcraft、gridcraft、pdfcraft、photocraft、soundcraft、vectorcraft、wordcraft | 0.2.4 | 0.2.4-dev.20261227.2 |
+| cadcraft、deckcraft、designcraft、gridcraft、pdfcraft、photocraft、soundcraft、wordcraft | 0.2.4 | 0.2.4-dev.20261227.2 |
+| vectorcraft | 0.2.4 | 0.2.4-dev.20261227.3 |
 
 每个插件仓的 `zcode.lock.json` 记录上游提交、目录树和版本。CLI 保留独立版本序列、账号检查和写操作确认。Craft 保留增强版编辑器和已有运行包的 SHA-256，插件版本与内置编辑器版本分别管理。EffectCraft、FigCraft、FilmCraft 和 LightCraft 在本次上游清单中没有同名条目。
 
@@ -20,13 +21,13 @@
 
 | 使用环境 | 安装来源 | 说明 |
 | --- | --- | --- |
-| Codex、ZCode、Kimi、Claude 等本机客户端 | [兼容包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.6/full-work-local-2026.12.27-rc.6.zip) | 保留 Agent Plugins 1.0.0 和各客户端的专用描述。Codex CLI 0.180.0 验证时会拒绝 1.1.0 入口。 |
+| Codex、ZCode、Kimi、Claude 等本机客户端 | [兼容包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.7/full-work-local-2026.12.27-rc.7.zip) | 保留 Agent Plugins 1.0.0 和各客户端的专用描述。Codex CLI 0.180.0 验证时会拒绝 1.1.0 入口。 |
 | Antigravity | 兼容包内的 `antigravity/<id>/` | 使用原生清单，按下文的市场同步步骤检查。 |
-| 支持 [Agent Plugins 1.1.0](https://agent-plugins.org/specification) 的客户端 | [标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.6/full-work-portable-1.1-2026.12.27-rc.6.zip) | 每个 `portable-1.1/<id>/` 是独立插件根目录。请按客户端支持的市场方式同步。 |
+| 支持 [Agent Plugins 1.1.0](https://agent-plugins.org/specification) 的客户端 | [标准包](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.7/full-work-portable-1.1-2026.12.27-rc.7.zip) | 每个 `portable-1.1/<id>/` 是独立插件根目录。请按客户端支持的市场方式同步。 |
 
 两种压缩包共用 150 个技能的同一份内容。每个技能都包含使用条件、任务示例、误用修正和复核方法。9 个 Craft 保留编辑器启动器，首次启动按锁定摘要获取运行包。4 个办公插件需要相应厂商的 CLI 和用户账号。请在同一客户端仅启用同一插件的一个版本。
 
-标准包 SHA-256 为 `e635d1adfb7f8ef44ca352618ac83d7aab2446919f8a39bae1ed60d590882c5a`。构建时给下方命令添加 `--portable` 即可额外生成 `portable-1.1/`。未指定该参数时，仍只生成兼容目录。不要直接替换兼容目录内的 `plugin.json`。
+标准包 SHA-256 为 `38fd1d39813b9c7eceec8e660b5a9a7258e996906e94da92cc961edc73d8c8ec`。构建时给下方命令添加 `--portable` 即可额外生成 `portable-1.1/`。未指定该参数时，仍只生成兼容目录。不要直接替换兼容目录内的 `plugin.json`。
 
 ## 构建与复测
 
@@ -67,14 +68,20 @@ Antigravity 本地验证应选择 `antigravity/<id>/`。本机版本的市场校
 
 宿主能发现插件、MCP 能响应、编辑器能连接和真实业务操作分别验收。桌面安装、登录、文档导出和厂商写操作需要单独验证。
 
+### 核对编辑器连接与命令清单
+
+在同一会话内打开编辑器，等页面加载后调用 `editor_status`。返回 `attached: true` 后再查命令。首次打开可能需要多次检查。VectorCraft 的 `command_list` 返回数组，`list_commands` 返回包含 `count` 和 `commands` 的对象。使用 `query` 或 `menu` 筛选后，`count` 与返回的命令条数一致。
+
 ## 从市场同步
 
 市场入口是 `https://github.com/partme-ai/full-work-plugins.git`。支持在线市场的客户端可直接添加该地址，再按插件 ID 安装。Codex、ZCode、Claude Code 和 WorkBuddy 使用 `<id>@full-work-plugins`，Kimi Code 使用该仓的 `kimi-marketplace.json`。DeepSeek Harness 从检出的市场运行 `node scripts/dsh-install.mjs --list`，再用 `--profile <名称> --only <逗号分隔的插件 ID>` 安装。脚本会解析仓库名和包名不同的条目。
 
+已注册市场的 ZCode 客户端若仍显示旧版本，请先更新市场，再检查已安装插件的版本与作用范围。更新市场缓存不会保证已装插件一起升级。Kimi Code 在市场安装后可用 `/plugins reload` 重新加载。Antigravity 启用沙箱后，若读取市场技能时报告目录不可访问，可在该次会话中用 `--add-dir` 指定已安装插件的 `skills` 目录，保留沙箱并核对读取事件。详见 [ZCode 插件文档](https://zcode.z.ai/cn/docs/plugin)、[Kimi Code 插件文档](https://www.kimi.com/code/docs/kimi-code-cli/customization/plugins.html)和 [Antigravity 市场文档](https://antigravity.google/docs/marketplace/)。
+
 需要本地市场的客户端使用以下命令。准备 Python 3.9 及以上版本、Node.js 24、Git 和各客户端。建议使用新的测试配置。示例使用空目录，生成后请保持目录路径稳定。
 
 ```sh
-git clone --depth 1 --branch v2026.12.27-rc.6 https://github.com/partme-ai/full-work-plugins.git
+git clone --depth 1 --branch v2026.12.27-rc.7 https://github.com/partme-ai/full-work-plugins.git
 cd full-work-plugins
 dest="$(mktemp -d)/market"
 python3 scripts/sync-market-release.py --gemini "$dest"
@@ -93,7 +100,7 @@ gemini skills list --all
 gemini mcp list
 ```
 
-**Antigravity** 可用 `agy plugin validate https://raw.githubusercontent.com/partme-ai/full-work-plugins/v2026.12.27-rc.6/antigravity/marketplace.json --strict` 检查公开清单。CLI 若报告未知市场，可用以下命令在独立配置中同步原生市场目录。请勿叠加 `agy plugin import claude`，否则同一插件可能加载两份编辑器配置。
+**Antigravity** 可用 `agy plugin validate https://raw.githubusercontent.com/partme-ai/full-work-plugins/v2026.12.27-rc.7/antigravity/marketplace.json --strict` 检查公开清单。CLI 若报告未知市场，可用以下命令在独立配置中同步原生市场目录。请勿叠加 `agy plugin import claude`，否则同一插件可能加载两份编辑器配置。
 
 ```sh
 sandbox="$(mktemp -d)"
@@ -110,7 +117,7 @@ sandbox="$(mktemp -d)"
 
 ## 五个客户端的本地安装
 
-下文的 `out` 取自[从市场同步](#从市场同步)。ZIP 的 SHA-256 为 `508ba29d2a44bb19938d927931996bcdf44b8720e5072d40c46c3f84bab0a9a5`。下方每种安装方式择一使用，避免在同一项目重复注册插件。原生安装命令作用于当前用户，测试时请使用独立配置。
+下文的 `out` 取自[从市场同步](#从市场同步)。ZIP 的 SHA-256 为 `aad0f7662511b148e2cb582c5d2b1fde959b92feccde182b15271d48ef25f940`。下方每种安装方式择一使用，避免在同一项目重复注册插件。原生安装命令作用于当前用户，测试时请使用独立配置。
 
 以下路径以构建目录或解压后的 `full-work-local/` 为根。请保留隐藏目录。轻量包保留启动器和运行包锁文件，首次使用 Craft 需要联网。建议使用新建的测试用户目录和空项目验证，已有同名插件时先检查来源和版本，避免覆盖本机配置。
 

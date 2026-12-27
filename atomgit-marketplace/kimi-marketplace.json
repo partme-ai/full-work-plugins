@@ -89,8 +89,8 @@
     {
       "id": "vectorcraft",
       "displayName": "VectorCraft（矢量设计）",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.2/assets/official-logo.png",
-      "source": "https://github.com/full-work-plugins/vectorcraft-plugin/releases/download/v0.2.4-dev.20261227.2/vectorcraft-plugin-0.2.4-dev.20261227.2.zip"
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png",
+      "source": "https://github.com/full-work-plugins/vectorcraft-plugin/releases/download/v0.2.4-dev.20261227.3/vectorcraft-plugin-0.2.4-dev.20261227.3.zip"
     },
     {
       "id": "wecom-cli",

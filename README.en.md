@@ -2,11 +2,11 @@
 
 A marketplace line for everyday office work, following the catalog plus independent package layout of [Full Stack Plugins](https://github.com/partme-ai/full-stack-plugins). The four released plugins wrap the DingTalk, Lark, WeCom, and Tencent Meeting CLIs for messaging, documents, spreadsheets, calendars, and tasks.
 
-The 13 Craft repositories now live under [full-work-plugins](https://github.com/full-work-plugins). Nine Craft plugins shared with ZCode are pinned to `0.2.4-dev.20261227.2`. The other four retain their previous versions. See [local source packages and verification](docs/source-marketplace.md) for the plugins shared with ZCode.
+The 13 Craft repositories now live under [full-work-plugins](https://github.com/full-work-plugins). Of the nine Craft plugins shared with ZCode, VectorCraft uses `0.2.4-dev.20261227.3` and the other eight use `0.2.4-dev.20261227.2`. The other four retain their previous versions. See [local source packages and verification](docs/source-marketplace.md) for the plugins shared with ZCode.
 
-[Download the lightweight bundle of 13 plugins](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.6). Keep hidden directories when extracting the ZIP. Run `python3 install-project.py --host trae --workspace <project>` for TRAE IDE or use `--host cursor` for Cursor CLI. The installer stops on existing MCP configuration and leaves the user profile unchanged. Craft downloads the pinned editor runtime on first use. See the [installation guide](docs/source-marketplace.md).
+[Download the lightweight bundle of 13 plugins](https://github.com/partme-ai/full-work-plugins/releases/tag/v2026.12.27-rc.7). Keep hidden directories when extracting the ZIP. Run `python3 install-project.py --host trae --workspace <project>` for TRAE IDE or use `--host cursor` for Cursor CLI. The installer stops on existing MCP configuration and leaves the user profile unchanged. Craft downloads the pinned editor runtime on first use. See the [installation guide](docs/source-marketplace.md).
 
-The [Agent Plugins 1.1.0 bundle](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.6/full-work-portable-1.1-2026.12.27-rc.6.zip) is available for clients that support this version. See the [installation guide](docs/source-marketplace.md) for Codex, ZCode, Kimi, Claude and Antigravity. Both bundles contain the same 150 skills.
+The [Agent Plugins 1.1.0 bundle](https://github.com/partme-ai/full-work-plugins/releases/download/v2026.12.27-rc.7/full-work-portable-1.1-2026.12.27-rc.7.zip) is available for clients that support this version. See the [installation guide](docs/source-marketplace.md) for Codex, ZCode, Kimi, Claude and Antigravity. Both bundles contain the same 150 skills.
 
 ## Packages and sources
 

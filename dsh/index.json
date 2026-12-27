@@ -323,19 +323,19 @@
       "name": "vectorcraft-plugin-runtime",
       "title": "VectorCraft（矢量设计）",
       "description": "标志、图标集、信息图与 SVG 清理，多画板变体，导出 SVG/PDF/PNG 且路径可编辑。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.2/assets/official-logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/vectorcraft-plugin@v0.2.4-dev.20261227.3/assets/official-logo.png",
       "homepage": "https://github.com/full-work-plugins/vectorcraft-plugin",
       "repository": {
         "url": "https://github.com/full-work-plugins/vectorcraft-plugin"
       },
       "versions": [
         {
-          "version": "0.2.4-dev.20261227.2",
-          "publishTimestamp": 1798336923,
+          "version": "0.2.4-dev.20261227.3",
+          "publishTimestamp": 1798348918,
           "source": {
             "type": "git",
             "url": "https://github.com/full-work-plugins/vectorcraft-plugin",
-            "commit": "a8cda796425b7619ca32aa1b94fd665b7de98632"
+            "commit": "f8e216c1410fd16679f8f3d1922ffc0deff24d3c"
           }
         }
       ]
