@@ -7,6 +7,13 @@ const root = path.resolve(import.meta.dirname, "../..");
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
 const catalog = read("catalog.json");
 
+test("Codex 市场显示办公提效工具双语名称并保持订阅 ID", () => {
+  const market = read(".agents/plugins/marketplace.json");
+  assert.equal(market.name, "full-work-plugins");
+  assert.equal(catalog.displayName, "Full Work Plugins（办公提效工具）");
+  assert.equal(market.interface?.displayName, catalog.displayName);
+});
+
 test("office releases and Craft candidates have one owner and pinned sources", () => {
   const published = new Set(catalog.plugins.map((plugin) => plugin.id));
   const candidates = new Set();
